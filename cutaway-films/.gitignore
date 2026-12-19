@@ -1,4 +1,4 @@
-films/
-renders/
-logs/
+/films/
+/renders/
+/logs/
 __pycache__/
