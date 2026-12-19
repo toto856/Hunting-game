@@ -1,0 +1,9 @@
+submarine 03_submarine
+stadium 04_stadium
+space_station 05_space_station
+oil_rig 06_oil_rig
+carrier 07_aircraft_carrier
+hospital 08_hospital
+under_city 09_under_the_street
+pyramid 10_pyramid
+airliner 02_airliner
