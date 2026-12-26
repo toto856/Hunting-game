@@ -52,8 +52,9 @@ def materials():
 
 def build(only):
     C = types.SimpleNamespace()
-    for i, n in enumerate(('site', 'canopy', 'shop', 'shop_in', 'garage', 'garage_in', 'glass', 'decal')):
+    for i, n in enumerate(('fore', 'yard_shop', 'yard_garage', 'pylon', 'canopy', 'shop', 'shop_in', 'garage', 'garage_in', 'glass')):
         setattr(C, n, L.Geo(seed=i + 1))
+    C.lamps = {}; C.decals = {}          # one mesh per lamp post / per decal region (keeps quantisation error small)
     C.slabs = []; C.pumps = []; C.extra = {}
     if 'site' in only:
         S.slabs(C)
@@ -70,10 +71,12 @@ def build(only):
         SH.build(C)
     if 'garage' in only:
         GA.build(C)
-    names = {'site': 'station_site', 'canopy': 'station_canopy', 'shop': 'station_shop', 'shop_in': 'station_shop_interior',
-             'garage': 'station_garage', 'garage_in': 'station_garage_interior', 'glass': 'station_glass', 'decal': 'station_decals'}
-    for k, nm in names.items():
-        g = getattr(C, k)
+    names = {'fore': 'station_forecourt', 'yard_shop': 'station_yard_shop', 'yard_garage': 'station_yard_garage', 'pylon': 'station_pylon',
+             'canopy': 'station_canopy', 'shop': 'station_shop', 'shop_in': 'station_shop_interior',
+             'garage': 'station_garage', 'garage_in': 'station_garage_interior', 'glass': 'station_glass'}
+    geos = [(nm, getattr(C, k)) for k, nm in names.items()]
+    geos += [('station_lamp_' + k, g) for k, g in C.lamps.items()] + [('station_decals_' + k, g) for k, g in C.decals.items()]
+    for nm, g in geos:
         if g.F:
             L.log(f'{nm}: {g.tris()} tris')
             g.build(nm)

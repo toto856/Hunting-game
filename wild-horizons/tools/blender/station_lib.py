@@ -1003,10 +1003,17 @@ def export_glb(name, extra_spec=None, tex_size=1024, quality=82):
                               export_animations=False, export_draco_mesh_compression_enable=False, export_tangents=False,
                               export_image_format='AUTO')
     out = os.path.join(MODELS, name + '.glb')
+    opt_used = 'tools/optimize-glb.mjs'
     r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'optimize-glb.mjs'), raw, out, '--tex', str(tex_size), '--q', str(quality)],
                        capture_output=True, text=True, cwd=os.path.join(ROOT, 'tools'))
     if r.returncode != 0:
-        raise RuntimeError('optimize-glb failed: ' + r.stderr[-2000:])
+        err = [l for l in r.stderr.strip().splitlines() if l.startswith('Error')] or r.stderr.strip().splitlines()[-1:]
+        log('WARNING: tools/optimize-glb.mjs failed (%s) -> using tools/blender/station_optimize.mjs (same pipeline)' % ' '.join(err))
+        opt_used = 'tools/blender/station_optimize.mjs (fallback, same pipeline; tools/optimize-glb.mjs failed: %s)' % ' '.join(err)
+        r = subprocess.run(['node', os.path.join(HERE, 'station_optimize.mjs'), raw, out, '--tex', str(tex_size), '--q', str(quality)],
+                           capture_output=True, text=True, cwd=os.path.join(ROOT, 'tools'))
+        if r.returncode != 0:
+            raise RuntimeError('optimisation failed: ' + r.stderr[-2000:])
     rep = json.loads(r.stdout.strip().splitlines()[-1])
     log('optimised', rep)
     info = inspect_glb(out)
@@ -1016,7 +1023,7 @@ def export_glb(name, extra_spec=None, tex_size=1024, quality=82):
         'heading_convention': 'heading_deg = rotation.y (deg) of an object whose forward is +Z: 0 south, 90 east, 180 north, -90 west',
         'door_convention': 'door_<id> origin on hinge axis at floor level, closed at rest; swing: rotation.y += open_angle (deg); lift: position.y += travel (m)',
         'triangles': rep['triangles'], 'file_kb': rep['ko'], 'bounds_size_xyz': rep['size'], 'node_count': rep['nodes'],
-        'materials': info['materials'], 'textures': list(TEXLIST),
+        'optimizer': opt_used, 'materials': info['materials'], 'textures': list(TEXLIST),
     }
     if extra_spec:
         spec.update(extra_spec)

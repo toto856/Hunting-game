@@ -1,0 +1,3507 @@
+{
+ "name": "chalet",
+ "file": "assets/models/buildings/chalet.glb",
+ "generator": "tools/blender/build_chalet.py",
+ "units": "metres",
+ "coords": "game space relative to the parcel origin (centre of the 40 x 32 m parcel, finished ground): x east, y up, z south. Angles are rotations about +y in degrees (three.js rotation.y = radians(angle)).",
+ "parcel": {
+  "size": [
+   40,
+   32
+  ],
+  "lake": "east",
+  "driveway_end": [
+   -18,
+   0,
+   -12
+  ],
+  "pier_path_start": [
+   16,
+   0,
+   4
+  ]
+ },
+ "footprint": {
+  "building": {
+   "min": [
+    -12.0,
+    -8.82
+   ],
+   "max": [
+    14.0,
+    1.85
+   ]
+  },
+  "house": {
+   "min": [
+    -4.0,
+    -8.2
+   ],
+   "max": [
+    10.0,
+    -0.4
+   ]
+  },
+  "garage": {
+   "min": [
+    -12.0,
+    -8.2
+   ],
+   "max": [
+    -4.0,
+    -2.6
+   ]
+  },
+  "deck": {
+   "min": [
+    10.0,
+    -8.4
+   ],
+   "max": [
+    13.4,
+    -0.2
+   ]
+  },
+  "porch": {
+   "min": [
+    -4.0,
+    -0.4
+   ],
+   "max": [
+    -1.0,
+    1.25
+   ]
+  },
+  "roof_overhang": {
+   "min": [
+    -12.6,
+    -8.819999999999999
+   ],
+   "max": [
+    11.35,
+    0.21999999999999997
+   ]
+  }
+ },
+ "heights": {
+  "floor": 0.3,
+  "garage_floor": 0.06,
+  "deck": 0.28,
+  "porch": 0.28,
+  "wall_plate": 3.2,
+  "flat_ceiling": 3.05,
+  "ridge_underside": 5.637,
+  "ridge_top": 5.967,
+  "garage_ridge_underside": 4.85,
+  "chimney_top": 7.21
+ },
+ "rooms": [
+  {
+   "name": "living",
+   "node": "room_living",
+   "floor_y": 0.3,
+   "surface": "wood",
+   "ceiling": "cathedral, exposed king-post trusses",
+   "min": [
+    4.5,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    9.75,
+    5.637,
+    -0.65
+   ]
+  },
+  {
+   "name": "kitchen",
+   "node": "room_kitchen",
+   "floor_y": 0.3,
+   "surface": "wood",
+   "ceiling": "flat, exposed joists",
+   "min": [
+    -1.1,
+    0.3,
+    -4.0
+   ],
+   "max": [
+    4.5,
+    3.05,
+    -0.65
+   ]
+  },
+  {
+   "name": "bedroom",
+   "node": "room_bedroom",
+   "floor_y": 0.3,
+   "surface": "wood",
+   "ceiling": "flat, exposed joists",
+   "min": [
+    -1.1,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    4.35,
+    3.05,
+    -4.15
+   ]
+  },
+  {
+   "name": "bathroom",
+   "node": "room_bathroom",
+   "floor_y": 0.3,
+   "surface": "tile",
+   "ceiling": "flat, exposed joists",
+   "min": [
+    -3.75,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    -1.25,
+    3.05,
+    -4.15
+   ]
+  },
+  {
+   "name": "entrance",
+   "node": "room_entrance",
+   "floor_y": 0.3,
+   "surface": "tile",
+   "ceiling": "flat, exposed joists",
+   "min": [
+    -3.75,
+    0.3,
+    -4.0
+   ],
+   "max": [
+    -1.25,
+    3.05,
+    -0.65
+   ]
+  },
+  {
+   "name": "garage",
+   "node": "room_garage",
+   "floor_y": 0.06,
+   "surface": "concrete",
+   "ceiling": "open to the roof, tie beams",
+   "min": [
+    -11.8,
+    0.06,
+    -8.0
+   ],
+   "max": [
+    -4.0,
+    4.85,
+    -2.8
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "node": "door_front",
+   "kind": "swing",
+   "pos": [
+    -2.947,
+    0.308,
+    -0.65
+   ],
+   "width": 0.894,
+   "height": 2.04,
+   "open_angle": 95,
+   "closed_leaf_dir": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "node": "door_bathroom",
+   "kind": "swing",
+   "pos": [
+    -3.297,
+    0.308,
+    -4.15
+   ],
+   "width": 0.894,
+   "height": 2.04,
+   "open_angle": 90,
+   "closed_leaf_dir": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "node": "door_bedroom",
+   "kind": "swing",
+   "pos": [
+    -0.797,
+    0.308,
+    -4.15
+   ],
+   "width": 0.894,
+   "height": 2.04,
+   "open_angle": 90,
+   "closed_leaf_dir": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "node": "door_garage_inner",
+   "kind": "swing",
+   "pos": [
+    -4.0,
+    0.308,
+    -2.953
+   ],
+   "width": 0.894,
+   "height": 2.04,
+   "open_angle": 90,
+   "closed_leaf_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "node": "door_deck",
+   "kind": "swing",
+   "pos": [
+    10.0,
+    0.308,
+    -1.353
+   ],
+   "width": 0.894,
+   "height": 2.04,
+   "open_angle": -95,
+   "closed_leaf_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "node": "garage_door",
+   "kind": "lift",
+   "pos": [
+    -11.763,
+    0.06,
+    -5.4
+   ],
+   "width": 2.5,
+   "height": 2.0,
+   "travel": 1.95,
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "node": "door_fridge",
+   "kind": "swing",
+   "pos": [
+    -1.08,
+    0.3,
+    -1.39
+   ],
+   "width": 0.7,
+   "height": 1.85,
+   "open_angle": 90,
+   "closed_leaf_dir": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "node": "door_cabinet",
+   "kind": "swing",
+   "pos": [
+    -1.73,
+    0.3,
+    -3.15
+   ],
+   "width": 0.8,
+   "height": 1.95,
+   "open_angle": 95,
+   "closed_leaf_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "node": "door_shower",
+   "kind": "swing",
+   "pos": [
+    -3.7,
+    0.365,
+    -6.95
+   ],
+   "width": 0.92,
+   "height": 1.93,
+   "open_angle": -90,
+   "closed_leaf_dir": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "node": "door_wardrobe_l",
+   "kind": "swing",
+   "pos": [
+    -0.478,
+    0.3,
+    -6.2
+   ],
+   "width": 0.7,
+   "height": 2.1,
+   "open_angle": -92,
+   "closed_leaf_dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "node": "door_wardrobe_r",
+   "kind": "swing",
+   "pos": [
+    -0.478,
+    0.3,
+    -7.6
+   ],
+   "width": 0.7,
+   "height": 2.1,
+   "open_angle": 92,
+   "closed_leaf_dir": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "node": "door_stove",
+   "kind": "swing",
+   "pos": [
+    7.068,
+    0.683,
+    -6.592
+   ],
+   "width": 0.464,
+   "height": 0.414,
+   "open_angle": -110,
+   "closed_leaf_dir": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "node": "window_living",
+   "kind": "swing",
+   "pos": [
+    5.245,
+    1.145,
+    -0.547
+   ],
+   "open_angle": 80,
+   "width": 0.71,
+   "height": 1.26,
+   "closed_leaf_dir": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "node": "window_bedroom",
+   "kind": "swing",
+   "pos": [
+    1.655,
+    1.295,
+    -8.053
+   ],
+   "open_angle": 80,
+   "width": 0.655,
+   "height": 1.06,
+   "closed_leaf_dir": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "window_openings": [
+  {
+   "id": "entrance",
+   "wall": "house south",
+   "x": [
+    -1.95,
+    -1.45
+   ],
+   "y": [
+    1.3,
+    2.3
+   ],
+   "z": -0.4
+  },
+  {
+   "id": "kitchen",
+   "wall": "house south",
+   "x": [
+    0.5,
+    1.7
+   ],
+   "y": [
+    1.4,
+    2.4
+   ],
+   "z": -0.4
+  },
+  {
+   "id": "kitchen2",
+   "wall": "house south",
+   "x": [
+    3.05,
+    3.85
+   ],
+   "y": [
+    1.4,
+    2.4
+   ],
+   "z": -0.4
+  },
+  {
+   "id": "living",
+   "wall": "house south",
+   "x": [
+    5.2,
+    6.0
+   ],
+   "y": [
+    1.1,
+    2.45
+   ],
+   "z": -0.4
+  },
+  {
+   "id": "living_fix",
+   "wall": "house south",
+   "x": [
+    6.6,
+    8.6
+   ],
+   "y": [
+    1.1,
+    2.45
+   ],
+   "z": -0.4
+  },
+  {
+   "id": "bathroom",
+   "wall": "house north",
+   "x": [
+    -2.6,
+    -2.1
+   ],
+   "y": [
+    1.75,
+    2.35
+   ],
+   "z": -8.2
+  },
+  {
+   "id": "bedroom",
+   "wall": "house north",
+   "x": [
+    0.3,
+    1.7
+   ],
+   "y": [
+    1.25,
+    2.4
+   ],
+   "z": -8.2
+  },
+  {
+   "id": "living_n",
+   "wall": "house north",
+   "x": [
+    8.45,
+    9.35
+   ],
+   "y": [
+    1.2,
+    2.4
+   ],
+   "z": -8.2
+  },
+  {
+   "id": "garage_n",
+   "wall": "garage north",
+   "x": [
+    -6.7,
+    -5.5
+   ],
+   "y": [
+    1.21,
+    2.01
+   ],
+   "z": -8.2
+  },
+  {
+   "id": "garage_s",
+   "wall": "garage south",
+   "x": [
+    -6.9,
+    -5.9
+   ],
+   "y": [
+    1.21,
+    2.01
+   ],
+   "z": -2.6
+  },
+  {
+   "id": "east_gable",
+   "wall": "house east (timber-framed glazing, fixed)",
+   "x": 10.0,
+   "z": [
+    -7.35,
+    -1.25
+   ],
+   "y": [
+    0.51,
+    5.637
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "node": "light_kitchen",
+   "pos": [
+    2.7,
+    1.9,
+    -2.9
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "intensity": 0.9,
+   "range": 7.0,
+   "group": "kitchen"
+  },
+  {
+   "node": "light_entrance",
+   "pos": [
+    -2.5,
+    2.87,
+    -2.3
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "intensity": 0.75,
+   "range": 6.0,
+   "group": "entrance"
+  },
+  {
+   "node": "light_bathroom",
+   "pos": [
+    -2.5,
+    2.87,
+    -5.75
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.93,
+    0.82
+   ],
+   "intensity": 0.8,
+   "range": 6.0,
+   "group": "bathroom"
+  },
+  {
+   "node": "light_bedroom",
+   "pos": [
+    1.7,
+    2.45,
+    -5.9
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "intensity": 0.85,
+   "range": 7.0,
+   "group": "bedroom"
+  },
+  {
+   "node": "light_bedside",
+   "pos": [
+    4.05,
+    1.32,
+    -4.85
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "intensity": 0.35,
+   "range": 3.5,
+   "group": "bedroom"
+  },
+  {
+   "node": "light_living",
+   "pos": [
+    6.9,
+    2.55,
+    -4.3
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "intensity": 1.0,
+   "range": 10.0,
+   "group": "living"
+  },
+  {
+   "node": "light_living_lamp",
+   "pos": [
+    9.3,
+    1.8,
+    -6.3
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "intensity": 0.5,
+   "range": 5.5,
+   "group": "living"
+  },
+  {
+   "node": "light_garage",
+   "pos": [
+    -8.0,
+    2.94,
+    -5.4
+   ],
+   "type": "point",
+   "color": [
+    0.9,
+    0.95,
+    1.0
+   ],
+   "intensity": 1.0,
+   "range": 11.0,
+   "group": "garage"
+  },
+  {
+   "node": "light_porch",
+   "pos": [
+    -3.32,
+    2.07,
+    -0.0
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "intensity": 0.6,
+   "range": 7.0,
+   "group": "porch"
+  },
+  {
+   "node": "light_deck",
+   "pos": [
+    10.45,
+    2.12,
+    -0.86
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.8,
+    0.56
+   ],
+   "intensity": 0.7,
+   "range": 9.0,
+   "group": "deck"
+  }
+ ],
+ "switches": [
+  {
+   "node": "switch_kitchen",
+   "pos": [
+    -1.08,
+    1.4,
+    -1.74
+   ],
+   "group": "kitchen",
+   "facing": [
+    1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "switch_entrance",
+   "pos": [
+    -1.27,
+    1.4,
+    -1.74
+   ],
+   "group": "entrance",
+   "facing": [
+    -1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "switch_porch",
+   "pos": [
+    -1.27,
+    1.4,
+    -1.6
+   ],
+   "group": "porch",
+   "facing": [
+    -1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "switch_bathroom",
+   "pos": [
+    -2.16,
+    1.4,
+    -4.17
+   ],
+   "group": "bathroom",
+   "facing": [
+    0,
+    0.0,
+    -1
+   ]
+  },
+  {
+   "node": "switch_bedroom",
+   "pos": [
+    0.36,
+    1.4,
+    -4.17
+   ],
+   "group": "bedroom",
+   "facing": [
+    0,
+    0.0,
+    -1
+   ]
+  },
+  {
+   "node": "switch_living",
+   "pos": [
+    4.54,
+    1.4,
+    -4.075
+   ],
+   "group": "living",
+   "facing": [
+    1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "switch_deck",
+   "pos": [
+    9.73,
+    1.4,
+    -1.02
+   ],
+   "group": "deck",
+   "facing": [
+    -1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "switch_garage",
+   "pos": [
+    -4.02,
+    1.4,
+    -4.02
+   ],
+   "group": "garage",
+   "facing": [
+    -1,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "node": "ix_sink_kitchen",
+   "pos": [
+    1.1,
+    1.25,
+    -0.98
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    -1
+   ]
+  },
+  {
+   "node": "ix_stove_hob",
+   "pos": [
+    2.57,
+    1.25,
+    -1.0
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    -1
+   ]
+  },
+  {
+   "node": "ix_coffee_machine",
+   "pos": [
+    0.02,
+    1.4,
+    -1.07
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    -1
+   ]
+  },
+  {
+   "node": "ix_fridge_main",
+   "pos": [
+    -0.73,
+    1.4,
+    -1.41
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    -1
+   ]
+  },
+  {
+   "node": "ix_storage_cabinet",
+   "pos": [
+    -1.75,
+    1.4,
+    -3.55
+   ],
+   "toward_user": [
+    -1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "ix_shower_main",
+   "pos": [
+    -3.25,
+    1.5,
+    -6.92
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "node": "ix_toilet_main",
+   "pos": [
+    -1.85,
+    0.75,
+    -7.5
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "node": "ix_sink_bathroom",
+   "pos": [
+    -1.55,
+    1.2,
+    -5.4
+   ],
+   "toward_user": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "node": "ix_storage_wardrobe",
+   "pos": [
+    -0.458,
+    1.4,
+    -6.9
+   ],
+   "toward_user": [
+    1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "ix_computer_desk",
+   "pos": [
+    1.02,
+    1.223,
+    -7.654
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "node": "ix_bed_main",
+   "pos": [
+    3.3,
+    0.92,
+    -6.0
+   ],
+   "toward_user": [
+    -1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "ix_fireplace_main",
+   "pos": [
+    7.3,
+    0.81,
+    -6.572
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "node": "ix_tv_main",
+   "pos": [
+    5.54,
+    1.221,
+    -7.704
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "node": "ix_dogbed_main",
+   "pos": [
+    8.95,
+    0.48,
+    -7.38
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "node": "ix_sofa_main",
+   "pos": [
+    6.3,
+    0.75,
+    -4.62
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    -1
+   ]
+  },
+  {
+   "node": "ix_workbench_garage",
+   "pos": [
+    -6.8,
+    1.01,
+    -7.34
+   ],
+   "toward_user": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "node": "ix_storage_freezer",
+   "pos": [
+    -4.75,
+    0.96,
+    -6.0
+   ],
+   "toward_user": [
+    -1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "ix_mailbox_main",
+   "pos": [
+    -17.47,
+    1.18,
+    -10.2
+   ],
+   "toward_user": [
+    -1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "ix_woodpile_main",
+   "pos": [
+    -9.85,
+    1.0,
+    -1.61
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "node": "ix_radio_kitchen",
+   "pos": [
+    3.27,
+    1.4,
+    -0.95
+   ],
+   "toward_user": [
+    0,
+    0.0,
+    -1
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "node": "spawn_coffee_cup",
+   "pos": [
+    0.3,
+    1.2,
+    -1.01
+   ],
+   "facing": [
+    0,
+    0.0,
+    -1
+   ]
+  },
+  {
+   "node": "spawn_player_bed",
+   "pos": [
+    2.9,
+    0.3,
+    -4.78
+   ],
+   "facing": [
+    -1,
+    0.0,
+    0
+   ]
+  },
+  {
+   "node": "spawn_dog",
+   "pos": [
+    8.95,
+    0.45,
+    -7.38
+   ],
+   "facing": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "heading_deg": 270.0,
+   "node": "spawn_pickup",
+   "pos": [
+    -15.5,
+    0.0,
+    -5.4
+   ],
+   "facing": [
+    -1,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "node": "water_sink_kitchen",
+   "pos": [
+    1.1,
+    1.43,
+    -0.935
+   ]
+  },
+  {
+   "node": "water_shower",
+   "pos": [
+    -3.45,
+    2.33,
+    -7.5
+   ]
+  },
+  {
+   "node": "water_sink_bathroom",
+   "pos": [
+    -1.435,
+    1.23,
+    -5.4
+   ]
+  },
+  {
+   "node": "fire_stove",
+   "pos": [
+    7.3,
+    0.73,
+    -6.91
+   ]
+  },
+  {
+   "node": "smoke_chimney",
+   "pos": [
+    7.3,
+    7.25,
+    -8.36
+   ]
+  }
+ ],
+ "surfaces": [
+  {
+   "node": "mirror_bathroom",
+   "pos": [
+    -1.262,
+    1.725,
+    -5.4
+   ],
+   "size": [
+    0.7,
+    0.75
+   ],
+   "normal": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "node": "computer_screen",
+   "pos": [
+    1.02,
+    1.223,
+    -7.654
+   ],
+   "size": [
+    0.31,
+    0.2
+   ],
+   "normal": [
+    0,
+    0.0,
+    1
+   ]
+  },
+  {
+   "node": "tv_screen",
+   "pos": [
+    5.54,
+    1.221,
+    -7.704
+   ],
+   "size": [
+    0.984,
+    0.562
+   ],
+   "normal": [
+    0,
+    0.0,
+    1
+   ]
+  }
+ ],
+ "floors": [
+  {
+   "node": "floor_1",
+   "surface": "wood",
+   "y": 0.3,
+   "min": [
+    4.425,
+    -8.05
+   ],
+   "max": [
+    9.85,
+    -0.55
+   ]
+  },
+  {
+   "node": "floor_2",
+   "surface": "wood",
+   "y": 0.3,
+   "min": [
+    -1.175,
+    -4.075
+   ],
+   "max": [
+    4.425,
+    -0.55
+   ]
+  },
+  {
+   "node": "floor_3",
+   "surface": "wood",
+   "y": 0.3,
+   "min": [
+    -1.175,
+    -8.05
+   ],
+   "max": [
+    4.425,
+    -4.075
+   ]
+  },
+  {
+   "node": "floor_4",
+   "surface": "tile",
+   "y": 0.3,
+   "min": [
+    -4.0,
+    -8.05
+   ],
+   "max": [
+    -1.175,
+    -4.075
+   ]
+  },
+  {
+   "node": "floor_5",
+   "surface": "tile",
+   "y": 0.3,
+   "min": [
+    -4.0,
+    -4.075
+   ],
+   "max": [
+    -1.175,
+    -0.4
+   ]
+  },
+  {
+   "node": "floor_6",
+   "surface": "concrete",
+   "y": 0.06,
+   "min": [
+    -12.3,
+    -8.2
+   ],
+   "max": [
+    -4.0,
+    -2.6
+   ]
+  },
+  {
+   "node": "floor_7",
+   "surface": "concrete",
+   "y": 0.05,
+   "min": [
+    -13.2,
+    -6.95
+   ],
+   "max": [
+    -12.0,
+    -3.85
+   ]
+  },
+  {
+   "node": "floor_8",
+   "surface": "wood",
+   "y": 0.28,
+   "min": [
+    -4.0,
+    -0.42
+   ],
+   "max": [
+    -1.0,
+    1.25
+   ]
+  },
+  {
+   "node": "floor_9",
+   "surface": "wood",
+   "y": 0.28,
+   "min": [
+    9.98,
+    -8.4
+   ],
+   "max": [
+    13.4,
+    -0.2
+   ]
+  },
+  {
+   "node": "floor_10",
+   "surface": "stone",
+   "y": 0.37,
+   "min": [
+    6.3,
+    -7.53
+   ],
+   "max": [
+    8.3,
+    -6.28
+   ]
+  },
+  {
+   "node": "floor_11",
+   "surface": "wood",
+   "y": 0.3,
+   "min": [
+    -5.0,
+    -4.05
+   ],
+   "max": [
+    -3.74,
+    -2.8
+   ]
+  }
+ ],
+ "ramps": [
+  {
+   "node": "ramp_1",
+   "surface": "wood",
+   "low": [
+    -2.5,
+    0.0,
+    1.91
+   ],
+   "high": [
+    -2.5,
+    0.28,
+    1.23
+   ],
+   "width": 1.5
+  },
+  {
+   "node": "ramp_2",
+   "surface": "wood",
+   "low": [
+    14.06,
+    0.0,
+    -1.9
+   ],
+   "high": [
+    13.38,
+    0.28,
+    -1.9
+   ],
+   "width": 2.0
+  },
+  {
+   "node": "ramp_3",
+   "surface": "wood",
+   "low": [
+    -5.42,
+    0.06,
+    -3.425
+   ],
+   "high": [
+    -5.0,
+    0.3,
+    -3.425
+   ],
+   "width": 1.25
+  },
+  {
+   "node": "ramp_4",
+   "surface": "wood",
+   "low": [
+    -4.5,
+    0.06,
+    -4.47
+   ],
+   "high": [
+    -4.5,
+    0.3,
+    -4.05
+   ],
+   "width": 1.0
+  }
+ ],
+ "colliders": [
+  {
+   "node": "col_1",
+   "min": [
+    -4.0,
+    0.0,
+    -0.65
+   ],
+   "max": [
+    -2.99,
+    3.4,
+    -0.4
+   ]
+  },
+  {
+   "node": "col_2",
+   "min": [
+    -2.01,
+    0.0,
+    -0.65
+   ],
+   "max": [
+    -1.175,
+    3.4,
+    -0.4
+   ]
+  },
+  {
+   "node": "col_3",
+   "min": [
+    -1.175,
+    0.0,
+    -0.65
+   ],
+   "max": [
+    4.5,
+    3.4,
+    -0.4
+   ]
+  },
+  {
+   "node": "col_4",
+   "min": [
+    4.5,
+    0.0,
+    -0.65
+   ],
+   "max": [
+    10.0,
+    3.4,
+    -0.4
+   ]
+  },
+  {
+   "node": "col_5",
+   "min": [
+    -4.0,
+    0.0,
+    -8.2
+   ],
+   "max": [
+    -1.175,
+    3.4,
+    -7.95
+   ]
+  },
+  {
+   "node": "col_6",
+   "min": [
+    -1.175,
+    0.0,
+    -8.2
+   ],
+   "max": [
+    4.425,
+    3.4,
+    -7.95
+   ]
+  },
+  {
+   "node": "col_7",
+   "min": [
+    4.425,
+    0.0,
+    -8.2
+   ],
+   "max": [
+    10.0,
+    3.4,
+    -7.95
+   ]
+  },
+  {
+   "node": "col_8",
+   "min": [
+    -4.0,
+    0.0,
+    -2.6
+   ],
+   "max": [
+    -3.75,
+    3.2,
+    -0.65
+   ]
+  },
+  {
+   "node": "col_9",
+   "min": [
+    -4.0,
+    0.0,
+    -2.91
+   ],
+   "max": [
+    -3.75,
+    3.2,
+    -2.6
+   ]
+  },
+  {
+   "node": "col_10",
+   "min": [
+    -4.0,
+    0.0,
+    -7.95
+   ],
+   "max": [
+    -3.75,
+    3.2,
+    -3.89
+   ]
+  },
+  {
+   "node": "col_11",
+   "min": [
+    -1.25,
+    0.28,
+    -1.9
+   ],
+   "max": [
+    -1.1,
+    3.05,
+    -0.65
+   ]
+  },
+  {
+   "node": "col_12",
+   "min": [
+    -1.25,
+    0.28,
+    -4.0
+   ],
+   "max": [
+    -1.1,
+    3.05,
+    -3.1
+   ]
+  },
+  {
+   "node": "col_13",
+   "min": [
+    -1.25,
+    0.28,
+    -7.95
+   ],
+   "max": [
+    -1.1,
+    3.05,
+    -4.15
+   ]
+  },
+  {
+   "node": "col_14",
+   "min": [
+    -3.75,
+    0.28,
+    -4.15
+   ],
+   "max": [
+    -3.34,
+    3.05,
+    -4.0
+   ]
+  },
+  {
+   "node": "col_15",
+   "min": [
+    -2.36,
+    0.28,
+    -4.15
+   ],
+   "max": [
+    -1.25,
+    3.05,
+    -4.0
+   ]
+  },
+  {
+   "node": "col_16",
+   "min": [
+    -1.25,
+    0.28,
+    -4.15
+   ],
+   "max": [
+    -0.84,
+    3.05,
+    -4.0
+   ]
+  },
+  {
+   "node": "col_17",
+   "min": [
+    0.14,
+    0.28,
+    -4.15
+   ],
+   "max": [
+    4.35,
+    3.05,
+    -4.0
+   ]
+  },
+  {
+   "node": "col_18",
+   "min": [
+    4.35,
+    0.28,
+    -7.95
+   ],
+   "max": [
+    4.5,
+    3.05,
+    -4.0
+   ]
+  },
+  {
+   "node": "col_19",
+   "min": [
+    4.33,
+    0.3,
+    -0.82
+   ],
+   "max": [
+    4.52,
+    3.05,
+    -0.65
+   ]
+  },
+  {
+   "node": "col_20",
+   "min": [
+    -12.0,
+    0.0,
+    -8.2
+   ],
+   "max": [
+    -4.0,
+    3.25,
+    -8.0
+   ]
+  },
+  {
+   "node": "col_21",
+   "min": [
+    -12.0,
+    0.0,
+    -2.8
+   ],
+   "max": [
+    -4.0,
+    3.25,
+    -2.6
+   ]
+  },
+  {
+   "node": "col_22",
+   "min": [
+    -12.0,
+    0.0,
+    -4.15
+   ],
+   "max": [
+    -11.8,
+    3.1,
+    -2.8
+   ]
+  },
+  {
+   "node": "col_23",
+   "min": [
+    -12.0,
+    0.0,
+    -8.0
+   ],
+   "max": [
+    -11.8,
+    3.1,
+    -6.65
+   ]
+  },
+  {
+   "node": "col_24",
+   "min": [
+    9.75,
+    0.0,
+    -1.18
+   ],
+   "max": [
+    10.0,
+    3.2,
+    -0.65
+   ]
+  },
+  {
+   "node": "col_25",
+   "min": [
+    9.75,
+    0.0,
+    -7.95
+   ],
+   "max": [
+    10.0,
+    3.2,
+    -7.42
+   ]
+  },
+  {
+   "node": "col_26",
+   "min": [
+    9.75,
+    0.0,
+    -1.32
+   ],
+   "max": [
+    10.0,
+    2.7,
+    -1.18
+   ]
+  },
+  {
+   "node": "col_27",
+   "min": [
+    9.75,
+    0.0,
+    -2.42
+   ],
+   "max": [
+    10.0,
+    2.7,
+    -2.28
+   ]
+  },
+  {
+   "node": "col_28",
+   "min": [
+    9.75,
+    0.0,
+    -4.37
+   ],
+   "max": [
+    10.0,
+    2.7,
+    -4.23
+   ]
+  },
+  {
+   "node": "col_29",
+   "min": [
+    9.75,
+    0.0,
+    -6.32
+   ],
+   "max": [
+    10.0,
+    2.7,
+    -6.18
+   ]
+  },
+  {
+   "node": "col_30",
+   "min": [
+    9.75,
+    0.0,
+    -7.42
+   ],
+   "max": [
+    10.0,
+    2.7,
+    -7.28
+   ]
+  },
+  {
+   "node": "col_31",
+   "min": [
+    9.75,
+    0.0,
+    -7.35
+   ],
+   "max": [
+    10.0,
+    2.7,
+    -2.35
+   ]
+  },
+  {
+   "node": "col_32",
+   "min": [
+    -3.94,
+    0.28,
+    1.01
+   ],
+   "max": [
+    -3.76,
+    2.72,
+    1.19
+   ]
+  },
+  {
+   "node": "col_33",
+   "min": [
+    -1.24,
+    0.28,
+    1.01
+   ],
+   "max": [
+    -1.06,
+    2.72,
+    1.19
+   ]
+  },
+  {
+   "node": "col_34",
+   "min": [
+    -3.9,
+    0.28,
+    -0.4
+   ],
+   "max": [
+    -3.8,
+    1.23,
+    1.02
+   ]
+  },
+  {
+   "node": "col_35",
+   "min": [
+    -1.2,
+    0.28,
+    -0.4
+   ],
+   "max": [
+    -1.1,
+    1.23,
+    1.02
+   ]
+  },
+  {
+   "node": "col_36",
+   "min": [
+    10.1,
+    0.28,
+    -0.3
+   ],
+   "max": [
+    13.35,
+    1.28,
+    -0.2
+   ]
+  },
+  {
+   "node": "col_37",
+   "min": [
+    10.1,
+    0.28,
+    -8.4
+   ],
+   "max": [
+    13.35,
+    1.28,
+    -8.3
+   ]
+  },
+  {
+   "node": "col_38",
+   "min": [
+    13.3,
+    0.28,
+    -0.9
+   ],
+   "max": [
+    13.4,
+    1.28,
+    -0.25
+   ]
+  },
+  {
+   "node": "col_39",
+   "min": [
+    13.3,
+    0.28,
+    -8.35
+   ],
+   "max": [
+    13.4,
+    1.28,
+    -2.9
+   ]
+  },
+  {
+   "node": "col_40",
+   "min": [
+    6.65,
+    0.0,
+    -8.82
+   ],
+   "max": [
+    7.95,
+    3.5,
+    -8.2
+   ]
+  },
+  {
+   "node": "col_41",
+   "min": [
+    6.55,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    8.05,
+    3.4,
+    -7.53
+   ]
+  },
+  {
+   "node": "col_42",
+   "min": [
+    -11.4,
+    0.0,
+    -2.56
+   ],
+   "max": [
+    -8.3,
+    1.75,
+    -1.61
+   ]
+  },
+  {
+   "node": "col_43",
+   "min": [
+    -9.84,
+    0.0,
+    0.96
+   ],
+   "max": [
+    -9.36,
+    0.46,
+    1.44
+   ]
+  },
+  {
+   "node": "col_44",
+   "min": [
+    -17.46,
+    0.0,
+    -10.3
+   ],
+   "max": [
+    -16.98,
+    1.3,
+    -10.1
+   ]
+  },
+  {
+   "node": "col_45",
+   "min": [
+    -0.38,
+    0.3,
+    -1.27
+   ],
+   "max": [
+    3.65,
+    1.22,
+    -0.65
+   ]
+  },
+  {
+   "node": "col_46",
+   "min": [
+    -0.38,
+    1.75,
+    -0.99
+   ],
+   "max": [
+    0.42,
+    2.5,
+    -0.65
+   ]
+  },
+  {
+   "node": "col_47",
+   "min": [
+    1.78,
+    1.75,
+    -1.05
+   ],
+   "max": [
+    2.92,
+    2.5,
+    -0.65
+   ]
+  },
+  {
+   "node": "col_48",
+   "min": [
+    -1.08,
+    0.3,
+    -1.33
+   ],
+   "max": [
+    -0.38,
+    2.15,
+    -0.67
+   ]
+  },
+  {
+   "node": "col_49",
+   "min": [
+    -3.75,
+    0.3,
+    -2.55
+   ],
+   "max": [
+    -3.33,
+    0.78,
+    -0.95
+   ]
+  },
+  {
+   "node": "col_50",
+   "min": [
+    -1.7,
+    0.3,
+    -3.95
+   ],
+   "max": [
+    -1.25,
+    2.25,
+    -3.15
+   ]
+  },
+  {
+   "node": "col_51",
+   "min": [
+    -2.77,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    -2.73,
+    2.3,
+    -6.95
+   ]
+  },
+  {
+   "node": "col_52",
+   "min": [
+    -3.75,
+    0.3,
+    -6.97
+   ],
+   "max": [
+    -3.7,
+    2.3,
+    -6.93
+   ]
+  },
+  {
+   "node": "col_53",
+   "min": [
+    -2.06,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    -1.64,
+    1.13,
+    -7.29
+   ]
+  },
+  {
+   "node": "col_54",
+   "min": [
+    -1.75,
+    0.3,
+    -5.87
+   ],
+   "max": [
+    -1.25,
+    1.14,
+    -4.93
+   ]
+  },
+  {
+   "node": "col_55",
+   "min": [
+    -3.75,
+    0.7,
+    -5.85
+   ],
+   "max": [
+    -3.66,
+    1.95,
+    -5.25
+   ]
+  },
+  {
+   "node": "col_56",
+   "min": [
+    -1.1,
+    0.3,
+    -7.6
+   ],
+   "max": [
+    -0.5,
+    2.4,
+    -6.2
+   ]
+  },
+  {
+   "node": "col_57",
+   "min": [
+    2.0,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    2.9,
+    0.99,
+    -7.85
+   ]
+  },
+  {
+   "node": "col_58",
+   "min": [
+    6.95,
+    0.3,
+    -7.2
+   ],
+   "max": [
+    7.65,
+    1.26,
+    -6.62
+   ]
+  },
+  {
+   "node": "col_59",
+   "min": [
+    4.62,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    6.46,
+    2.5,
+    -7.55
+   ]
+  },
+  {
+   "node": "col_60",
+   "min": [
+    6.7,
+    0.3,
+    -1.15
+   ],
+   "max": [
+    8.5,
+    0.79,
+    -0.65
+   ]
+  },
+  {
+   "node": "col_61",
+   "min": [
+    9.18,
+    0.3,
+    -6.42
+   ],
+   "max": [
+    9.42,
+    1.96,
+    -6.18
+   ]
+  },
+  {
+   "node": "col_62",
+   "min": [
+    8.5,
+    0.3,
+    -7.95
+   ],
+   "max": [
+    9.3,
+    0.89,
+    -7.85
+   ]
+  },
+  {
+   "node": "col_63",
+   "min": [
+    -8.2,
+    0.06,
+    -8.0
+   ],
+   "max": [
+    -5.4,
+    0.96,
+    -7.34
+   ]
+  },
+  {
+   "node": "col_64",
+   "min": [
+    -11.6,
+    0.06,
+    -8.0
+   ],
+   "max": [
+    -8.7,
+    2.06,
+    -7.5
+   ]
+  },
+  {
+   "node": "col_65",
+   "min": [
+    -4.72,
+    0.06,
+    -6.75
+   ],
+   "max": [
+    -4.02,
+    0.94,
+    -5.25
+   ]
+  }
+ ],
+ "furniture": [
+  {
+   "model": "props/sofa_leather",
+   "pos": [
+    6.3,
+    0.3,
+    -4.6
+   ],
+   "rotY_deg": 180,
+   "scale": 1.0,
+   "room": "living"
+  },
+  {
+   "model": "props/throw_pillows",
+   "pos": [
+    6.3,
+    0.68,
+    -4.5
+   ],
+   "rotY_deg": 180,
+   "scale": 0.9,
+   "room": "living"
+  },
+  {
+   "model": "props/coffee_table",
+   "pos": [
+    6.3,
+    0.312,
+    -5.62
+   ],
+   "rotY_deg": 0,
+   "scale": 0.7,
+   "room": "living"
+  },
+  {
+   "model": "props/lounge_chair",
+   "pos": [
+    8.7,
+    0.3,
+    -5.2
+   ],
+   "rotY_deg": -120,
+   "scale": 1.0,
+   "room": "living"
+  },
+  {
+   "model": "props/sideboard",
+   "pos": [
+    6.3,
+    0.3,
+    -3.72
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "living"
+  },
+  {
+   "model": "props/bookshelf",
+   "pos": [
+    4.8,
+    0.3,
+    -5.75
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "living"
+  },
+  {
+   "model": "props/plant_tall",
+   "pos": [
+    9.25,
+    0.3,
+    -3.1
+   ],
+   "rotY_deg": 30,
+   "scale": 1.0,
+   "room": "living"
+  },
+  {
+   "model": "props/wicker_basket",
+   "pos": [
+    6.05,
+    1.13,
+    -3.72
+   ],
+   "rotY_deg": 10,
+   "scale": 1.0,
+   "room": "living"
+  },
+  {
+   "model": "props/lantern",
+   "pos": [
+    6.72,
+    1.13,
+    -3.74
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "living"
+  },
+  {
+   "model": "props/picture_landscape",
+   "pos": [
+    4.502,
+    1.92,
+    -4.47
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "living"
+  },
+  {
+   "model": "props/wooden_bucket",
+   "pos": [
+    8.35,
+    0.37,
+    -6.95
+   ],
+   "rotY_deg": 0,
+   "scale": 0.8,
+   "room": "living"
+  },
+  {
+   "model": "props/dining_table",
+   "pos": [
+    2.7,
+    0.3,
+    -2.9
+   ],
+   "rotY_deg": 0,
+   "scale": 0.82,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/dining_chair",
+   "pos": [
+    2.25,
+    0.3,
+    -3.62
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/dining_chair",
+   "pos": [
+    3.15,
+    0.3,
+    -3.62
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/dining_chair",
+   "pos": [
+    2.25,
+    0.3,
+    -2.16
+   ],
+   "rotY_deg": 180,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/dining_chair",
+   "pos": [
+    3.15,
+    0.3,
+    -2.16
+   ],
+   "rotY_deg": 172,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/wooden_bowl",
+   "pos": [
+    2.7,
+    1.013,
+    -2.92
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/apple",
+   "pos": [
+    2.67,
+    1.043,
+    -2.93
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/apple",
+   "pos": [
+    2.75,
+    1.043,
+    -2.89
+   ],
+   "rotY_deg": 70,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/apple",
+   "pos": [
+    2.7,
+    1.048,
+    -2.98
+   ],
+   "rotY_deg": 200,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/milk_jug",
+   "pos": [
+    -0.25,
+    1.2,
+    -0.95
+   ],
+   "rotY_deg": 200,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/cutting_board",
+   "pos": [
+    1.64,
+    1.2,
+    -0.99
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/croissant",
+   "pos": [
+    1.64,
+    1.24,
+    -1.01
+   ],
+   "rotY_deg": 30,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/kettle",
+   "pos": [
+    2.0,
+    1.2,
+    -0.95
+   ],
+   "rotY_deg": 150,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/pan",
+   "pos": [
+    2.74,
+    1.232,
+    -0.82
+   ],
+   "rotY_deg": 25,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/enamel_pot",
+   "pos": [
+    2.4,
+    1.232,
+    -1.09
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/radio_boombox",
+   "pos": [
+    3.27,
+    1.2,
+    -0.89
+   ],
+   "rotY_deg": 180,
+   "scale": 0.85,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/plant_succulent",
+   "pos": [
+    1.1,
+    1.4,
+    -0.685
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "kitchen"
+  },
+  {
+   "model": "props/bed_double",
+   "pos": [
+    3.3,
+    0.3,
+    -6.0
+   ],
+   "rotY_deg": -90,
+   "scale": 1.0,
+   "room": "bedroom"
+  },
+  {
+   "model": "props/nightstand",
+   "pos": [
+    4.06,
+    0.3,
+    -4.86
+   ],
+   "rotY_deg": -90,
+   "scale": 1.0,
+   "room": "bedroom"
+  },
+  {
+   "model": "props/nightstand",
+   "pos": [
+    4.06,
+    0.3,
+    -7.16
+   ],
+   "rotY_deg": -90,
+   "scale": 1.0,
+   "room": "bedroom"
+  },
+  {
+   "model": "props/bedside_lamp",
+   "pos": [
+    4.08,
+    1.0,
+    -4.86
+   ],
+   "rotY_deg": -90,
+   "scale": 1.0,
+   "room": "bedroom"
+  },
+  {
+   "model": "props/alarm_clock",
+   "pos": [
+    4.02,
+    1.0,
+    -7.16
+   ],
+   "rotY_deg": -90,
+   "scale": 1.0,
+   "room": "bedroom"
+  },
+  {
+   "model": "props/desk_table",
+   "pos": [
+    1.0,
+    0.3,
+    -7.57
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "bedroom"
+  },
+  {
+   "model": "props/dining_chair",
+   "pos": [
+    1.0,
+    0.3,
+    -6.92
+   ],
+   "rotY_deg": 180,
+   "scale": 1.0,
+   "room": "bedroom"
+  },
+  {
+   "model": "props/desk_lamp",
+   "pos": [
+    0.56,
+    1.19,
+    -7.74
+   ],
+   "rotY_deg": 200,
+   "scale": 1.0,
+   "room": "bedroom"
+  },
+  {
+   "model": "props/rubber_boots",
+   "pos": [
+    -3.54,
+    0.35,
+    -1.75
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "entrance"
+  },
+  {
+   "model": "props/hat",
+   "pos": [
+    -3.63,
+    2.155,
+    -1.3
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "entrance"
+  },
+  {
+   "model": "props/binoculars",
+   "pos": [
+    -3.63,
+    2.135,
+    -2.2
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "entrance"
+  },
+  {
+   "model": "props/hunting_rifle",
+   "pos": [
+    -3.685,
+    2.465,
+    -1.75
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "entrance"
+  },
+  {
+   "model": "props/ammo_box",
+   "pos": [
+    -1.47,
+    1.318,
+    -3.5
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "entrance"
+  },
+  {
+   "model": "props/plant_succulent",
+   "pos": [
+    -1.61,
+    1.135,
+    -5.72
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "bathroom"
+  },
+  {
+   "model": "props/tool_chest",
+   "pos": [
+    -7.55,
+    0.96,
+    -7.7
+   ],
+   "rotY_deg": 180,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/cordless_drill",
+   "pos": [
+    -6.45,
+    0.96,
+    -7.6
+   ],
+   "rotY_deg": 160,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/hammer",
+   "pos": [
+    -7.2,
+    1.36,
+    -7.96
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/handsaw",
+   "pos": [
+    -8.06,
+    1.34,
+    -7.955
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/toolbox",
+   "pos": [
+    -9.35,
+    0.71,
+    -7.74
+   ],
+   "rotY_deg": 180,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/thermos",
+   "pos": [
+    -10.65,
+    1.21,
+    -7.75
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/jerrycan",
+   "pos": [
+    -8.45,
+    0.06,
+    -7.78
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/old_tyre",
+   "pos": [
+    -9.5,
+    0.36,
+    -2.9
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/old_tyre",
+   "pos": [
+    -8.82,
+    0.36,
+    -2.92
+   ],
+   "rotY_deg": 8,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/step_ladder",
+   "pos": [
+    -10.9,
+    0.06,
+    -3.12
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/life_jacket",
+   "pos": [
+    -7.8,
+    1.56,
+    -2.91
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/dartboard",
+   "pos": [
+    -4.005,
+    1.81,
+    -6.0
+   ],
+   "rotY_deg": -90,
+   "scale": 1.0,
+   "room": "garage"
+  },
+  {
+   "model": "props/garden_bench",
+   "pos": [
+    -1.5,
+    0.28,
+    -0.13
+   ],
+   "rotY_deg": 0,
+   "scale": 0.8,
+   "room": "porch"
+  },
+  {
+   "model": "props/plant_pot",
+   "pos": [
+    -3.55,
+    0.28,
+    0.8
+   ],
+   "rotY_deg": 40,
+   "scale": 0.8,
+   "room": "porch"
+  },
+  {
+   "model": "props/lantern",
+   "pos": [
+    -1.25,
+    0.28,
+    1.0
+   ],
+   "rotY_deg": 0,
+   "scale": 1.2,
+   "room": "porch"
+  },
+  {
+   "model": "props/rocking_chair",
+   "pos": [
+    11.55,
+    0.18,
+    -6.7
+   ],
+   "rotY_deg": 70,
+   "scale": 1.0,
+   "room": "deck"
+  },
+  {
+   "model": "props/deck_table_set",
+   "pos": [
+    11.9,
+    0.28,
+    -4.3
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "deck"
+  },
+  {
+   "model": "props/planter_box",
+   "pos": [
+    10.55,
+    0.28,
+    -7.92
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "deck"
+  },
+  {
+   "model": "props/planter_box",
+   "pos": [
+    12.95,
+    0.28,
+    -7.4
+   ],
+   "rotY_deg": 90,
+   "scale": 1.0,
+   "room": "deck"
+  },
+  {
+   "model": "props/watering_can",
+   "pos": [
+    10.7,
+    0.28,
+    -7.35
+   ],
+   "rotY_deg": 140,
+   "scale": 1.0,
+   "room": "deck"
+  },
+  {
+   "model": "props/lantern",
+   "pos": [
+    10.45,
+    0.28,
+    -0.62
+   ],
+   "rotY_deg": 0,
+   "scale": 1.3,
+   "room": "deck"
+  },
+  {
+   "model": "props/fire_pit",
+   "pos": [
+    7.5,
+    0.193,
+    6.5
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "yard"
+  },
+  {
+   "model": "props/garden_bench",
+   "pos": [
+    7.5,
+    0.0,
+    8.6
+   ],
+   "rotY_deg": 180,
+   "scale": 1.0,
+   "room": "yard"
+  },
+  {
+   "model": "props/wooden_bucket",
+   "pos": [
+    -8.0,
+    0.0,
+    -2.1
+   ],
+   "rotY_deg": 0,
+   "scale": 1.0,
+   "room": "yard"
+  }
+ ],
+ "props": [
+  {
+   "model": "props/alarm_clock",
+   "source": "polyhaven:alarm_clock_01",
+   "license": "CC0",
+   "triangles": 2016
+  },
+  {
+   "model": "props/ammo_box",
+   "source": "polyhaven:ammo_box",
+   "license": "CC0",
+   "triangles": 1510
+  },
+  {
+   "model": "props/apple",
+   "source": "polyhaven:food_apple_01",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/bed_double",
+   "source": "polyhaven:GothicBed_01",
+   "license": "CC0",
+   "triangles": 6000
+  },
+  {
+   "model": "props/bedside_lamp",
+   "source": "polyhaven:industrial_pipe_lamp",
+   "license": "CC0",
+   "triangles": 2476
+  },
+  {
+   "model": "props/binoculars",
+   "source": "polyhaven:binoculars",
+   "license": "CC0",
+   "triangles": 2961
+  },
+  {
+   "model": "props/bookshelf",
+   "source": "polyhaven:wooden_bookshelf_worn",
+   "license": "CC0",
+   "triangles": 4999
+  },
+  {
+   "model": "props/coffee_table",
+   "source": "polyhaven:WoodenTable_01",
+   "license": "CC0",
+   "triangles": 952
+  },
+  {
+   "model": "props/cordless_drill",
+   "source": "polyhaven:Drill_01",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/croissant",
+   "source": "polyhaven:croissant",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/cutting_board",
+   "source": "polyhaven:wooden_cutting_board",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/dartboard",
+   "source": "polyhaven:dartboard",
+   "license": "CC0",
+   "triangles": 1499
+  },
+  {
+   "model": "props/deck_table_set",
+   "source": "polyhaven:outdoor_table_chair_set_01",
+   "license": "CC0",
+   "triangles": 5078
+  },
+  {
+   "model": "props/desk_lamp",
+   "source": "polyhaven:desk_lamp_arm_01",
+   "license": "CC0",
+   "triangles": 3059
+  },
+  {
+   "model": "props/desk_table",
+   "source": "polyhaven:wooden_table_02",
+   "license": "CC0",
+   "triangles": 196
+  },
+  {
+   "model": "props/dining_chair",
+   "source": "polyhaven:painted_wooden_chair_01",
+   "license": "CC0",
+   "triangles": 724
+  },
+  {
+   "model": "props/dining_table",
+   "source": "polyhaven:dining_table",
+   "license": "CC0",
+   "triangles": 1048
+  },
+  {
+   "model": "props/enamel_pot",
+   "source": "polyhaven:pot_enamel_01",
+   "license": "CC0",
+   "triangles": 1998
+  },
+  {
+   "model": "props/fire_pit",
+   "source": "polyhaven:stone_fire_pit",
+   "license": "CC0",
+   "triangles": 3000
+  },
+  {
+   "model": "props/garden_bench",
+   "source": "polyhaven:painted_wooden_bench",
+   "license": "CC0",
+   "triangles": 630
+  },
+  {
+   "model": "props/hammer",
+   "source": "polyhaven:cross_pein_hammer",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/handsaw",
+   "source": "polyhaven:handsaw_wood",
+   "license": "CC0",
+   "triangles": 1499
+  },
+  {
+   "model": "props/hat",
+   "source": "polyhaven:fishermans_hat",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/hunting_rifle",
+   "source": "polyhaven:bolt_action_rifle_7_62",
+   "license": "CC0",
+   "triangles": 4052
+  },
+  {
+   "model": "props/jerrycan",
+   "source": "polyhaven:metal_jerrycan",
+   "license": "CC0",
+   "triangles": 2499
+  },
+  {
+   "model": "props/kettle",
+   "source": "polyhaven:vintage_electric_kettle",
+   "license": "CC0",
+   "triangles": 2534
+  },
+  {
+   "model": "props/lantern",
+   "source": "polyhaven:Lantern_01",
+   "license": "CC0",
+   "triangles": 2512
+  },
+  {
+   "model": "props/life_jacket",
+   "source": "polyhaven:life_jacket",
+   "license": "CC0",
+   "triangles": 3000
+  },
+  {
+   "model": "props/lounge_chair",
+   "source": "polyhaven:mid_century_lounge_chair",
+   "license": "CC0",
+   "triangles": 4000
+  },
+  {
+   "model": "props/milk_jug",
+   "source": "polyhaven:jug_01",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/nightstand",
+   "source": "polyhaven:ClassicNightstand_01",
+   "license": "CC0",
+   "triangles": 2002
+  },
+  {
+   "model": "props/old_tyre",
+   "source": "polyhaven:old_tyre",
+   "license": "CC0",
+   "triangles": 2000
+  },
+  {
+   "model": "props/pan",
+   "source": "polyhaven:brass_pan_01",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/picture_landscape",
+   "source": "polyhaven:fancy_picture_frame_01",
+   "license": "CC0",
+   "triangles": 938
+  },
+  {
+   "model": "props/plant_pot",
+   "source": "polyhaven:potted_plant_02",
+   "license": "CC0",
+   "triangles": 5019
+  },
+  {
+   "model": "props/plant_succulent",
+   "source": "polyhaven:potted_plant_04",
+   "license": "CC0",
+   "triangles": 1711
+  },
+  {
+   "model": "props/plant_tall",
+   "source": "polyhaven:potted_plant_01",
+   "license": "CC0",
+   "triangles": 8591
+  },
+  {
+   "model": "props/planter_box",
+   "source": "polyhaven:planter_box_01",
+   "license": "CC0",
+   "triangles": 2499
+  },
+  {
+   "model": "props/radio_boombox",
+   "source": "polyhaven:boombox",
+   "license": "CC0",
+   "triangles": 3052
+  },
+  {
+   "model": "props/rocking_chair",
+   "source": "polyhaven:Rockingchair_01",
+   "license": "CC0",
+   "triangles": 4000
+  },
+  {
+   "model": "props/rubber_boots",
+   "source": "polyhaven:rubber_boots",
+   "license": "CC0",
+   "triangles": 3000
+  },
+  {
+   "model": "props/sideboard",
+   "source": "polyhaven:WoodenTable_03",
+   "license": "CC0",
+   "triangles": 2298
+  },
+  {
+   "model": "props/sofa_leather",
+   "source": "polyhaven:sofa_02",
+   "license": "CC0",
+   "triangles": 2728
+  },
+  {
+   "model": "props/step_ladder",
+   "source": "polyhaven:wooden_ladder",
+   "license": "CC0",
+   "triangles": 2997
+  },
+  {
+   "model": "props/thermos",
+   "source": "polyhaven:plastic_thermos",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/throw_pillows",
+   "source": "polyhaven:throw_pillows_01",
+   "license": "CC0",
+   "triangles": 1998
+  },
+  {
+   "model": "props/tool_chest",
+   "source": "polyhaven:metal_tool_chest",
+   "license": "CC0",
+   "triangles": 3315
+  },
+  {
+   "model": "props/toolbox",
+   "source": "polyhaven:metal_toolbox",
+   "license": "CC0",
+   "triangles": 2976
+  },
+  {
+   "model": "props/watering_can",
+   "source": "polyhaven:watering_can_metal_01",
+   "license": "CC0",
+   "triangles": 2499
+  },
+  {
+   "model": "props/wicker_basket",
+   "source": "polyhaven:wicker_basket_01",
+   "license": "CC0",
+   "triangles": 2260
+  },
+  {
+   "model": "props/wooden_bowl",
+   "source": "polyhaven:wooden_bowl_01",
+   "license": "CC0",
+   "triangles": 1500
+  },
+  {
+   "model": "props/wooden_bucket",
+   "source": "polyhaven:wooden_bucket_01",
+   "license": "CC0",
+   "triangles": 1997
+  }
+ ],
+ "props_built_but_unplaced": [],
+ "suggested": {
+  "gravel_apron": [
+   [
+    -20,
+    -13.5
+   ],
+   [
+    -12,
+    -13.5
+   ],
+   [
+    -12,
+    -2.5
+   ],
+   [
+    -20,
+    -2.5
+   ]
+  ],
+  "path_to_pier": [
+   [
+    13.9,
+    -1.9
+   ],
+   [
+    16,
+    4
+   ]
+  ],
+  "fire_pit": [
+   7.5,
+   6.5
+  ],
+  "note": "x, z polygons / points in game space"
+ },
+ "materials": {
+  "special": [
+   "glass",
+   "glass_frosted",
+   "mirror",
+   "screen_tv",
+   "screen_computer",
+   "collision",
+   "emit_living",
+   "emit_kitchen",
+   "emit_bedroom",
+   "emit_bathroom",
+   "emit_entrance",
+   "emit_garage",
+   "emit_porch",
+   "emit_deck"
+  ],
+  "lightmap": "baked ambient occlusion in the glTF occlusionTexture on TEXCOORD_1 (5 atlases: west, east, garage, ext, fit); moving parts and glass carry no lightmap"
+ },
+ "textures": {
+  "polyhaven_cc0": [
+   "bark_brown_02",
+   "concrete_floor_worn_001",
+   "granite_tile_03",
+   "hinoki_planks",
+   "oriented_strand_board",
+   "painted_plaster_wall",
+   "roof_slates_02",
+   "stone_wall",
+   "weathered_brown_planks",
+   "weathered_planks",
+   "wood_cabinet_worn_long",
+   "wood_floor",
+   "wood_plank_wall"
+  ],
+  "procedural": [
+   "tile_white",
+   "rug",
+   "endgrain",
+   "pictures",
+   "clockface",
+   "keyboard",
+   "spines",
+   "pegboard",
+   "gingham"
+  ]
+ },
+ "glb": {
+  "bytes": 5763200,
+  "triangles": 28339,
+  "triangles_visible": 27307,
+  "triangles_helpers": 1032,
+  "nodes": 265,
+  "node_categories": {
+   "chalet": 12,
+   "col": 130,
+   "computer": 2,
+   "door": 22,
+   "fire": 1,
+   "floor": 22,
+   "garage": 2,
+   "ix": 20,
+   "light": 10,
+   "mirror": 2,
+   "ramp": 8,
+   "room": 12,
+   "smoke": 1,
+   "spawn": 4,
+   "switch": 8,
+   "tv": 2,
+   "water": 3,
+   "window": 4
+  },
+  "materials": 106,
+  "images": 68
+ },
+ "node_conventions": {
+  "door": "door_<id>: origin on the hinge axis at floor level, closed at rest; extras open_angle (deg about +y), kind \"swing\"",
+  "garage_door": "extras kind \"lift\", travel (m, straight up)",
+  "window": "window_<id>: opening casements, extras open_angle, kind \"swing\"",
+  "col": "col_<n>: unit cube (-0.5..0.5) scaled, axis aligned; material \"collision\"",
+  "floor": "floor_<n>: unit cube, top face = walking surface; extras surface",
+  "ramp": "ramp_<n>: inclined unit cube, top face = slope",
+  "room": "room_<name>: unit cube = interior volume",
+  "light": "light_<id>: extras type, color, intensity (0-1), range (m), group",
+  "ix": "ix_<kind>_<id>: where the player looks; node -z (three.js) / \"toward_user\" points to the user",
+  "spawn": "spawn_<id>: node -z (three.js) / \"facing\" = facing direction; spawn_pickup has heading_deg (compass, 270 = west)"
+ }
+}

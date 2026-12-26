@@ -1098,7 +1098,7 @@ def make_pbr_material(name, paths, sheen=0.35, sheen_rough=0.5, sheen_tint=(1.0,
     return mat
 
 
-def pack_uvs(ob, margin=0.006):
+def pack_uvs(ob, margin=0.006, merge_overlap=False):
     me = ob.data
     me.uv_layers.active = me.uv_layers['UVMap']
     activate(ob)
@@ -1106,7 +1106,7 @@ def pack_uvs(ob, margin=0.006):
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.select_all(action='SELECT')
     bpy.ops.uv.pack_islands(rotate=True, rotate_method='CARDINAL', scale=True, margin_method='FRACTION',
-                            margin=margin, shape_method='CONCAVE')
+                            margin=margin, shape_method='CONCAVE', merge_overlap=merge_overlap)
     bpy.ops.object.mode_set(mode='OBJECT')
 
 
@@ -2081,7 +2081,7 @@ def build_animal(D):
                        nviews=4, cols=2)
         return None
     # ---- textures ----
-    pack_uvs(body)
+    pack_uvs(body, merge_overlap=D.get('merge_overlap', False))
     g = bake_gbuffer(body, res, groups, ao_samples=8 if FAST else 32, ao_dist=D.get('ao_dist', 0.2),
                      extra=D['bake_extra'](body) if D.get('bake_extra') else None)
     painted = D['paint'](g, eye_c)
@@ -2144,7 +2144,10 @@ def build_animal(D):
     log('clips: %d' % len(info))
     if '--noprev' not in ARGS:
         if '--nomodel' not in ARGS:
+            if D.get('preview_pose'):       # e.g. the duck: rest pose has spread wings, show it standing
+                set_action(arm, bpy.data.actions[D['preview_pose']], 0)
             model_previews(name, objs, Vector(hc), hr, res=(800, 450), samples=20)
+            set_action(arm, None)
         if '--noanim' not in ARGS:
             anim_previews(name, arm, objs, D['anim_shots'], res=(640, 400), samples=16)
     # ---- export ----

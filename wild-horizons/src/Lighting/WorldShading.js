@@ -119,6 +119,32 @@ export function installWorldShading() {
 		#if defined( USE_FOG ) && ! defined( WH_INDOOR )
 		directLight.color *= whCloudShadow( vWhWorld );
 		#endif`);
+  // Lumières d'intérieur (decay > 2) : presque sans effet sur les matériaux d'extérieur, pour ne pas traverser les murs.
+  C.lights_fragment_begin = C.lights_fragment_begin.replace(
+    'getPointLightInfo( pointLight, geometryPosition, directLight );',
+    `getPointLightInfo( pointLight, geometryPosition, directLight );
+		#ifndef WH_INDOOR
+		if ( pointLight.decay > 2.001 ) directLight.color *= 0.07;
+		#endif`);
+  // Intérieurs : le ciel n'éclaire qu'à travers les ouvertures.
+  C.lights_fragment_begin = C.lights_fragment_begin.replace(
+    '#if defined( RE_IndirectSpecular )',
+    `#if defined( WH_INDOOR ) && defined( RE_IndirectDiffuse )
+	irradiance *= 0.42;
+#endif
+#if defined( RE_IndirectSpecular )`);
+  C.lights_fragment_maps = C.lights_fragment_maps.replace(
+    'iblIrradiance += getIBLIrradiance( geometryNormal );',
+    `iblIrradiance += getIBLIrradiance( geometryNormal );
+		#ifdef WH_INDOOR
+		iblIrradiance *= 0.42;
+		#endif`);
+  C.lights_fragment_maps = C.lights_fragment_maps.replace(
+    'radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );',
+    `radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );
+	#ifdef WH_INDOOR
+	radiance *= 0.3;
+	#endif`);
   // Surfaces mouillées et neige.
   C.lights_physical_fragment += /* glsl */`
 #if defined( USE_FOG ) && ! defined( WH_INDOOR ) && ! defined( WH_NO_WEATHER )

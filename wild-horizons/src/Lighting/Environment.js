@@ -286,7 +286,9 @@ export class Environment {
     this.hemi.color.copy(zen).lerp(hor, 0.5); this.hemi.groundColor.copy(u.uGround.value).multiplyScalar(2.2);
     this.hemi.intensity = 0.35 + night * 0.9;
     // Exposition : l'œil s'adapte à la nuit et aux intérieurs.
-    const target = lerp(1.0, 7.5, night) * lerp(1, 1.25, over * day) * Math.pow(2, this.exposureBias);
+    let target = lerp(1.0, 7.5, night) * lerp(1, 1.25, over * day);
+    if (this.artificial > 0) target = lerp(target, Math.min(target, 1.7), this.artificial);   // œil adapté à une lumière artificielle proche
+    target *= Math.pow(2, this.exposureBias);
     this.exposure += (target - this.exposure) * Math.min(1, (dt || 1) * 1.2);
     game.renderer.toneMappingExposure = this.exposure;
   }

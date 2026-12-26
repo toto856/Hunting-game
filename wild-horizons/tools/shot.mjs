@@ -36,17 +36,21 @@ let ready = false;
 try { await page.waitForFunction(() => window.game && (window.game.state === 'playing' || window.game.state === 'menu'), null, { timeout: 240000 }); ready = true; } catch { logs.push('[test] le jeu n’a pas atteint l’état jouable'); }
 const loadMs = Date.now() - t0;
 // La boucle est arrêtée puis avancée image par image : le rendu logiciel est lent, la capture reste nette.
-let frameMs = 0;
+let frameMs = 0, firstMs = 0, framesMs = 0;
 if (ready) {
   await page.evaluate(() => window.game.stop());
   if (evalCode) { try { const r = await page.evaluate(evalCode); if (r !== undefined) console.log('eval:', JSON.stringify(r)); } catch (e) { logs.push('[eval] ' + e.message); } }
   const frames = Number(opt('frames', 6));
-  for (let i = 0; i < frames; i++) frameMs = await page.evaluate(() => { const t = performance.now(); window.game.tick(1 / 30); window.game.renderer.getContext().finish(); return performance.now() - t; });
+  const tf = Date.now();
+  for (let i = 0; i < frames; i++) { frameMs = await page.evaluate(() => { const t = performance.now(); window.game.tick(1 / 30); window.game.renderer.getContext().finish(); return performance.now() - t; }); if (i === 0) firstMs = Date.now() - tf; }
+  framesMs = Date.now() - tf;
+  const after = opt('after', '');
+  if (after) { try { const r = await page.evaluate(after); if (r !== undefined) console.log('after:', JSON.stringify(r)); } catch (e) { logs.push('[after] ' + e.message); } }
   await page.waitForTimeout(Math.min(WAIT, 300));
 }
 const info = ready ? await page.evaluate(() => { const g = window.game, i = g.renderer.info; return { state: g.state, fps: Math.round(g.fps), tris: i.render.triangles, calls: i.render.calls, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs.length, errors: g.errors.slice(0, 6), gpu: g.gpu, pos: g.player ? [g.player.pos.x, g.player.pos.y, g.player.pos.z].map((v) => +v.toFixed(1)) : null, clock: g.env && g.env.clock }; }) : null;
 await page.screenshot({ path: out, timeout: 120000 });
-console.log(JSON.stringify({ out, loadMs, frameMs: Math.round(frameMs), info }));
+console.log(JSON.stringify({ out, loadMs, firstMs, framesMs, frameMs: Math.round(frameMs), info }));
 if (logs.length) console.log(logs.slice(0, 25).join('\n'));
 await browser.close();
 if (server) server.kill();

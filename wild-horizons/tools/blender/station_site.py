@@ -19,7 +19,9 @@ CAN_CLEAR = 4.6
 
 def decal(C, name, c, n, w, h, rot=0.0, up=(0, 0, 1), off=None):
     ground = abs(n[2]) > 0.9
-    C.decal.label('decal_grime', name, c, n, w, h, up=(0, 1, 0) if ground else up,
+    x, y = c[0], c[1]
+    region = 'pylon' if x > 20 else ('garage' if x < -9.8 else ('fore' if y < -1.0 else 'shop'))
+    C.decals.setdefault(region, Geo()).label('decal_grime', name, c, n, w, h, up=(0, 1, 0) if ground else up,
                   off=(0.012 if ground else 0.007) if off is None else off, rot=rot)
 
 
@@ -66,28 +68,30 @@ def pallet(g, x, y, z, rz=0.0, mat='wood'):
 
 # ----------------------------------------------------------------------------- slabs
 def slabs(C):
-    g = C.site
+    g = C.fore
 
-    def slab(x0, x1, y0, y1, top=SLAB, sub=1.0, note=None):
+    def slab(x0, x1, y0, y1, top=SLAB, sub=1.0, note=None, g=None):
+        g = g or C.yard_shop
         g.box(x0, x1, y0, y1, -0.3, top, 'concrete', skip='-z', sub=sub)
         L.floor(x0, x1, y0, y1, top, 'concrete', note=note)
         C.slabs.append({'note': note, 'top_y': top, 'min_xz': [x0, -y1], 'max_xz': [x1, -y0]})
 
-    slab(-9.5, 9.5, -15.5, -2.5, note='forecourt pad (under the canopy)')
+    slab(-9.5, 9.5, -15.5, -2.5, note='forecourt pad (under the canopy)', g=C.fore)
     for x in (-4.75, 0.0, 4.75):
         g.box(x - 0.012, x + 0.012, -15.45, -2.55, SLAB, SLAB + 0.004, '#dkgrey', faces='+z')
     for y in (-11.9, -6.1):
         g.box(-9.45, 9.45, y - 0.012, y + 0.012, SLAB, SLAB + 0.004, '#dkgrey', faces='+z')
     slab(-7.2, 7.2, 1.2, 6.7, note='parking pad in front of the shop')
     slab(-6.8, 6.8, 6.7, 9.0, top=FZ, note='shop sidewalk / porch')
-    slab(-26.3, -11.7, 2.5, 8.0, note='garage apron')
+    slab(-26.3, -11.7, 2.5, 8.0, note='garage apron', g=C.yard_garage)
     slab(3.3, 5.4, 18.0, 19.3, top=FZ, sub=None, note='shop back door landing')
     # kerb ramp in front of the shop door
-    g.extrude([(5.6, SLAB), (6.7, SLAB), (6.7, FZ)], -0.9, 0.9, 'concrete', axis='x')
+    gs = C.yard_shop
+    gs.extrude([(5.6, SLAB), (6.7, SLAB), (6.7, FZ)], -0.9, 0.9, 'concrete', axis='x')
     L.ramp((0, 5.6, SLAB), (0, 6.7, FZ), 1.8, 'concrete', note='kerb ramp to the shop door')
     # wheel stops
     for xc in (-5.1, -2.3, 2.3, 5.1):
-        g.extrude([(6.02, SLAB), (6.34, SLAB), (6.29, SLAB + 0.12), (6.07, SLAB + 0.12)], xc - 0.9, xc + 0.9, 'concrete', axis='x')
+        gs.extrude([(6.02, SLAB), (6.34, SLAB), (6.29, SLAB + 0.12), (6.07, SLAB + 0.12)], xc - 0.9, xc + 0.9, 'concrete', axis='x')
     # pump islands
     for x0, x1 in ((-6.5, -0.7), (0.7, 6.5)):
         out = rrect(x0, x1, ISLAND_Y - 0.6, ISLAND_Y + 0.6, 0.6, seg=5)
@@ -232,7 +236,7 @@ def pump(C, n, x, facing):
 
 # ----------------------------------------------------------------------------- pylon, lamps, yard props
 def pylon(C):
-    g = C.site; px, py = 34.0, -20.0
+    g = C.pylon; px, py = 34.0, -20.0
     g.box(px - 0.8, px + 0.8, py - 1.8, py + 1.8, -0.2, 0.4, 'concrete', skip='-z')
     for sy in (-1.1, 1.1):
         g.rbox(px - 0.13, px + 0.13, py + sy - 0.13, py + sy + 0.13, 0.4, 7.46, 0.03, '#dkgreen', seg=2)
@@ -261,7 +265,7 @@ def pylon(C):
 
 def lamp_post(C, lid, x, y, rz):
     """Street light; the arm points to local -Y."""
-    g = C.site
+    g = C.lamps.setdefault(lid, Geo())
     with g.at(x, y, 0, rz=rz):
         g.cyl(0, 0, -0.1, 0.45, 0.28, 'concrete', n=12)
         g.cyl(0, 0, 0.45, 0.48, 0.2, '#dksteel', n=8)
@@ -273,11 +277,10 @@ def lamp_post(C, lid, x, y, rz):
         p = g._w([(0, -1.82, 7.6)])[0]
     colc(x, y, 0, 0.5, 0.5, 7.2)
     L.light(lid, tuple(p), 'yard', color=(1.0, 0.86, 0.62), intensity=0.9, rng=24.0, type='spot', direction=(0, 0, -1), angle_deg=130.0)
-    decal(C, 'white_stain', (x, y - 0.29, 0.2), (0, -1, 0), 0.4, 0.5)
 
 
 def air_point(C):
-    g = C.site; x, y = 10.6, 3.0
+    g = C.yard_shop; x, y = 10.6, 3.0
     g.box(x - 0.9, x + 0.9, y - 0.8, y + 0.8, -0.2, 0.08, 'concrete', skip='-z')
     with g.at(x, y, 0.08):
         g.rbox(-0.06, 0.06, -0.06, 0.06, 0, 1.0, 0.015, '#galv', seg=1)
@@ -300,7 +303,7 @@ def air_point(C):
 
 
 def dumpster(C, x, y, rz):
-    g = C.site
+    g = C.yard_shop
     with g.at(x, y, 0, rz=rz):
         g.extrude([(-0.6, 0.12), (0.6, 0.12), (0.6, 1.35), (-0.6, 1.1)], -1.0, 1.0, 'rusty_green', axis='x')
         for xx in (-1.0, -0.34, 0.34, 1.0):
@@ -321,7 +324,7 @@ def dumpster(C, x, y, rz):
 
 
 def yard_props(C):
-    g = C.site
+    g = C.yard_shop
     dumpster(C, 2.2, 20.4, 180.0)
     for k in range(3):
         pallet(g, -3.2 + (k % 2) * 0.05, 20.1, k * 0.125, rz=(k * 7) % 11 - 4)
@@ -330,6 +333,7 @@ def yard_props(C):
         g.box(-0.5, 0.1, -0.4, 0.2, 0, 0.4, '#card'); g.box(-0.1, 0.5, -0.1, 0.45, 0, 0.28, '#card')
     colc(-3.8, 20.3, 0, 2.6, 1.5, 0.5)
     # tyre pile and drums behind / beside the garage
+    g = C.yard_garage
     for k in range(5):
         tyre(g, (-10.8 + 0.03 * (k % 2), 16.6 + 0.04 * (k % 3), 0.11 + k * 0.225), (0, 0, 1))
     tyre(g, (-10.6, 15.6, 0.34), (0.3, 1, 0.12), rim=None)
@@ -338,6 +342,7 @@ def yard_props(C):
     colc(-10.9, 13.5, 0, 1.1, 1.3, 0.9)
     decal(C, 'oil_2', (-10.6, 13.1, 0.0), (0, 0, 1), 1.6, 1.6, rot=40)
     # bollards protecting the shop front corners and the propane cage
+    g = C.yard_shop
     for bx, by in ((6.5, 6.9), (-6.5, 6.9)):
         g.cyl(bx, by, FZ, FZ + 0.95, 0.07, '#safety', n=10)
         g.sphere((bx, by, FZ + 0.95), 0.07, '#safety', n=10, m=4, sz=0.6)
