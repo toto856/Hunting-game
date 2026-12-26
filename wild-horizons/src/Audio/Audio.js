@@ -26,7 +26,7 @@ export class GameAudio {
     on('vehicle:crash', (e) => this.at(e.vehicle.pos, (g, pan) => { this.noise(900, 0.6, 0.35, clamp(e.speed / 9, 0.3, 1) * g, pan); this.thump(60, 0.4, 0.9 * g, pan); }));
     on('vehicle:land', (e) => this.thump(55, 0.3, clamp(e.speed / 6, 0.3, 1))); on('vehicle:shift', () => this.thump(140, 0.06, 0.12)); on('vehicle:switch', () => this.click(2100, 0.03, 0.15));
     on('fuel:start', () => this.noise(1800, 0.8, 0.5, 0.12)); on('fuel:done', () => this.click(900, 0.06, 0.3));
-    on('weapon:fire', () => this.shot()); on('weapon:bolt', () => { this.click(1700, 0.04, 0.3); this.later(0.16, () => this.click(1200, 0.05, 0.3)); }); on('weapon:empty', () => this.click(2600, 0.02, 0.25));
+    on('weapon:fire', (e) => this.shot(e && e.weapon === 'shotgun')); on('weapon:bolt', () => { this.click(1700, 0.04, 0.3); this.later(0.16, () => this.click(1200, 0.05, 0.3)); }); on('weapon:empty', () => this.click(2600, 0.02, 0.25));
     on('weapon:reload', (e) => { for (let i = 0; i <= (e.rounds || 0); i++) this.later(0.25 + i * 0.42, () => this.click(1500 + i * 90, 0.035, 0.25)); });
     on('camera:shutter', () => { this.click(3200, 0.012, 0.35); this.later(0.07, () => this.click(2500, 0.016, 0.3)); });
     on('dog:bark', (e) => this.at(e.pos, (g, pan) => this.bark(g, pan))); on('dog:whistle', () => this.tone('sine', 1900, 2700, 0.28, 0.2)); on('dog:pet', () => this.at(game.dog.pos, (g, pan) => this.tone('triangle', 520, 640, 0.18, 0.05 * g, pan)));
@@ -103,7 +103,7 @@ export class GameAudio {
   door(e, open) { const p = e.pos || (e.door && e.door.pos); const play = (g, pan) => { if (open) { this.noise(1500, 6, 0.3, 0.08 * g, pan); this.thump(170, 0.07, 0.2 * g, pan); } else { this.thump(105, 0.16, 0.5 * g, pan); this.noise(600, 1, 0.08, 0.25 * g, pan); } }; if (p) this.at(p, play, 40); else play(0.8, 0); }
   starter() { for (let i = 0; i < 7; i++) this.later(i * 0.115, () => { this.noise(480, 3, 0.09, 0.22); this.thump(70, 0.08, 0.2); }); }
   horn(v) { const play = (g, pan) => { this.tone('square', 415, 415, 0.55, 0.12 * g, pan, 'effects', 0.3); this.tone('square', 524, 524, 0.55, 0.1 * g, pan); }; if (v && this.game.vehicles.current !== v) this.at(v.pos, play, 300); else play(0.8, 0); }
-  shot() { this.noise(1400, 0.4, 0.22, 1.0, 0, 'effects', 0.001, 'bandpass', 0.7); this.noise(4000, 0.5, 0.06, 0.7, 0, 'effects', 0.001, 'highpass'); this.thump(70, 0.35, 1.0); this.later(0.05, () => this.noise(380, 0.5, 1.6, 0.35, 0, 'effects', 0.02, 'lowpass', 0.6)); }
+  shot(heavy) { this.noise(heavy ? 900 : 1400, 0.4, heavy ? 0.3 : 0.22, 1.0, 0, 'effects', 0.001, 'bandpass', 0.7); this.noise(4000, 0.5, 0.06, 0.7, 0, 'effects', 0.001, 'highpass'); this.thump(70, 0.35, 1.0); this.later(0.05, () => this.noise(380, 0.5, 1.6, 0.35, 0, 'effects', 0.02, 'lowpass', 0.6)); }
   bark(g = 1, pan = 0) { const one = () => { this.tone('sawtooth', 460, 300, 0.13, 0.3 * g, pan); this.noise(1100, 3, 0.12, 0.2 * g, pan); }; one(); this.later(0.24, one); }
   animal(kind, g, pan) {
     if (kind === 'deer' || kind === 'roar') { this.tone('sawtooth', 130, 82, 1.5, 0.22 * g, pan, 'effects', 0.5); this.noise(420, 2, 1.4, 0.12 * g, pan, 'effects', 0.2, 'bandpass', 0.4); }

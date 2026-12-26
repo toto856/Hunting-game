@@ -6,6 +6,7 @@ import { damp, clamp } from '../Core/MathUtil.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LightPool } from './LightPool.js';
 import { makeFire, makeSmoke, makeStream, drawTv, drawComputer, drawPrices, drawPump } from './Effects.js';
+import { buildArmoury, ARMOURY_SIZE } from './Armoury.js';
 
 export async function register(game) {
   game.addSystem('lights', new LightPool(), 18);
@@ -93,6 +94,7 @@ export class Buildings {
     // Mobilier (modèles séparés, placés d'après la fiche), puis fusion de tout ce qui ne bouge pas : un maillage par matériau.
     b.interior = new THREE.Group(); b.interior.name = 'interior'; b.group.add(b.interior);
     await this._furniture(game, b, sheet.furniture || []);
+    for (const ex of def.extras || []) if (ex.type === 'armoury') await this._armoury(game, b, ex, materials, markers);
     this._merge(b, gltf.scene, b.group, true);
     this._merge(b, b.interior, b.interior, false);
 
@@ -378,9 +380,25 @@ export class Buildings {
     }
   }
 
+  // Armurerie : meuble construit à l'exécution, posé d'après la fiche du bâtiment (extras), avec son point d'intérêt et sa collision.
+  async _armoury(game, b, ex, materials, markers) {
+    try {
+      const find = (n) => [...materials].find((m) => m.name === n);
+      const a = this.armoury = await buildArmoury(game, b, ex, { timber: find('timber') });
+      b.interior.add(a.root);
+      const S = ARMOURY_SIZE, c = b.toWorld(ex.pos[0], 0, ex.pos[2] + S.d / 2);
+      game.world.addBox(c.x, c.z, S.w / 2, S.d / 2, b.pad.rot || 0, b.pad.y + ex.pos[1], b.pad.y + ex.pos[1] + S.h, 'building');
+      this._anchor(game, b, { position: new THREE.Vector3(ex.pos[0], ex.pos[1] + 1.2, ex.pos[2] + S.d), userData: {} }, { toward_user: [0, 0, 1] }, 'armoury_main', markers);
+      game.lights.add({ pos: b.toWorld(ex.pos[0], ex.pos[1] + S.h - 0.12, ex.pos[2] + S.d * 0.6), color: new THREE.Color(1, 0.86, 0.64), intensity: BULB * 0.09, range: 1.9, on: true });
+      game.events.on('inventory:change', () => a.refresh());
+      for (const ev of ['game:new', 'game:enter', 'save:loaded']) game.events.on(ev, () => a.refresh());
+    } catch (err) { console.warn('[armurerie] non construite :', err && err.message ? err.message : err); }
+  }
+
   // ---------------------------------------------------------------- mise à jour
   update(dt, rdt) {
     const game = this.game;
+    if (this.armoury) { this.armoury.setOpen(game.panels && game.panels.isOpen('armoury')); this.armoury.update(rdt); }
     // Portes.
     for (const d of this.doors.values()) {
       if (d._seen === game.frame) continue; d._seen = game.frame;
@@ -395,7 +413,7 @@ export class Buildings {
     // Groupes de lumières et matériaux émissifs.
     this._tick -= rdt;
     if (this._tick <= 0) {
-      this._tick = 0.5; this._autoLights(false); this._whereIsPlayer();
+      this._tick = 0.5; this._autoLights(false); this._whereIsPlayer(); if (this.armoury) this.armoury.refresh();
       const cam = game.camera.position;
       for (const b of this.list) b.interior.visible = Math.hypot(cam.x - b.pad.x, cam.z - b.pad.z) < 95;
     }

@@ -1,22 +1,26 @@
 {
  "name": "pickup",
- "label": "Pick-up Timberline 75 (dessin original, sans marque)",
+ "label": "Pick-up Timberline (dessin original, sans marque)",
  "file": "assets/models/vehicles/pickup.glb",
- "generator": "tools/blender/build_pickup.py",
+ "generator": "tools/blender/build_vehicle.py",
  "units": "metres",
  "frame": "glTF : +Z vers l'avant, +Y haut, +X = côté gauche du véhicule (conducteur) ; origine au sol entre les essieux",
- "triangles": 28708,
- "file_kb": 330,
+ "triangles": 49404,
+ "file_kb": 521,
  "size_xyz": [
-  2.4,
-  1.8,
-  5.46
+  2.43,
+  2.06,
+  5.45
  ],
  "wheelbase": 3.3,
  "track": 1.66,
  "wheel_radius": 0.39,
- "wheel_width": 0.26,
- "ground_clearance": 0.26,
+ "wheel_width": 0.27,
+ "nose": 2.58,
+ "tail": -2.72,
+ "cowl": 0.98,
+ "roof": 1.84,
+ "belt": 1.12,
  "wheels": {
   "wheel_fl": [
    0.83,
@@ -43,18 +47,18 @@
  "doors": {
   "door_fl": {
    "hinge": [
-    0.955,
-    0.4,
-    0.909
+    0.9633,
+    0.44,
+    0.9
    ],
    "axis": "y",
    "open_deg": -62
   },
   "door_fr": {
    "hinge": [
-    -0.955,
-    0.4,
-    0.909
+    -0.9633,
+    0.44,
+    0.9
    ],
    "axis": "y",
    "open_deg": 62
@@ -63,8 +67,8 @@
  "hood": {
   "hinge": [
    0.0,
-   1.14,
-   1.028
+   1.16,
+   1.0
   ],
   "axis": "x",
   "open_deg": -50
@@ -72,8 +76,8 @@
  "tailgate": {
   "hinge": [
    0.0,
-   0.63,
-   -2.58
+   0.708,
+   -2.7
   ],
   "axis": "x",
   "open_deg": -88
@@ -82,10 +86,10 @@
  "steering_wheel": {
   "pos": [
    0.42,
-   1.02,
-   0.36
+   1.04,
+   0.405
   ],
-  "diameter": 0.39,
+  "diameter": 0.38,
   "turns_lock_to_lock": 3.2
  },
  "cluster": {
@@ -168,14 +172,14 @@
  },
  "wipers": {
   "wiper_l": [
-   0.42,
-   1.1653,
-   0.9145
+   0.4181,
+   1.2107,
+   0.97
   ],
   "wiper_r": [
-   -0.3,
-   1.1653,
-   0.9145
+   -0.2562,
+   1.2107,
+   0.9712
   ],
   "sweep_deg": 105,
   "note": "repos = couché vers la droite ; balayage : rotZ(-angle), angle de 0 à sweep_deg"
@@ -183,12 +187,12 @@
  "lights": [
   "light_head_l",
   "light_blink_fl",
+  "light_head_r",
+  "light_blink_fr",
   "light_tail_l",
   "light_brake_l",
   "light_blink_rl",
   "light_reverse_l",
-  "light_head_r",
-  "light_blink_fr",
   "light_tail_r",
   "light_brake_r",
   "light_blink_rr",
@@ -206,14 +210,14 @@
  "plate_text": "BPV 483",
  "empties": {
   "door_handle_fl": [
-   1.0,
-   1.0,
-   -0.1
+   0.9882,
+   1.02,
+   -0.14
   ],
   "door_handle_fr": [
-   -1.0,
-   1.0,
-   -0.1
+   -0.9882,
+   1.02,
+   -0.14
   ],
   "seat_driver": [
    0.42,
@@ -232,47 +236,51 @@
   ],
   "eye_driver": [
    0.42,
-   1.43,
-   -0.1
+   1.45,
+   -0.055
   ],
   "cam_hood": [
    0.0,
-   1.32,
-   1.05
+   1.33,
+   1.03
   ],
   "cam_bumper": [
    0.0,
-   0.66,
+   0.72,
    2.68
   ],
   "exhaust_tip": [
-   -0.62,
-   0.36,
-   -2.64
+   -0.56,
+   0.42,
+   -2.76
   ],
   "fuel_cap": [
-   0.99,
-   0.95,
-   -0.95
+   0.9619,
+   0.92,
+   -2.33
   ],
   "hitch": [
    0.0,
-   0.52,
-   -2.775
+   0.54,
+   -2.76
   ],
   "bed_floor": [
    0.0,
-   0.62,
-   -1.6
+   0.7,
+   -1.65
   ]
  },
  "driver_side": "gauche (+X)",
  "materials": [
+  "alloy",
+  "caliper",
   "chrome",
   "dash",
+  "disc",
   "engine",
   "floor_mat",
   "glass",
+  "glass_dark",
   "headliner",
   "lamp_blink",
   "lamp_brake",
@@ -286,7 +294,6 @@
   "rubber",
   "screen_gauges",
   "screen_plate",
-  "steel_wheel",
   "trim_black",
   "underbody",
   "vinyl",

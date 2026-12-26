@@ -23,7 +23,7 @@ export class Missions {
     ev.on('shop:buy', () => this._each('buy', (o, st) => { st.n = (st.n || 0) + 1; return st.n >= (o.count || 1); }));
     ev.on('dog:pet', () => this._each('dog', (o) => o.action === 'pet'));
     ev.on('dog:point', () => this._each('dog', (o) => o.action === 'point'));
-    ev.on('harvest:done', ({ species, legal }) => this._each('harvest', (o) => o.species.includes(species) && legal));
+    ev.on('harvest:done', ({ species, legal }) => this._each('harvest', (o, st) => { if (!o.species.includes(species) || !legal) return false; st.n = (st.n || 0) + 1; return st.n >= (o.count || 1); }));
     ev.on('inventory:change', () => this._each('have', (o) => game.inventory.has(o.item)));
     ev.on('config:hud', () => this._draw());
   }
@@ -34,6 +34,7 @@ export class Missions {
   start(id) {
     const m = MISSIONS[id]; if (!m) return;
     this.active = id; this.progress = {}; this._next = null;
+    if (m.rank && this.game.progress) this.game.progress.ensure(m.rank - 1);     // le rang que la mission suppose est garanti
     this.game.events.emit('mission:start', { id, mission: m });
     this.game.events.emit('hud:toast', { title: 'Nouvelle mission', text: `${m.title} — ${m.objectives.find((o) => !o.optional).text}`, time: 8 });
     this._each('have', (o) => this.game.inventory.has(o.item));
@@ -47,7 +48,7 @@ export class Missions {
       const st = this.progress[o.id] || (this.progress[o.id] = { done: false, n: 0 });
       if (st.done) continue;
       if (test(o, st)) { st.done = true; changed = true; this.game.events.emit('mission:objective', { id: this.active, objective: o.id }); this.game.events.emit('hud:toast', { title: 'Objectif atteint', text: o.text, time: 4 }); }
-      else changed = changed || type === 'refuel' || type === 'photoSpecies' || type === 'buy';
+      else changed = changed || type === 'refuel' || type === 'photoSpecies' || type === 'buy' || type === 'harvest';
     }
     if (changed) { this._draw(); if (m.objectives.every((o) => o.optional || (this.progress[o.id] && this.progress[o.id].done))) this._complete(); }
   }
@@ -57,8 +58,8 @@ export class Missions {
     if (m.reward) game.economy.earn(m.reward, `Mission — ${m.title}`);
     game.events.emit('mission:complete', { id, mission: m });
     game.events.emit('hud:toast', { title: 'Mission accomplie', text: `${m.title}. ${m.done}`, time: 9 });
-    if (m.next) { this.queue.push({ t: 9, fn: () => { const key = { supplies: 'fuel', census: 'census', companion: 'companion', regulation: 'regulation' }[m.next]; if (key) this.message(key); } }); this.queue.push({ t: 13, fn: () => this.start(m.next) }); }
-    else this.queue.push({ t: 10, fn: () => game.events.emit('hud:toast', { title: 'Black Pine Valley', text: 'Vous avez terminé les missions disponibles. La vallée reste ouverte : photographiez, explorez, régulez.', time: 9 }) });
+    if (m.next) { this.queue.push({ t: 9, fn: () => { const key = MISSIONS[m.next] && MISSIONS[m.next].msg; if (key) this.message(key); } }); this.queue.push({ t: 13, fn: () => this.start(m.next) }); }
+    else this.queue.push({ t: 10, fn: () => game.events.emit('hud:toast', { title: 'Histoire terminée', text: 'Vous avez bouclé les trois chapitres. La vallée reste ouverte : photographiez, explorez, régulez — ou lancez une partie en Monde libre.', time: 12 }) });
     game.events.emit('save:request', 'auto');
     this._draw();
   }
@@ -71,11 +72,20 @@ export class Missions {
     this.game.events.emit('hud:toast', { title: `Message — ${m.from}`, text: `${m.text.slice(0, 110)}${m.text.length > 110 ? '…' : ''}  [${this.game.input.label('phone', 'global')}]`, time: 9 });
   }
 
+  // Message libre (annonce de rang, de livraison…).
+  note(from, text) {
+    const env = this.game.env;
+    this.messages.unshift({ id: 'note', from, text, day: env ? env.dateLabel : '', time: env ? env.time : 0, read: false }); this.unread++;
+    if (this.messages.length > 30) this.messages.length = 30;
+    this.game.events.emit('phone:message', { id: 'note' });
+  }
+
   // ------------------------------------------------------------------ première scène
   _firstScene() {
     const game = this.game, b = game.buildings, p = game.player, env = game.env, params = new URLSearchParams(location.search);
     const bed = b && b.spawn ? b.spawn('player_bed') : null;
-    if (!bed) { if (!this.active && !this.done.length) this.queue.push({ t: 6, fn: () => this.start(FIRST_MISSION) }); return; }
+    const free = !!(game.progress && game.progress.free);
+    if (!bed) { if (!free && !this.active && !this.done.length) this.queue.push({ t: 6, fn: () => this.start(FIRST_MISSION) }); return; }
     if (!game.menus || !game.menus.options) { if (!params.has('time')) env.setTime(6.25); }
     p.teleport(bed.pos.x, bed.pos.z, bed.yaw, bed.pos.y);
     if (b.setLights) { b.setLights('bedroom', false, true); b.setLights('porch', true, true); }
@@ -93,7 +103,9 @@ export class Missions {
     const spot = this._farShore(); this.flags.herd = spot ? [spot.x, spot.z] : null;
     if (spot && game.wildlife && game.wildlife.spawnHerd) { const herd = game.wildlife.spawnHerd('deer', spot.x, spot.z, 6, {}); for (const a of herd || []) { a.state = 'graze'; a.timer = 200 + Math.random() * 120; a.awareness = 0; } }
     game.events.emit('hud:toast', { title: 'Black Pine Valley', text: `${env.dateLabel}, ${String(Math.floor(env.time)).padStart(2, '0')} h ${String(Math.round((env.time % 1) * 60)).padStart(2, '0')}. ${Math.round(env.temperature)} °C dehors. Le chalet craque doucement.`, time: 8 });
-    if (!this.active && !this.done.length) { this.queue.push({ t: 9, fn: () => this.message('welcome') }); this.queue.push({ t: 15, fn: () => this.start(FIRST_MISSION) }); }
+    if (free) this.queue.push({ t: 9, fn: () => game.events.emit('hud:toast', { title: 'Monde libre', time: 14,
+      text: `Tout est ouvert. Dans le sac : carabine [${game.input.label('slot2', 'foot')}], fusil [${game.input.label('slot5', 'foot')}], appareil photo [${game.input.label('slot1', 'foot')}], bracelets. Votre véhicule attend devant le chalet, les autres sont à la station.` }) });
+    else if (!this.active && !this.done.length) { this.queue.push({ t: 9, fn: () => this.message('welcome') }); this.queue.push({ t: 15, fn: () => this.start(FIRST_MISSION) }); }
     if (game.hud && game.hud.showPlace) this.queue.push({ t: 5, fn: () => game.hud.showPlace('Chalet du lac', 'Bluewater Lake · Black Pine Valley') });
   }
   // Point de la rive opposée, visible depuis le chalet par-dessus le lac.
@@ -120,8 +132,10 @@ export class Missions {
       case 'sink': if (e.state) { needs.consume({ thirst: 0.4 }); if (!this.flags.sink) { this.flags.sink = true; t('Vous buvez au robinet. L’eau vient de la source du versant nord.'); } } break;
       case 'fridge': gp.openStorage('fridge_main'); break;
       case 'storage': case 'wardrobe': gp.openStorage(e.id); break;
+      case 'armoury': gp.openArmoury(); break;
       case 'workbench': gp.openStorage('workbench', 'Établi — rangement'); break;
-      case 'vehicle_cargo': gp.openStorage('pickup'); break;
+      case 'vehicle_cargo': gp.openStorage(e.id || 'pickup', e.vehicle ? `${e.vehicle.def.cargo.label} du ${e.vehicle.def.short}` : undefined); break;
+      case 'vehicle_dealer': gp.openDealer(e.vehicle); break;
       case 'shower': needs.consume({ fatigue: 0.08 }); needs.scentT = Math.max(needs.scentT, 3); game.player.scentMod = Math.min(game.player.scentMod || 1, 0.7); t('Une douche chaude. Votre odeur sera moins marquée pendant trois heures.', 'Douche'); break;
       case 'toilet': game.events.emit('house:flush', {}); break;
       case 'computer': gp.openComputer(); break;
@@ -164,10 +178,10 @@ export class Missions {
     const m = this.mission, show = !!m && game.config.hud.objective !== false;
     this.box.classList.toggle('hidden', !show); if (!show) return;
     this.box.replaceChildren(el('div', { class: 'obj-title', text: m.title }), ...this.objectives().map((o) => el('div', { class: 'obj-line' + (o.done ? ' done' : '') + (o.optional ? ' opt' : ''),
-      text: (o.done ? '✓ ' : '· ') + o.text + (o.type === 'refuel' && !o.done ? ` (${Math.floor(o.n || 0)} / ${o.litres} L)` : o.type === 'photoSpecies' && !o.done ? ` (${o.n || 0} / ${o.count})` : '') })));
+      text: (o.done ? '✓ ' : '· ') + o.text + (o.type === 'refuel' && !o.done ? ` (${Math.floor(o.n || 0)} / ${o.litres} L)` : o.type === 'photoSpecies' && !o.done ? ` (${o.n || 0} / ${o.count})` : o.type === 'harvest' && o.count > 1 && !o.done ? ` (${o.n || 0} / ${o.count})` : '') })));
   }
 
-  serialize() { return { active: this.active, progress: this.progress, done: this.done, messages: this.messages, unread: this.unread, flags: this.flags, pending: this.active ? null : this._next || (!this.done.length ? FIRST_MISSION : null) }; }
+  serialize() { return { active: this.active, progress: this.progress, done: this.done, messages: this.messages, unread: this.unread, flags: this.flags, pending: this.active || (this.game.progress && this.game.progress.free) ? null : this._next || (!this.done.length ? FIRST_MISSION : null) }; }
   deserialize(d) {
     if (!d) return;
     Object.assign(this, { active: d.active || null, progress: d.progress || {}, done: d.done || [], messages: d.messages || [], unread: d.unread || 0, flags: d.flags || {} }); this.queue = [];

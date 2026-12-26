@@ -22,7 +22,7 @@ export function defaultBindings(layout = 'azerty') {
       run: ['ShiftLeft'], crouch: ['ControlLeft', 'KeyC'], prone: ['KeyZ'], jump: ['Space'],
       interact: ['KeyE'], secondary: ['KeyF'], camera: ['KeyV'],
       binoculars: ['KeyB'], lamp: ['KeyL'], reload: ['KeyR'], fire: ['Mouse0'], aim: ['Mouse2'],
-      slot1: ['Digit1'], slot2: ['Digit2'], slot3: ['Digit3'], slot4: ['Digit4'],
+      slot1: ['Digit1'], slot2: ['Digit2'], slot3: ['Digit3'], slot4: ['Digit4'], slot5: ['Digit5'],
       dogCome: ['KeyG'], dogMenu: ['KeyT'],
     },
     vehicle: {

@@ -2,6 +2,7 @@
 // instances animées pour les animaux proches, tir et observation.
 import * as THREE from 'three';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+import { addFur } from '../Animals/Fur.js';
 import { SPECIES, SPAWN_MODES } from '../Data/animals.js';
 import { clamp, damp, dampAngle, angleDelta, lerp, mulberry32 } from '../Core/MathUtil.js';
 
@@ -167,11 +168,16 @@ export class Wildlife {
       for (const [name, clip] of model.clips) actions[name] = mixer.clipAction(clip);
       const skins = [];
       root.traverse((o) => { if (o.isMesh && o.material && /_body$/.test(o.material.name)) skins.push({ mesh: o, base: o.material }); });
-      v = { group, root, mixer, actions, parts, skins, current: null };
+      // Pelage volumétrique sur la robe (jamais sur les yeux, les bois ni les oiseaux).
+      const furs = [];
+      if (a.def.fur) { const coats = []; root.traverse((o) => { if (o.isSkinnedMesh && o.material && /(_body|coat)$/.test(o.material.name)) coats.push(o); }); for (const o of coats) { const f = addFur(o, a.def.fur); if (f) furs.push(f); } }
+      v = { group, root, mixer, actions, parts, skins, furs, current: null };
     }
     if (model.variantMats) for (const s of v.skins) s.mesh.material = (a.variant.material && model.variantMats.get(a.variant.material)) || s.base;
     for (const part of Object.values(v.parts)) if (part.isMesh || part.isSkinnedMesh) part.visible = true;
     for (const h of a.variant.hide || []) { const p = v.parts[h]; if (p) p.traverse((o) => { o.visible = false; }); }
+    for (const f of v.furs) { f.sync(); f.set(0); }
+    this._vis = Math.min(this._vis, 0.05);          // le pelage est réglé à la prochaine passe de visibilité
     v.group.scale.setScalar(a.scale); v.group.position.copy(a.pos); v.group.rotation.set(0, a.yaw, 0);
     v.mixer.stopAllAction(); v.current = null;
     this.game.scene.add(v.group);
@@ -234,6 +240,12 @@ export class Wildlife {
       const keep = new Set(order);
       for (const a of this.animals) if (a.visual && !keep.has(a)) this._release(a);
       for (const a of order) if (!a.visual) this._acquire(a);
+      // Pelage : couches pleines de près, réduites puis absentes au loin (la distance compte le grossissement de la lunette).
+      const fq = game.quality.furShells | 0, fr = game.quality.furRange || 0, zoom = Math.tan(cam.fov * Math.PI / 360) / Math.tan((game.config.data.fov || 68) * Math.PI / 360);
+      for (const a of order) if (a.visual && a.visual.furs.length) {
+        const d = a.distance * Math.min(1, zoom), n = !fq || d > fr ? 0 : d < fr * 0.5 ? fq : Math.max(6, Math.round(fq * 0.6));
+        for (const f of a.visual.furs) f.set(n, clamp((fr - d) / (fr * 0.3), 0.4, 1));
+      }
       this._decay(0.5);
     }
 

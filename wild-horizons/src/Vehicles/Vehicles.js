@@ -2,10 +2,10 @@
 // caisse suspendue (pompage, tangage, roulis), boîte automatique, adhérence par nature de sol. Habitacle, caméras, éclairage, essuie-glaces,
 // carburant, salissure. Les valeurs de réglage sont dans Data/vehicles.js.
 import * as THREE from 'three';
-import { VEHICLES, SURFACES } from '../Data/vehicles.js';
+import { VEHICLES, SURFACES, PAINTS } from '../Data/vehicles.js';
 import { FUEL_PRICES } from '../Data/buildings.js';
 import { clamp, lerp, damp, smoothstep, angleDelta } from '../Core/MathUtil.js';
-import { el } from '../UI/Dom.js';
+import { el, fmtMoney } from '../UI/Dom.js';
 import { drawCluster, drawPlate } from './Dashboard.js';
 
 export async function register(game) { game.addSystem('vehicles', new Vehicles(), 17); }
@@ -47,6 +47,8 @@ class Vehicle {
     const model = gltf.scene; root.add(model);
     const n = this.nodes = {};
     for (const c of model.children) n[c.name] = c;
+    // Les repères portés par une pièce mobile (poignées sur les portières) ne sont pas à la racine : on les retrouve aussi.
+    model.traverse((o) => { if (o.name && !n[o.name]) n[o.name] = o; });
     this.dirtU = { value: this.dirt }; this.invU = { value: new THREE.Matrix4() };
     const cache = new Map(); this.lamps = {}; this.mats = {};
     const dirty = (m, k) => {
@@ -57,24 +59,32 @@ class Vehicle {
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + DIRT_GLSL)
           .replace('#include <color_fragment>', `#include <color_fragment>
             float vehLow = 1.0 - smoothstep(0.3, 1.3, vVehPos.y);
-            float vehSplash = max(smoothstep(0.75, 0.2, abs(abs(vVehPos.z) - 1.65)) * (1.0 - smoothstep(0.5, 1.15, vVehPos.y)), smoothstep(-1.2, -2.6, vVehPos.z) * 0.5);
+            float vehSplash = max(smoothstep(0.75, 0.2, abs(abs(vVehPos.z) - ${(def.wheelbase / 2).toFixed(2)})) * (1.0 - smoothstep(0.5, 1.15, vVehPos.y)), smoothstep(-1.2, ${(-def.length / 2).toFixed(2)}, vVehPos.z) * 0.5);
             float vehN = vehNoise(vVehPos * 7.0) * 0.6 + vehNoise(vVehPos * 23.0) * 0.4;
             float vehDirt = clamp(uDirt * (0.3 + 1.2 * vehLow + 0.9 * vehSplash) * (0.35 + 1.3 * vehN), 0.0, 0.94) * ${k.toFixed(2)};
             diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.21, 0.175, 0.13) * (0.75 + 0.5 * vehN), vehDirt);`)
           .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.96, vehDirt);')
-          .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= 1.0 - vehDirt;');
+          .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor *= 1.0 - vehDirt;')
+          .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n  material.clearcoat *= 1.0 - vehDirt;\n#endif');
       };
-      m.customProgramCacheKey = () => 'wh-veh-dirt-' + k;
+      m.customProgramCacheKey = () => 'wh-veh-dirt-' + k + '-' + def.id;
     };
-    const DIRTY = { paint: 1, paint_bed: 1, chrome: 0.9, trim_black: 0.9, underbody: 1, steel_wheel: 1, rubber: 0.8, glass: 0.45 };
+    const DIRTY = { paint: 1, paint_bed: 1, chrome: 0.9, trim_black: 0.9, underbody: 1, alloy: 1, disc: 1, rubber: 0.8, glass: 0.45, glass_dark: 0.45 };
     const matFor = (src, node) => {
       const lampNode = /^light_/.test(node);
       const key = lampNode ? src.name + '@' + node : src.name;
       let m = cache.get(key); if (m) return m;
-      m = src.clone(); m.name = src.name; cache.set(key, m);
+      if (src.name === 'paint') {
+        // Peinture métallisée sous vernis : la base accroche la lumière, le vernis renvoie le ciel.
+        m = new THREE.MeshPhysicalMaterial({ color: src.color, metalness: 0.3, roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.06, vertexColors: src.vertexColors, side: src.side });
+        m.envMapIntensity = 1.0; this.mats.paint = m;
+      } else m = src.clone();
+      m.name = src.name; cache.set(key, m);
       if (src.name in DIRTY) dirty(m, DIRTY[src.name]);
-      if (src.name === 'paint') { m.envMapIntensity = 1.1; }
-      if (src.name === 'glass') { m.transparent = true; m.opacity = 0.2; m.depthWrite = false; m.roughness = 0.04; m.side = THREE.DoubleSide; m.envMapIntensity = 1.6; }
+      if (src.name === 'chrome') { m.metalness = 1; m.roughness = 0.05; m.color.set(0xf3f5f6); m.envMapIntensity = 1.5; }
+      if (src.name === 'alloy') { m.metalness = 0.92; m.roughness = 0.3; m.envMapIntensity = 1.2; }
+      if (src.name === 'glass') { m.transparent = true; m.opacity = 0.24; m.depthWrite = false; m.roughness = 0.03; m.side = THREE.DoubleSide; m.envMapIntensity = 2.1; m.color.set(0x8fa39b); }
+      if (src.name === 'glass_dark') { m.transparent = true; m.opacity = 0.7; m.depthWrite = false; m.roughness = 0.03; m.side = THREE.DoubleSide; m.envMapIntensity = 2.1; m.color.set(0x161c1b); }
       if (src.name === 'mirror') { m.metalness = 1; m.roughness = 0.04; m.color.set(0xdfe6e6); }
       if (/^lamp_/.test(src.name)) { m.emissiveIntensity = 0; if (lampNode) this.lamps[node] = m; else if (src.name === 'lamp_blink') { m.emissive.set(0xff7a18); this.mats.needle = m; } }
       if (src.name === 'screen_gauges') {
@@ -96,9 +106,10 @@ class Vehicle {
         if (!o.isMesh) return;
         o.material = Array.isArray(o.material) ? o.material.map((m) => matFor(m, c.name)) : matFor(o.material, c.name);
         const mm = Array.isArray(o.material) ? o.material[0] : o.material;
-        o.castShadow = !inside && mm.name !== 'glass' && !/^(light_|plate_|wiper)/.test(c.name);
-        o.receiveShadow = mm.name !== 'glass';
-        if (mm.name === 'glass') o.renderOrder = 3;
+        const glass = /^glass/.test(mm.name);
+        o.castShadow = !inside && !glass && !/^(light_|plate_|wiper)/.test(c.name);
+        o.receiveShadow = !glass;
+        if (glass) o.renderOrder = 3;
       });
     }
     // Pièces animées.
@@ -113,7 +124,8 @@ class Vehicle {
     this.anchors = {};
     for (const k of ['eye_driver', 'cam_hood', 'cam_bumper', 'seat_driver', 'seat_passenger', 'dog_seat', 'exhaust_tip', 'fuel_cap', 'hitch', 'bed_floor', 'door_handle_fl', 'door_handle_fr']) if (n[k]) this.anchors[k] = n[k];
     // Éclairage réel : un projecteur pour les deux phares, une source rouge à l'arrière.
-    const spot = this.spot = new THREE.SpotLight(0xfff0d2, 0, 95, 0.6, 0.65, 1.5); spot.position.set(0, 0.92, 2.35); spot.castShadow = false;
+    const pt = def.points;
+    const spot = this.spot = new THREE.SpotLight(0xfff0d2, 0, 95, 0.6, 0.65, 1.5); spot.position.set(0, pt.lamp[0], pt.lamp[1]); spot.castShadow = false;
     spot.target.position.set(0, 0.2, 30); root.add(spot, spot.target);
     this.rearPos = new THREE.Vector3(); this.domePos = new THREE.Vector3();
     if (game.lights) {
@@ -122,8 +134,10 @@ class Vehicle {
     }
     game.scene.add(root);
     this.collider = this.sys.world.addBox(0, 0, def.width / 2 - 0.02, def.length / 2 - 0.05, 0, 0, 2, 'vehicle');
-    this.roof = { x: 0, z: 0, hx: 0.95, hz: 1.2, rot: 0, top: 0 };
+    this.roof = { x: 0, z: 0, hx: pt.roof[0], hz: pt.roof[1], rot: 0, top: 0 };
+    this.paint = def.paint; this.setPaint(def.paint);
   }
+  setPaint(hex) { this.paint = hex; if (this.mats.paint) this.mats.paint.color.set(hex); }
 
   // ------------------------------------------------------------------ état
   forward(out = new THREE.Vector3()) { return out.set(Math.sin(this.yaw), 0, Math.cos(this.yaw)); }
@@ -321,7 +335,7 @@ class Vehicle {
     this.quat.copy(root.quaternion); this.invU.value.copy(root.matrixWorld).invert();
     const c = this.collider;
     if (Math.abs(c.x - this.pos.x) + Math.abs(c.z - this.pos.z) > 0.02 || Math.abs(angleDelta(c.rot, -this.yaw)) > 0.004) this.sys.world.moveCollider(c, this.pos.x, this.pos.z, -this.yaw);
-    c.y0 = this.pos.y - 0.2; c.y1 = this.pos.y + 1.9;
+    c.y0 = this.pos.y - 0.2; c.y1 = this.pos.y + this.def.height + 0.06;
   }
 
   render(dt) {
@@ -377,7 +391,7 @@ class Vehicle {
     const night = 1 - smoothstep(0.0, 0.25, env.sunDir ? env.sunDir.y : 1);
     this.spot.intensity = damp(this.spot.intensity, L.head === 2 ? 230 : L.head === 1 ? 100 : 0, 12, dt);
     this.spot.angle = L.head === 2 ? 0.52 : 0.66; this.spot.target.position.y = L.head === 2 ? 0.55 : 0.05;
-    this.toWorld(0, 0.95, -2.9, this.rearPos); this.toWorld(0, 1.5, -0.05, this.domePos);
+    this.toWorld(0, 0.95, d.points.tail, this.rearPos); this.toWorld(0, d.points.dome[0], d.points.dome[1], this.domePos);
     if (this.rearSrc) { this.rearSrc.on = tail > 0 || this.braking; this.rearSrc.intensity = this.braking ? 5 : 1.3; this.domeSrc.on = dome; }
     if (this.mats.needle) this.mats.needle.emissiveIntensity = L.head ? 1.4 : 0.25;
     // Combiné : redessiné seulement quand un voyant change.
@@ -398,31 +412,46 @@ class Vehicle {
 }
 
 export class Vehicles {
-  constructor() { this.list = []; this.current = null; this.camMode = 'interior'; this.camYaw = 0; this.camPitch = -0.04; this.chaseYaw = 0; this.chasePitch = -0.2; this.chaseHead = 0; this._idle = 0; this.blend = 1; this.fuelling = null; }
+  constructor() { this.list = []; this.current = null; this.active = 'pickup'; this.camMode = 'interior'; this.camYaw = 0; this.camPitch = -0.04; this.chaseYaw = 0; this.chasePitch = -0.2; this.chaseHead = 0; this._idle = 0; this.blend = 1; this.fuelling = null; }
 
   async init(game) {
     this.game = game; this.world = game.world; this.defs = VEHICLES;
     this._from = { pos: new THREE.Vector3(), quat: new THREE.Quaternion() };
-    const def = VEHICLES.pickup;
-    try {
-      const [gltf, sheet] = await Promise.all([game.assets.gltf(def.model + '.glb'), game.assets.json(def.model + '.json')]);
-      const v = new Vehicle(this, def, gltf, sheet, 'pickup');
-      this.list.push(v); this._place(v); this._interactions(v);
-    } catch (err) { console.error('[véhicules] chargement impossible :', err); game.errors && game.errors.push('véhicules : ' + err.message); }
+    await Promise.all(Object.values(VEHICLES).map(async (def) => {
+      try {
+        const [gltf, sheet] = await Promise.all([game.assets.gltf(def.model + '.glb'), game.assets.json(def.model + '.json')]);
+        this.list.push(new Vehicle(this, def, gltf, sheet, def.id));
+      } catch (err) { console.error('[véhicules] chargement impossible :', def.id, err); game.errors && game.errors.push('véhicules : ' + err.message); }
+    }));
+    this.list.sort((a, b) => Object.keys(VEHICLES).indexOf(a.id) - Object.keys(VEHICLES).indexOf(b.id));
+    for (const v of this.list) { this._place(v); this._interactions(v); }
     this._hud();
     game.events.on('ix:use', (e) => { if (e.kind === 'fuel_pump') this._pump(e); });
-    game.events.on('game:new', () => { if (this.current) this._leave(true); for (const v of this.list) this._reset(v); });
+    game.events.on('game:new', ({ options } = {}) => {
+      const o = options || {};
+      if (this.current) this._leave(true);
+      this.active = this.byId(o.vehicle) ? o.vehicle : 'pickup'; this._free = o.mode === 'free';
+      for (const v of this.list) { v.setPaint(v.id === this.active && o.vehicleColor ? o.vehicleColor : v.def.paint); this._reset(v); }
+    });
     game.events.on('game:state', ({ state }) => { if (state === 'playing') game.input.setContext(this.current ? 'vehicle' : game.uiOpen ? 'ui' : 'foot'); });
   }
 
+  // Le véhicule du joueur attend devant le chalet ; les autres sont garés devant la boutique de la station.
   _place(v) {
     const b = this.game.buildings, sp = b && b.spawn ? b.spawn('pickup') : null;
+    if (v.id !== this.active) {
+      const st = b && b.byId ? b.byId.get('station') : null, k = this.list.filter((o) => o.id !== this.active).indexOf(v);
+      if (st) { const w = st.toWorld([-4.7, 4.7, 0][k % 3], 0, -3.9); v.teleport(w.x, w.z, Math.atan2(st.sin, st.cos)); return; }   // l'arrière vers la vitrine : on repart en marche avant
+    }
     if (sp) v.teleport(sp.pos.x, sp.pos.z, sp.yaw + Math.PI);
     else { const pad = this.world.padById ? this.world.padById.house : null; const p = this.game.player.pos; v.teleport(pad ? pad.x - 22 : p.x + 6, pad ? pad.z + 6 : p.z + 4, 0); }
   }
+  // Le joueur peut-il se servir de ce véhicule ? (en mode Histoire, il faut l'avoir acheté.)
+  usable(v) { const pr = this.game.progress; return !pr || pr.owns(v.id); }
+  main() { return this.current || this.byId(this.active) || this.list[0] || null; }
   _reset(v) {
     const d = v.def;
-    Object.assign(v, { fuel: d.fuelStart, damage: 0, dirt: 0.12, temp: 0, odo: 48213, engineOn: false, starting: 0, gear: 1, wipers: 0, awd: false, handbrake: true, radio: false, cargo: [] });
+    Object.assign(v, { fuel: this._free ? d.fuelMax : d.fuelStart, damage: 0, dirt: v.id === this.active ? 0.12 : 0.02, temp: 0, odo: v.id === 'pickup' ? 48213 : 120, engineOn: false, starting: 0, gear: 1, wipers: 0, awd: false, handbrake: true, radio: false, cargo: [] });
     v.lights = { head: 0, hazards: false, blinkL: false, blinkR: false };
     for (const k in v.parts) v.setPart(k, false, true);
     this._place(v);
@@ -432,25 +461,31 @@ export class Vehicles {
   nearest(pos, r = 1e9) { let best = null, bd = r * r; for (const v of this.list) { const d = (v.pos.x - pos.x) ** 2 + (v.pos.z - pos.z) ** 2; if (d < bd) { bd = d; best = v; } } return best; }
 
   _interactions(v) {
-    const game = this.game, ix = game.interact, t = (text, kind) => game.events.emit('hud:toast', { text, kind });
+    const game = this.game, ix = game.interact, t = (text, kind) => game.events.emit('hud:toast', { text, kind }), pt = v.def.points, cg = v.def.cargo;
     const P = () => new THREE.Vector3();
-    const p1 = P(), p2 = P(), p3 = P(), p4 = P(), p5 = P(), p6 = P();
-    ix.add({ pos: () => v.anchorPos('door_handle_fl', p1), radius: 2.6, aim: 0.6, priority: 2, label: () => `Monter dans le ${v.def.short}`, action: () => this.enter(v) });
-    ix.add({ pos: () => v.anchorPos('door_handle_fr', p2), radius: 2.6, aim: 0.6, priority: 2, label: () => `Monter dans le ${v.def.short} (côté passager)`, action: () => this.enter(v, 'driver', 'door_fr') });
-    ix.add({ pos: () => v.toWorld(0, 0.95, -2.66, p3), radius: 2.4, aim: 0.5, priority: 1, label: () => (v.isOpen('tailgate') ? 'Fermer le hayon' : 'Ouvrir le hayon'), action: () => v.setPart('tailgate', !v.isOpen('tailgate')) });
-    ix.add({ pos: () => v.toWorld(0, 0.95, -1.75, p4), radius: 2.6, aim: 0.45, priority: 3, enabled: () => v.isOpen('tailgate'), label: () => 'Benne — ranger ou prendre du matériel',
-      action: () => game.events.emit('ix:use', { kind: 'vehicle_cargo', id: v.id, vehicle: v, pos: v.toWorld(0, 0.95, -1.75, P()) }) });
-    ix.add({ pos: () => v.toWorld(0, 1.05, 2.5, p5), radius: 2.3, aim: 0.5, priority: 1, label: () => (v.isOpen('hood') ? 'Fermer le capot' : 'Ouvrir le capot'), action: () => v.setPart('hood', !v.isOpen('hood')) });
-    ix.add({ pos: () => v.toWorld(0, 1.0, 1.7, p6), radius: 2.6, aim: 0.5, priority: 3, enabled: () => v.isOpen('hood'), label: () => 'Contrôler le moteur',
+    const p1 = P(), p2 = P(), p3 = P(), p4 = P(), p5 = P(), p6 = P(), p7 = P(), p8 = P(), q8 = new THREE.Quaternion();
+    const ok = () => this.usable(v);
+    const board = (door) => { if (ok()) this.enter(v, 'driver', door); else game.events.emit('ix:use', { kind: 'vehicle_dealer', id: v.id, vehicle: v }); };
+    const sale = () => `${v.def.label} — à vendre, ${fmtMoney(game.progress ? game.progress.price(v.def.price) : v.def.price)}`;
+    ix.add({ pos: () => v.anchorPos('door_handle_fl', p1), radius: 2.6, aim: 0.6, priority: 2, label: () => (ok() ? `Monter dans le ${v.def.short}` : sale()), action: () => board('door_fl') });
+    // Montée tolérante : il suffit d'être près du véhicule et tourné vers lui, sans viser une poignée.
+    ix.add({ pos: () => v.toWorld(0, 1.05, 0.2, p7), radius: Math.max(3.6, v.def.length * 0.8), aim: 1.2, priority: -0.6, label: () => (ok() ? `Monter dans le ${v.def.short}` : sale()),
+      action: () => { const side = p8.copy(game.player.pos).sub(v.pos).applyQuaternion(q8.copy(v.quat).invert()).x; board(side < 0 ? 'door_fr' : 'door_fl'); } });
+    ix.add({ pos: () => v.anchorPos('door_handle_fr', p2), radius: 2.6, aim: 0.6, priority: 2, label: () => (ok() ? `Monter dans le ${v.def.short} (côté passager)` : sale()), action: () => board('door_fr') });
+    ix.add({ pos: () => v.toWorld(0, 0.95, pt.rear, p3), radius: 2.4, aim: 0.5, priority: 1, enabled: ok, label: () => (v.isOpen('tailgate') ? `Fermer ${cg.openLabel}` : `Ouvrir ${cg.openLabel}`), action: () => v.setPart('tailgate', !v.isOpen('tailgate')) });
+    ix.add({ pos: () => v.toWorld(0, 0.95, pt.cargo, p4), radius: 2.6, aim: 0.45, priority: 3, enabled: () => ok() && v.isOpen('tailgate'), label: () => `${cg.label} — ranger ou prendre du matériel`,
+      action: () => game.events.emit('ix:use', { kind: 'vehicle_cargo', id: v.id, vehicle: v, pos: v.toWorld(0, 0.95, pt.cargo, P()) }) });
+    ix.add({ pos: () => v.toWorld(0, 1.05, pt.front, p5), radius: 2.3, aim: 0.5, priority: 1, enabled: ok, label: () => (v.isOpen('hood') ? 'Fermer le capot' : 'Ouvrir le capot'), action: () => v.setPart('hood', !v.isOpen('hood')) });
+    ix.add({ pos: () => v.toWorld(0, 1.0, pt.engine, p6), radius: 2.6, aim: 0.5, priority: 3, enabled: () => v.isOpen('hood'), label: () => 'Contrôler le moteur',
       action: () => t(v.damage < 0.15 ? 'Moteur en bon état. Niveaux d’huile et de liquide de refroidissement corrects.' : v.damage < 0.5 ? 'Le moteur a souffert : quelques fuites, puissance en baisse. Un passage au garage est conseillé.' : 'Moteur très endommagé. Faites réparer le véhicule au garage de Pine Creek Junction.', v.damage < 0.15 ? '' : 'warn') });
   }
 
   // ------------------------------------------------------------------ monter / descendre
   enter(v, seat = 'driver', door = 'door_fl') {
     const game = this.game, p = game.player;
-    if (this.current || !v) return false;
+    if (this.current || !v || !this.usable(v)) return false;
     if (v.isOpen('hood')) v.setPart('hood', false);
-    this.current = v; v.occupants.driver = 'player'; v.asleep = false; p.driving = v; v.handbrake = false;
+    this.current = v; v.occupants.driver = 'player'; v.asleep = false; p.driving = v; v.handbrake = false; this._enterT = game.time;
     game.input.setContext('vehicle');
     v.pulseDoor(door, 0.75);
     this._from.pos.copy(game.camera.position); this._from.quat.copy(game.camera.quaternion); this.blend = 0;
@@ -467,7 +502,7 @@ export class Vehicles {
     if (Math.abs(v.speed) > 1.2) { game.events.emit('hud:toast', { text: 'Arrêtez le véhicule avant de descendre.', kind: 'warn' }); return false; }
     const w = this.world;
     let spot = null;
-    for (const [lx, lz] of [[1.75, 0.15], [-1.75, 0.15], [1.9, -1.6], [-1.9, -1.6], [0, -3.7], [0, 3.7]]) {
+    for (const [lx, lz] of v.def.points.exits) {
       v.toWorld(lx, 0, lz, _a); const g = w.groundAt(_a.x, _a.z, v.pos.y + 0.6, 0.6);
       if (Math.abs(g.y - v.pos.y) > 1.3 || (!g.platform && w.waterAt(_a.x, _a.z) - g.y > 1.0)) continue;
       _b.set(_a.x, g.y, _a.z); w.resolve(_b, 0.36, g.y + 0.3, g.y + 1.7);
@@ -542,14 +577,15 @@ export class Vehicles {
         if (v.throttle > 0.5 && !v.engineOn && v.starting <= 0 && game.time - v._hintT > 6) { v._hintT = game.time; this._toast(`Moteur arrêté — [${input.label('engine', 'vehicle')}] pour démarrer`); }
         // Clignotant : retour automatique quand le volant revient après un virage.
         if ((v.lights.blinkL || v.lights.blinkR) && !v.lights.hazards) { if (Math.abs(v.steer) > 0.2) v._turned = true; else if (v._turned && Math.abs(v.steer) < 0.04) { v._turned = false; v.lights.blinkL = v.lights.blinkR = false; } } else v._turned = false;
-        if (input.pressed('interact')) { this.exit(); }
+        // La touche qui vient de faire monter ne doit pas faire redescendre dans la même image.
+        if (input.pressed('interact') && game.time - (this._enterT || 0) > 0.25) { this.exit(); }
       } else { v.throttle = 0; v.brake = 0; v.steerIn = 0; }
     }
     for (const c of this.list) c.render(rdt);
     const cur = this.current;
     if (cur) {
       const p = game.player; p.pos.copy(cur.pos); p.vel.copy(cur.vel);
-      cur.roof.x = cur.pos.x; cur.roof.z = cur.pos.z; cur.roof.rot = -cur.yaw; cur.roof.top = cur.pos.y + 1.8;
+      cur.roof.x = cur.pos.x; cur.roof.z = cur.pos.z; cur.roof.rot = -cur.yaw; cur.roof.top = cur.pos.y + cur.def.height;
       this._camera(cur, rdt);
     }
     if (this.fuelling) {
@@ -619,14 +655,16 @@ export class Vehicles {
 
   // ------------------------------------------------------------------ sauvegarde
   serialize() {
-    return { driving: this.current ? this.current.id : null, cam: this.camMode, list: this.list.map((v) => ({ id: v.id, x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw, fuel: v.fuel, dirt: v.dirt, damage: v.damage, odo: v.odo, temp: v.temp,
+    return { driving: this.current ? this.current.id : null, cam: this.camMode, active: this.active, list: this.list.map((v) => ({ id: v.id, paint: v.paint, x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw, fuel: v.fuel, dirt: v.dirt, damage: v.damage, odo: v.odo, temp: v.temp,
       head: v.lights.head, awd: v.awd, wipers: v.wipers, engine: v.engineOn, cargo: v.cargo, open: Object.keys(v.parts).filter((k) => k !== 'door_fl' && k !== 'door_fr' && v.isOpen(k)) })) };
   }
   deserialize(data) {
     if (!data || !data.list) return;
     if (this.current) this._leave(true);
+    if (data.active && this.byId(data.active) && data.active !== this.active) { this.active = data.active; for (const v of this.list) this._place(v); }
     for (const s of data.list) {
       const v = this.byId(s.id); if (!v) continue;
+      if (s.paint) v.setPaint(s.paint);
       Object.assign(v, { fuel: s.fuel, dirt: s.dirt, damage: s.damage, odo: s.odo, temp: s.temp || 0, awd: !!s.awd, wipers: s.wipers || 0, cargo: s.cargo || [], engineOn: !!s.engine && s.fuel > 0, gear: 1 });
       v.lights = { head: s.head || 0, hazards: false, blinkL: false, blinkR: false };
       for (const k in v.parts) v.setPart(k, (s.open || []).includes(k), true);

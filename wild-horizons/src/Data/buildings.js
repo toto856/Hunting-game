@@ -8,6 +8,7 @@ export const BUILDINGS = [
     roofs: [{ min: [-12.6, -8.82], max: [11.35, 0.22], top: 5.9 }, { min: [-4.0, -0.4], max: [-1.0, 1.25], top: 2.9 }],
     lights: { porch: 'night', deck: 'off' },              // état initial des groupes : on | off | night (allumé du crépuscule à l'aube)
     locked: [],
+    extras: [{ type: 'armoury', pos: [-2.03, 0.3, -3.99], rotY: 0 }],   // vitrine à fusils de l'entrée, adossée au mur nord (repère du bâtiment)
   },
   {
     id: 'station', name: 'Pine Creek Junction', model: 'models/buildings/station', pad: 'station',
@@ -29,6 +30,7 @@ export const IX = {
   storage_cabinet: { kind: 'storage', label: "Ouvrir l'armoire à équipement", opens: ['door_cabinet'] },
   storage_wardrobe: { kind: 'wardrobe', label: 'Ouvrir la penderie', opens: ['door_wardrobe_l', 'door_wardrobe_r'] },
   storage_freezer: { kind: 'storage', label: 'Ouvrir le congélateur' },
+  armoury_main: { kind: 'armoury', label: "Ouvrir l'armurerie" },
   shower_main: { kind: 'shower', label: 'Prendre une douche', hold: 1.2, marker: 'water_shower' },
   toilet_main: { kind: 'toilet', label: 'Utiliser les toilettes', hold: 0.8 },
   computer_desk: { kind: 'computer', label: "Utiliser l'ordinateur", screen: 'computer' },

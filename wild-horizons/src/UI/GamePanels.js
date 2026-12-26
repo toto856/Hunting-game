@@ -2,6 +2,8 @@
 import { ITEMS, CATEGORIES, SHELVES } from '../Data/items.js';
 import { MISSIONS } from '../Data/missions.js';
 import { FUEL_PRICES } from '../Data/buildings.js';
+import { VEHICLES, PAINTS } from '../Data/vehicles.js';
+import { CHAPTERS } from '../Data/story.js';
 import { el, fmtMoney, fmtDist } from './Dom.js';
 
 const hhmm = (h) => `${String(Math.floor(h)).padStart(2, '0')} h ${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`;
@@ -53,7 +55,7 @@ export class GamePanels {
         }
       }
       if (!list.length) out.push(el('p', { class: 'gp-note', text: 'Le sac est vide.' }));
-      out.push(el('p', { class: 'gp-note', text: `Raccourcis : [1] appareil photo · [2] carabine · [3] mains libres · [4] appeau · [${game.input.label('binoculars', 'foot')}] jumelles · [${game.input.label('lamp', 'foot')}] lampe` }));
+      out.push(el('p', { class: 'gp-note', text: `Raccourcis : [1] appareil photo · [2] carabine · [5] fusil · [3] mains libres · [4] appeau · [${game.input.label('binoculars', 'foot')}] jumelles · [${game.input.label('lamp', 'foot')}] lampe` }));
       return out;
     });
   }
@@ -66,30 +68,79 @@ export class GamePanels {
     }, { wide: true });
   }
 
+  // Armurerie du chalet : armes et munitions en un coup d'œil, à prendre ou à ranger.
+  openArmoury() {
+    const game = this.game, inv = game.inventory, id = 'storage_armoury', c = inv.container(id), tools = game.tools;
+    const GUNS = [
+      { id: 'rifle', ammo: 'ammo_308', key: 'slot2', use: 'Grand gibier : cerf, chevreuil, sanglier', specs: 'Calibre .308 · lunette 3-9× · 4 cartouches + 1 · réglée à 100 m' },
+      { id: 'shotgun', ammo: 'ammo_12', key: 'slot5', use: 'Petit gibier et gibier d’eau : canard, lapin, renard', specs: 'Calibre 12 · deux coups · gerbe de plombs · portée utile 35 m' },
+    ];
+    const k = (a) => game.input.label(a, 'foot');
+    this._open('armoury', 'Armurerie du chalet', '', (refresh, sub) => {
+      sub.textContent = `Sac : ${kg(inv.weight())} sur ${inv.maxKg} kg`;
+      const out = [];
+      // Raccourci : tout le nécessaire pour une sortie.
+      const ready = GUNS.filter((g) => (c.items[g.id] || 0) > 0);
+      if (ready.length) out.push(el('div', { class: 'gp-row gp-kit' }, [el('div', { class: 'gp-item' }, [el('b', { text: 'S’équiper pour la chasse' }), el('small', { text: 'Prend les armes de la vitrine et une dotation de cartouches pour chacune.' })]),
+        el('div', { class: 'gp-actions' }, [this._btn('Tout prendre', () => {
+          for (const g of ready) { if (!inv.move(id, 'self', g.id, 1)) break; inv.move(id, 'self', g.ammo, Math.min(c.items[g.ammo] || 0, g.id === 'rifle' ? 12 : 15)); }
+          game.events.emit('hud:toast', { title: 'Armurerie', time: 6, text: `Armes dans le sac — [${k('slot2')}] carabine · [${k('slot5')}] fusil · [${k('reload')}] charger. On ne tire pas près des habitations.` });
+          refresh();
+        }, true)])]));
+      out.push(el('div', { class: 'gp-cat', text: 'Armes' }));
+      for (const g of GUNS) {
+        const d = ITEMS[g.id], here = (c.items[g.id] || 0) > 0, mine = inv.has(g.id), b = [];
+        if (here) b.push(this._btn('Prendre', () => { if (inv.move(id, 'self', g.id, 1)) game.events.emit('hud:toast', { title: d.label, text: `Dans le sac — touche [${k(g.key)}] pour la prendre en main.`, time: 4.5 }); refresh(); }, true));
+        if (mine) {
+          b.push(this._btn(tools.hand === g.id ? 'En main' : 'Prendre en main', () => { game.panels.close('armoury'); tools.equip(g.id); }, !here, tools.hand === g.id));
+          b.push(this._btn('Ranger', () => { if (tools.hand === g.id) tools.equip(null, true); inv.move('self', id, g.id, 1); refresh(); }));
+        }
+        const pr = game.progress, locked = pr && !pr.allows(d.rank);
+        const state = here ? 'Dans la vitrine' : mine ? 'Sur vous' : locked ? `Verrouillée — le parc vous la confie au rang ${d.rank} (vous êtes au rang ${pr.level})` : `Pas encore acquise — ${d.price.toLocaleString('fr-FR')} crédits au rayon équipement de la station`;
+        out.push(this._row(d.label, state, `${g.use}. ${g.specs}.`, b, here || mine ? '' : 'dim'));
+        const a = ITEMS[g.ammo], inCab = c.items[g.ammo] || 0, onMe = inv.count(g.ammo), ab = [];
+        if (inCab > 0) { ab.push(this._btn(`Prendre ${Math.min(10, inCab)}`, () => { inv.move(id, 'self', g.ammo, Math.min(10, inCab)); refresh(); })); if (inCab > 10) ab.push(this._btn('Tout', () => { inv.move(id, 'self', g.ammo, inCab); refresh(); })); }
+        if (onMe > 0) ab.push(this._btn('Déposer', () => { inv.move('self', id, g.ammo, onMe); refresh(); }));
+        out.push(this._row(a.label.replace(' (à l’unité)', ''), `vitrine × ${inCab} · sac × ${onMe}`, inCab + onMe === 0 ? `Épuisées : ${a.pack} cartouches pour ${a.price * a.pack} crédits à la station.` : '', ab, 'sub'));
+      }
+      // Reste du matériel de chasse rangé ici ou déposable.
+      const extra = inv.list(c.items).filter((it) => !GUNS.some((g) => g.id === it.id || g.ammo === it.id));
+      const mineX = inv.list().filter((it) => ['weapon', 'tool', 'paper'].includes(it.def.cat) && !['phone'].includes(it.id) && !GUNS.some((g) => g.id === it.id || g.ammo === it.id));
+      if (extra.length || mineX.length) out.push(el('div', { class: 'gp-cat', text: 'Autre matériel' }));
+      for (const it of extra) out.push(this._row(it.def.label, `vitrine × ${it.n}`, '', [this._btn('Prendre', () => { inv.move(id, 'self', it.id, 1); refresh(); })]));
+      for (const it of mineX) out.push(this._row(it.def.label, `sac × ${it.n}`, '', [this._btn('Déposer', () => { if (tools.hand === it.def.equip) tools.equip(null, true); inv.move('self', id, it.id, 1); refresh(); })]));
+      out.push(el('p', { class: 'gp-note', text: `Une fois dehors : [${k('slot2')}] carabine, [${k('slot5')}] fusil, [${k('aim')}] épauler, [${k('fire')}] tirer, [${k('reload')}] recharger. Les bracelets de prélèvement s’achètent à la caisse de la station.` }));
+      return out;
+    }, { wide: true });
+  }
+
   // ------------------------------------------------------------------ boutique et atelier
   openShop(shelf) {
     const game = this.game, inv = game.inventory, eco = game.economy;
     this.tab.shop = shelf in SHELVES ? shelf : 'food';
     this._open('shop', 'Pine Creek Junction — boutique', '', (refresh, sub) => {
-      sub.textContent = this._wallet();
+      const disc = game.progress ? game.progress.discount() : 0;
+      sub.textContent = this._wallet() + (disc ? ` · remise de rang ${Math.round(disc * 100)} %` : '');
       const out = [this._tabs('shop', SHELVES, refresh)], cur = this.tab.shop;
       for (const id in ITEMS) {
         const d = ITEMS[id]; if (d.shelf !== cur) continue;
-        const n = d.pack || 1, price = d.price * n;
-        out.push(this._row(d.label + (n > 1 ? ` (lot de ${n})` : ''), fmtMoney(price), d.desc, [this._btn('Acheter', () => {
-          const heavy = inv.weight() + d.kg * n > inv.maxKg, v = heavy && game.vehicles ? game.vehicles.nearest(game.player.pos, 70) : null;
-          if (heavy && !v) { game.events.emit('hud:toast', { title: 'Sac', text: 'Trop lourd pour votre sac. Garez le pick-up devant la boutique pour charger la benne.', kind: 'warn' }); return; }
+        const pr = game.progress, locked = !!(pr && !pr.allows(d.rank)), n = d.pack || 1, price = pr ? pr.price(d.price * n) : d.price * n;
+        out.push(this._row(d.label + (n > 1 ? ` (lot de ${n})` : ''), locked ? `Rang ${d.rank} requis` : fmtMoney(price), locked ? `${d.desc} Réservé au rang ${d.rank} : gagnez de l’expérience avec les missions, les photos et les prélèvements conformes.` : d.desc, [this._btn('Acheter', () => {
+          if (locked) return;
+          const heavy = inv.weight() + d.kg * n > inv.maxKg, near = heavy && game.vehicles ? game.vehicles.nearest(game.player.pos, 70) : null, v = near && game.vehicles.usable(near) ? near : game.vehicles && heavy ? game.vehicles.list.find((o) => game.vehicles.usable(o) && o.pos.distanceTo(game.player.pos) < 70) || null : null;
+          if (heavy && !v) { game.events.emit('hud:toast', { title: 'Sac', text: 'Trop lourd pour votre sac. Garez votre véhicule devant la boutique pour le charger.', kind: 'warn' }); return; }
           if (!eco.spend(price, d.label)) return;
-          if (heavy) { const c = inv.container('pickup').items; c[id] = (c[id] || 0) + n; game.events.emit('hud:toast', { title: 'Achat', text: `${d.label} chargé dans la benne du pick-up.` }); } else inv.add(id, n);
+          if (heavy) { const c = inv.container(v.id).items; c[id] = (c[id] || 0) + n; game.events.emit('hud:toast', { title: 'Achat', text: `${d.label} chargé ${v.def.cargo.where} du ${v.def.short}.` }); } else inv.add(id, n);
           game.events.emit('shop:buy', { id, price }); refresh();
-        }, false, !eco.canAfford(price))], inv.count(id) ? 'owned' : ''));
+        }, false, locked || !eco.canAfford(price))], locked ? 'dim' : inv.count(id) ? 'owned' : ''));
       }
       if (cur === 'counter') {
         out.push(el('div', { class: 'gp-cat', text: 'Vendre' }));
-        const bags = [['self', inv.items], ['pickup', inv.container('pickup').items]]; let any = false;
+        const bags = [['self', inv.items]]; let any = false;
+        for (const o of game.vehicles ? game.vehicles.list : []) if (game.vehicles.usable(o) && o.pos.distanceTo(game.player.pos) < 70) bags.push([o.id, inv.container(o.id).items]);
         for (const [from, bag] of bags) for (const it of inv.list(bag)) {
           if (!it.def.sell) continue; any = true;
-          out.push(this._row(`${it.def.label}${from === 'pickup' ? ' (benne)' : ''}`, `× ${it.n} — ${fmtMoney(it.def.sell * it.n)}`, '', [this._btn('Vendre', () => { const total = it.def.sell * it.n; if (from === 'self') inv.remove(it.id, it.n); else delete bag[it.id]; eco.earn(total, `Vente — ${it.def.label}`); game.events.emit('shop:sell', { id: it.id, total }); refresh(); }, true)]));
+          out.push(this._row(`${it.def.label}${from !== 'self' ? ` (${VEHICLES[from].short})` : ''}`, `× ${it.n} — ${fmtMoney(it.def.sell * it.n)}`, '', [this._btn('Vendre', () => { const total = it.def.sell * it.n; if (from === 'self') inv.remove(it.id, it.n); else delete bag[it.id]; eco.earn(total, `Vente — ${it.def.label}`); game.events.emit('shop:sell', { id: it.id, total }); refresh(); }, true)]));
         }
         if (!any) out.push(el('p', { class: 'gp-note', text: 'Rien à vendre pour l’instant. La station rachète venaison, peaux et trophées.' }));
         out.push(el('p', { class: 'gp-note', text: `Carburant : essence ${FUEL_PRICES.petrol.toFixed(2).replace('.', ',')} cr / L — servez-vous aux pompes, le total est débité à la fin du plein.` }));
@@ -101,14 +152,19 @@ export class GamePanels {
     const game = this.game, eco = game.economy;
     this._open('garage', 'Atelier de Pine Creek', '', (refresh, sub) => {
       sub.textContent = this._wallet();
-      const v = game.vehicles && game.vehicles.nearest(pos || game.player.pos, 45);
-      if (!v) return el('p', { class: 'gp-note', text: 'Aucun véhicule devant l’atelier. Amenez le pick-up dans une des baies ou sur le parking.' });
+      const all = game.vehicles ? game.vehicles.list.filter((o) => game.vehicles.usable(o) && o.pos.distanceTo(pos || game.player.pos) < 45) : [];
+      const v = all.sort((a, b) => a.pos.distanceTo(pos || game.player.pos) - b.pos.distanceTo(pos || game.player.pos))[0];
+      if (!v) return el('p', { class: 'gp-note', text: 'Aucun de vos véhicules devant l’atelier. Amenez-le dans une des baies ou sur le parking.' });
       const repair = Math.round(40 + v.damage * 1400), pct = (x) => `${Math.round(x * 100)} %`;
       return [
         this._row(v.def.label, '', `Plaque ${v.def.plate} · ${Math.round(v.odo).toLocaleString('fr-FR')} km au compteur`),
         this._row('Moteur et carrosserie', v.damage < 0.02 ? 'En bon état' : `Usure ${pct(v.damage)}`, 'Remise en état complète : moteur, direction, tôlerie.', [this._btn(`Réparer — ${fmtMoney(repair)}`, () => { if (eco.spend(repair, 'Atelier — réparation')) { v.repair(); game.events.emit('garage:repair', { vehicle: v }); refresh(); } }, true, v.damage < 0.02)]),
         this._row('Lavage', `Salissure ${pct(v.dirt)}`, 'Haute pression et séchage.', [this._btn(`Laver — ${fmtMoney(15)}`, () => { if (eco.spend(15, 'Atelier — lavage')) { v.wash(); refresh(); } }, false, v.dirt < 0.03)]),
         this._row('Carburant', `${v.fuel.toFixed(1).replace('.', ',')} L sur ${v.fuelMax} L`, 'Le plein se fait aux pompes, devant la boutique.'),
+        el('div', { class: 'gp-cat', text: 'Peinture' }),
+        this._row('Teinte de carrosserie', (PAINTS.find((c) => c.hex === v.paint) || { label: 'Teinte d’origine' }).label, `Nouvelle teinte, vernis compris : ${fmtMoney(350)}.`,
+          [el('div', { class: 'gp-swatches' }, PAINTS.map((c) => el('button', { type: 'button', class: 'gp-swatch' + (c.hex === v.paint ? ' on' : ''), title: c.label, 'aria-label': c.label, style: `background:${c.hex}`,
+            onclick: () => { if (c.hex !== v.paint && eco.spend(350, `Atelier — peinture ${c.label.toLowerCase()}`)) { v.setPaint(c.hex); refresh(); } } })))]),
       ];
     });
   }
@@ -207,7 +263,7 @@ export class GamePanels {
     ctx.font = '600 12px Inter, Arial, sans-serif'; ctx.textAlign = 'center';
     const dot = (x, z, color, label, r = 5) => { ctx.fillStyle = color; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(x), Y(z), r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); if (label) { ctx.lineWidth = 3; ctx.strokeText(label, X(x), Y(z) - r - 5); ctx.fillStyle = '#f0ece2'; ctx.fillText(label, X(x), Y(z) - r - 5); } };
     for (const k in w.places) { const pl = w.places[k]; dot(pl.x, pl.z, '#ece8df', pl.name, 3); }
-    for (const v of game.vehicles ? game.vehicles.list : []) dot(v.pos.x, v.pos.z, '#d9822b', 'Pick-up', 5);
+    for (const v of game.vehicles ? game.vehicles.list : []) if (game.vehicles.usable(v)) dot(v.pos.x, v.pos.z, '#d9822b', v.def.short.charAt(0).toUpperCase() + v.def.short.slice(1), 5);
     if (game.dog && game.dog.loaded && !game.dog.inVehicle) dot(game.dog.pos.x, game.dog.pos.z, '#c9a26a', game.dog.name, 4);
     const m = game.missions.mission; if (m) for (const o of m.objectives) if (o.type === 'visit' && w.places[o.place]) dot(w.places[o.place].x, w.places[o.place].z, '#e8c23a', 'Objectif', 7);
     const herd = game.missions.flags.herd; if (herd && game.missions.active === 'first_light') dot(herd[0], herd[1], '#e8c23a', 'Harde signalée', 6);
@@ -220,12 +276,41 @@ export class GamePanels {
   openJournal() {
     const game = this.game, t = game.tools, sp = game.wildlife ? game.wildlife.species : {};
     this._open('journal', 'Carnet de terrain', `${game.env.dateLabel}`, () => {
-      const out = [el('div', { class: 'gp-cat', text: 'Espèces' })];
+      const out = [], pr = game.progress;
+      if (pr && !pr.free) {
+        const nx = pr.next(), ch = pr.chapter();
+        out.push(el('div', { class: 'gp-cat', text: 'Progression' }),
+          this._row(`Rang ${pr.level} — ${pr.title}`, nx ? `${pr.xp} / ${nx.xp} XP` : `${pr.xp} XP`, nx ? `Au rang suivant (${nx.title}) : ${nx.gives.join(' · ')}.` : 'Rang maximal atteint.'),
+          el('div', { class: 'gp-xp' }, [el('i', { style: `width:${Math.round(pr.ratio() * 100)}%` })]));
+        CHAPTERS.forEach((c, i) => {
+          const done = c.missions.filter((m) => game.missions.done.includes(m)).length, cur = ch && ch.index === i;
+          out.push(this._row(c.title, `${done} / ${c.missions.length}`, c.missions.map((m) => `${game.missions.done.includes(m) ? '✓' : game.missions.active === m ? '▸' : '·'} ${MISSIONS[m].title}`).join('   '), [], done === c.missions.length ? 'owned' : cur ? '' : 'dim'));
+        });
+      } else if (pr) out.push(el('div', { class: 'gp-cat', text: 'Monde libre' }), this._row('Tout est ouvert', 'Crédits illimités', 'Aucune mission imposée : photographiez, explorez, régulez. Les trois véhicules sont à vous.'));
+      out.push(el('div', { class: 'gp-cat', text: 'Espèces' }));
       for (const id in sp) { const s = t.species[id]; out.push(this._row(sp[id].label, s ? `${s.photos} photo${s.photos > 1 ? 's' : ''} · meilleure note ${s.best}${s.harvest ? ' · ' + s.harvest + ' prélèvement' + (s.harvest > 1 ? 's' : '') : ''}` : 'Pas encore observée', sp[id].note || '', [], s ? '' : 'dim')); }
-      const v = game.vehicles && game.vehicles.list[0];
+      const v = game.vehicles && game.vehicles.main();
       out.push(el('div', { class: 'gp-cat', text: 'Bilan' }), this._row('Photographies', String(t.stats.photos), `Meilleure note : ${t.stats.bestPhoto} / 100`), this._row('Tirs', `${t.stats.hits} atteinte${t.stats.hits > 1 ? 's' : ''} sur ${t.stats.shots}`, `Prélèvements : ${t.stats.harvest}`),
-        this._row('Missions terminées', String(game.missions.done.length), ''), v ? this._row('Pick-up', `${Math.round(v.odo).toLocaleString('fr-FR')} km`, `Carburant ${v.fuel.toFixed(0)} L · salissure ${Math.round(v.dirt * 100)} %`) : null);
+        this._row('Missions terminées', String(game.missions.done.length), ''), v ? this._row(v.def.label, `${Math.round(v.odo).toLocaleString('fr-FR')} km`, `Carburant ${v.fuel.toFixed(0)} L · salissure ${Math.round(v.dirt * 100)} %`) : null);
       return out;
+    });
+  }
+
+  // Véhicule à vendre sur le parking de la station (mode Histoire).
+  openDealer(v) {
+    const game = this.game, eco = game.economy, pr = game.progress, d = v.def;
+    this._open('dealer', d.label, 'Pine Creek Junction — véhicules', (refresh, sub) => {
+      sub.textContent = this._wallet();
+      const price = pr ? pr.price(d.price) : d.price, locked = pr && !pr.allows(d.rank), mine = !pr || pr.owns(v.id);
+      return [
+        el('img', { class: 'gp-shot', src: `assets/ui/vehicles/${d.id}.webp`, alt: '' }),
+        this._row(d.label, mine ? 'À vous' : fmtMoney(price), d.desc),
+        this._row('Fiche', `${d.seats} places · ${d.cargoKg} kg`, `Réservoir ${d.fuelMax} L · ${d.mass.toLocaleString('fr-FR')} kg · couple ${d.engine.torque} N·m · transmission intégrale enclenchable`),
+        this._row('Condition', `Rang ${d.rank}`, locked ? `Réservé au rang ${d.rank} : vous êtes au rang ${pr.level}. Les missions, les photos et les prélèvements conformes font monter le rang.` : 'Votre rang suffit.', [], locked ? 'neg' : ''),
+        el('div', { class: 'gp-actions end' }, [mine ? this._btn('Monter', () => { game.panels.close('dealer'); game.vehicles.enter(v); }, true)
+          : this._btn(`Acheter — ${fmtMoney(price)}`, () => { if (locked || !eco.spend(price, `Achat — ${d.label}`)) return; pr.own(v.id); v.fuel = Math.max(v.fuel, d.fuelMax * 0.5); game.events.emit('hud:toast', { title: d.label, text: 'Les clés sont à vous. Il vous attend sur le parking de la station.', time: 7 }); game.events.emit('save:request', 'auto'); refresh(); }, true, locked || !eco.canAfford(price)),
+          this._btn('Fermer', () => game.panels.close('dealer'))]),
+      ];
     });
   }
 

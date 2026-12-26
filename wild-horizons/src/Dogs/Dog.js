@@ -1,6 +1,7 @@
 // Chien de compagnie (Labrador) : ordres, quête à l'odeur, arrêt, besoins et affection, voyage en voiture.
 import * as THREE from 'three';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+import { addFur } from '../Animals/Fur.js';
 import { clamp, damp, dampAngle, angleDelta } from '../Core/MathUtil.js';
 import { el } from '../UI/Dom.js';
 
@@ -14,7 +15,7 @@ export const DOG_COMMANDS = [
   { id: 'stay', label: 'Pas bouger', hint: 'Il garde sa place jusqu’au prochain ordre.' },
   { id: 'search', label: 'Cherche', hint: 'Il remonte une piste et marque l’arrêt devant le gibier.' },
   { id: 'free', label: 'Va jouer', hint: 'Il explore librement autour de vous.' },
-  { id: 'car', label: 'En voiture', hint: 'Il saute dans le pick-up.' },
+  { id: 'car', label: 'En voiture', hint: 'Il saute dans le véhicule.' },
 ];
 const SPEED = { walk: 1.21, trot: 2.62, run: 5.21, sniff: 0.73, swim: 0.9 };
 const _v = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3();
@@ -33,6 +34,9 @@ export class Dog {
       const root = this.root = new THREE.Group(); root.name = 'dog';
       const model = this.model = cloneSkinned(gltf.scene); root.add(model);
       model.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
+      // Poil court et dense du labrador (pelage en couches, voir Animals/Fur.js).
+      this.furs = []; const coats = []; model.traverse((o) => { if (o.isSkinnedMesh && o.material && /_body$/.test(o.material.name)) coats.push(o); });
+      for (const o of coats) { const f = addFur(o, { length: 0.013, density: 400, tail: 1.3 }); if (f) this.furs.push(f); }
       this.mixer = new THREE.AnimationMixer(model); this.actions = {};
       for (const c of gltf.animations) this.actions[c.name] = this.mixer.clipAction(c);
       game.scene.add(root); this.loaded = true;
@@ -202,7 +206,15 @@ export class Dog {
       else { v.toWorld(-1.7, 0, 0, _a); const d = this._moveTo(_a.x, _a.z, runSp, dt, 0.8); if (d < 0.9 && Math.abs(v.speed) < 1) { this._board(v); v.pulseDoor('door_fr', 0.9); this.affection = clamp(this.affection + 0.5, 0, 100); } if (this._stuck > 5) this._catchUp(); }
     }
     this._anim(dt); this._apply(); this.mixer.update(dt);
-    this._hudTick();
+    this._hudTick(); this._furTick(rdt);
+  }
+  // Pelage : couches pleines de près, réduites puis absentes au loin.
+  _furTick(rdt) {
+    if (!this.furs || !this.furs.length || (this._furT = (this._furT || 0) - rdt) > 0) return;
+    this._furT = 0.4;
+    const game = this.game, fq = game.quality.furShells | 0, fr = game.quality.furRange || 0, d = game.camera.position.distanceTo(this.pos);
+    const n = !fq || d > fr ? 0 : d < fr * 0.5 ? fq : Math.max(6, Math.round(fq * 0.6));
+    for (const f of this.furs) f.set(n, clamp((fr - d) / (fr * 0.3), 0.4, 1));
   }
 
   // Quête : cap sur l'animal le plus proche sous le vent, arrêt à bonne distance, aboiement devant un animal abattu.

@@ -12,7 +12,7 @@ export const ACTION_LABELS = {
   foot: {
     forward: 'Avancer', back: 'Reculer', left: 'Aller à gauche', right: 'Aller à droite', run: 'Courir', crouch: 'S’accroupir', prone: 'S’allonger',
     jump: 'Sauter', interact: 'Interagir', secondary: 'Action secondaire', camera: 'Changer de vue',
-    slot1: 'Appareil photo', slot2: 'Carabine', slot3: 'Ranger l’équipement', slot4: 'Appeau',
+    slot1: 'Appareil photo', slot2: 'Carabine', slot3: 'Ranger l’équipement', slot4: 'Appeau', slot5: 'Fusil de chasse',
     binoculars: 'Jumelles', lamp: 'Lampe', reload: 'Recharger', fire: 'Tirer / utiliser', aim: 'Viser', dogCome: 'Rappeler le chien', dogMenu: 'Ordres au chien',
   },
   vehicle: {
@@ -66,7 +66,7 @@ export function buildHelp(game) {
     if (title === 'Déplacement') grid.append(helpRow('Regarder', [kbd('Souris')]));
     for (const [ctx, action] of entries) {
       if (action === 'slots') {
-        for (const [slot, label] of [['slot1', 'Appareil photo'], ['slot2', 'Carabine'], ['slot3', 'Ranger l’équipement'], ['slot4', 'Appeau']]) {
+        for (const [slot, label] of [['slot1', 'Appareil photo'], ['slot2', 'Carabine'], ['slot5', 'Fusil de chasse'], ['slot3', 'Ranger l’équipement'], ['slot4', 'Appeau']]) {
           if (b.foot[slot] && b.foot[slot].length) grid.append(helpRow(label, [kbd(key(slot, 'foot'))]));
         }
         continue;

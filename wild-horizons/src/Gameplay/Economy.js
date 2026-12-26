@@ -1,5 +1,6 @@
 // Économie, inventaire (sac, rangements du chalet, benne du pick-up) et besoins du personnage.
 import { ITEMS, START_ITEMS, START_STORAGE, STORAGE_LABELS } from '../Data/items.js';
+import { FREE_ITEMS, FREE_STORAGE } from '../Data/story.js';
 import { clamp } from '../Core/MathUtil.js';
 import { el, fmtMoney } from '../UI/Dom.js';
 
@@ -36,7 +37,12 @@ export class Inventory {
   constructor() { this.items = copy(START_ITEMS); this.containers = copy(START_STORAGE); this.worn = {}; this.uses = {}; this.maxKg = 32; }
   init(game) {
     this.game = game;
-    game.events.on('game:new', () => { this.items = copy(START_ITEMS); this.containers = copy(START_STORAGE); this.worn = {}; this.uses = {}; this._mods(); game.events.emit('inventory:change', {}); });
+    game.events.on('game:new', ({ options } = {}) => {
+      const free = !!(options && options.mode === 'free');
+      this.items = copy(free ? FREE_ITEMS : START_ITEMS); this.containers = copy(free ? FREE_STORAGE : START_STORAGE); this.worn = {}; this.uses = {}; this.maxKg = 32;
+      if (free) this.container((options && options.vehicle) || 'pickup').items.fuel_can = 1;
+      this._mods(); game.events.emit('inventory:change', {});
+    });
   }
   def(id) { return ITEMS[id]; }
   count(id) { return this.items[id] || 0; }
@@ -85,7 +91,7 @@ export class Inventory {
     if (d.use === 'call') { game.tools.call(); return true; }
     if (d.use === 'fuel') {
       const v = game.vehicles && game.vehicles.nearest(game.player.pos, 6);
-      if (!v) { t('Approchez-vous du pick-up pour verser le jerrican.', 'warn'); return false; }
+      if (!v) { t('Approchez-vous de votre véhicule pour verser le jerrican.', 'warn'); return false; }
       const add = v.refuel(10); if (add < 0.5) { t('Le réservoir est déjà plein.'); return false; }
       this.remove(id, 1); t(`${add.toFixed(1).replace('.', ',')} litres versés dans le réservoir.`); game.events.emit('fuel:done', { vehicle: v, litres: add, cost: 0 }); return true;
     }
@@ -98,7 +104,17 @@ export class Inventory {
     return false;
   }
   serialize() { return { items: this.items, containers: this.containers, worn: this.worn, uses: this.uses }; }
-  deserialize(d) { if (!d) return; this.items = d.items || {}; this.containers = d.containers || {}; this.worn = d.worn || {}; this.uses = d.uses || {}; this._mods(); }
+  deserialize(d) {
+    if (!d) return;
+    this.items = d.items || {}; this.containers = d.containers || {}; this.worn = d.worn || {}; this.uses = d.uses || {};
+    // Parties antérieures à l'armurerie : la carabine et ses cartouches quittent la penderie, le fusil de chasse est fourni.
+    if (!this.containers.storage_armoury) {
+      const w = this.containers.storage_wardrobe || {}, a = this.containers.storage_armoury = {};
+      for (const id of ['rifle', 'ammo_308']) if (w[id]) { a[id] = w[id]; delete w[id]; }
+      if (!this.items.shotgun) { a.shotgun = 1; a.ammo_12 = 25; }
+    }
+    this._mods(); this.game.events.emit('inventory:change', {});
+  }
 }
 
 // Faim, soif, fatigue : 0 = comblé, 1 = critique. Désactivables (réglage « survie » de la nouvelle partie).

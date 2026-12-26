@@ -180,3 +180,14 @@ h3.section:first-child { margin-top: 0; }
 
 body.aiming .hud-objective { opacity: 0; }
 .hud-objective { transition: opacity 0.25s ease; }
+.gp-row.sub { margin-left: 22px; background: rgba(236, 232, 223, 0.025); }
+.gp-row.gp-kit { box-shadow: inset 2px 0 0 var(--orange); background: rgba(214, 138, 60, 0.08); }
+
+/* Progression, teintes et fiche véhicule. */
+.gp-xp { height: 6px; border-radius: 3px; background: rgba(236, 232, 223, 0.12); margin: 2px 0 10px; overflow: hidden; }
+.gp-xp i { display: block; height: 100%; background: var(--orange, #d9822b); border-radius: 3px; }
+.gp-swatches { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 190px; }
+.gp-swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(236, 232, 223, 0.25); cursor: pointer; padding: 0; }
+.gp-swatch:hover { border-color: rgba(236, 232, 223, 0.6); }
+.gp-swatch.on { border-color: var(--orange, #d9822b); }
+.gp-shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; margin-bottom: 10px; background: rgba(0, 0, 0, 0.35); }

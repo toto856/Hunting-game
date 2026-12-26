@@ -8,6 +8,7 @@ const LOCO = { idle: 'idle', walk: 'walk', trot: 'trot', run: 'run', eat: 'eat',
 
 export const SPECIES = {
   deer: {
+    fur: { length: 0.024, density: 260, tail: 0.9 },   // pelage en couches : longueur (m), mèches par mètre, facteur sur la queue
     label: 'Cerf élaphe', category: 'Grand gibier', model: 'models/animals/deer',
     variants: [
       { id: 'stag', label: 'Cerf', sex: 'm', share: 0.35, scale: [0.97, 1.08], weight: [150, 230], hide: [] },
@@ -19,6 +20,7 @@ export const SPECIES = {
     activity: [0.5, 0.35, 0.95, 0.6, 0.25, 0.4, 1.0, 0.75], swims: true, clips: LOCO, call: 'deer', value: 480, photoScore: 120,
   },
   roe_deer: {
+    fur: { length: 0.02, density: 300, tail: 0.8 },   // pelage en couches : longueur (m), mèches par mètre, facteur sur la queue
     label: 'Chevreuil', category: 'Grand gibier', model: 'models/animals/deer', derived: 'deer', tint: [1.1, 0.93, 0.8],
     variants: [
       { id: 'buck', label: 'Brocard', sex: 'm', share: 0.45, scale: [0.57, 0.61], weight: [20, 30], hide: [] },
@@ -30,6 +32,7 @@ export const SPECIES = {
     activity: [0.45, 0.3, 1.0, 0.55, 0.3, 0.45, 1.0, 0.7], swims: true, clips: LOCO, call: 'roe', value: 260, photoScore: 90,
   },
   boar: {
+    fur: { length: 0.034, density: 210, tail: 0.5 },   // pelage en couches : longueur (m), mèches par mètre, facteur sur la queue
     label: 'Sanglier', category: 'Grand gibier', model: 'models/animals/boar',
     variants: [{ id: 'boar', label: 'Sanglier', sex: 'm', share: 0.4, scale: [0.98, 1.1], weight: [80, 130], hide: [] }, { id: 'sow', label: 'Laie', sex: 'f', share: 0.6, scale: [0.86, 0.95], weight: [60, 90], hide: [] }],
     perKm2: 3.5, herd: [2, 6], home: 300, habitat: { forest: 1, grass: 0.5, marsh: 0.9 }, edge: 0.4,
@@ -38,6 +41,7 @@ export const SPECIES = {
     activity: [0.9, 0.85, 0.7, 0.25, 0.15, 0.3, 0.85, 1.0], swims: true, clips: { ...LOCO, drink: 'eat', swim: 'trot' }, call: 'boar', value: 320, photoScore: 130,
   },
   fox: {
+    fur: { length: 0.03, density: 300, tail: 2.2 },   // pelage en couches : longueur (m), mèches par mètre, facteur sur la queue
     label: 'Renard roux', category: 'Prédateur', model: 'models/animals/fox',
     variants: [{ id: 'dog', label: 'Renard', sex: 'm', share: 0.5, scale: [0.97, 1.06], weight: [6, 9], hide: [] }, { id: 'vixen', label: 'Renarde', sex: 'f', share: 0.5, scale: [0.9, 0.98], weight: [4.5, 7], hide: [] }],
     perKm2: 1.2, herd: [1, 1], home: 320, habitat: { forest: 0.8, grass: 0.9, marsh: 0.5 }, edge: 1,
@@ -46,6 +50,7 @@ export const SPECIES = {
     activity: [0.9, 0.8, 0.85, 0.35, 0.2, 0.3, 0.9, 1.0], swims: false, clips: { ...LOCO, drink: 'eat', swim: 'trot', special: 'pounce' }, call: 'fox', value: 150, photoScore: 160,
   },
   rabbit: {
+    fur: { length: 0.018, density: 380, tail: 1.6 },   // pelage en couches : longueur (m), mèches par mètre, facteur sur la queue
     label: 'Lapin de garenne', category: 'Petit gibier', model: 'models/animals/rabbit',
     variants: [{ id: 'buck', label: 'Lapin', sex: 'm', share: 0.5, scale: [0.95, 1.08], weight: [1.3, 2], hide: [] }, { id: 'doe', label: 'Lapine', sex: 'f', share: 0.5, scale: [0.92, 1.05], weight: [1.3, 2.1], hide: [] }],
     perKm2: 9, herd: [2, 5], home: 45, habitat: { forest: 0.35, grass: 1, marsh: 0.2 }, edge: 1,
@@ -67,6 +72,7 @@ export const SPECIES = {
   },
   // Écureuil roux : espèce protégée (aucun prélèvement autorisé), sujet de photographie.
   squirrel: {
+    fur: { length: 0.011, density: 520, tail: 3.2 },   // pelage en couches : longueur (m), mèches par mètre, facteur sur la queue
     label: 'Écureuil roux', category: 'Espèce protégée', model: 'models/animals/squirrel', protected: true,
     variants: [{ id: 'male', label: 'Écureuil', sex: 'm', share: 0.5, scale: [0.95, 1.08], weight: [0.28, 0.36], hide: [] }, { id: 'female', label: 'Écureuil', sex: 'f', share: 0.5, scale: [0.93, 1.05], weight: [0.27, 0.35], hide: [] }],
     perKm2: 7, herd: [1, 2], home: 35, habitat: { forest: 1, grass: 0.08, marsh: 0.05 }, edge: 0.3,

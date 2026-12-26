@@ -12,7 +12,17 @@ export const QUALITY_PRESETS = {
   tres_eleve: { label: 'Très élevé', resolution: 1, textures: 3, shadows: 4, water: 4, vegetation: 4, reflections: 3, clouds: 3, fog: 3, particles: 3, animals: 3, viewDistance: 4, postfx: 3 },
   ultra: { label: 'Ultra', resolution: 1.25, textures: 4, shadows: 4, water: 4, vegetation: 5, reflections: 3, clouds: 4, fog: 4, particles: 4, animals: 4, viewDistance: 5, postfx: 3 },
   cinematique: { label: 'Cinématique', resolution: 1.5, textures: 4, shadows: 5, water: 4, vegetation: 6, reflections: 4, clouds: 4, fog: 4, particles: 4, animals: 4, viewDistance: 6, postfx: 4 },
+  // Tout au maximum, plus ce que les autres préréglages n'ont pas : ombres de contact en pleine résolution, netteté, anticrénelage ×8, pelage volumétrique long.
+  ultra_realiste: { label: 'Ultra réaliste', resolution: 1.5, textures: 4, shadows: 5, water: 4, vegetation: 6, reflections: 4, clouds: 4, fog: 4, particles: 4, animals: 5, viewDistance: 6, postfx: 5 },
 };
+
+// Modes graphiques proposés en tête des réglages : quatre choix simples, chacun renvoie à un préréglage.
+export const GRAPHICS_MODES = [
+  { preset: 'faible', label: 'Performance', text: 'Pour les ordinateurs modestes : fluidité avant tout.' },
+  { preset: 'eleve', label: 'Équilibré', text: 'Le réglage conseillé : ombres de contact, pelage, reflets.' },
+  { preset: 'ultra', label: 'Haute qualité', text: 'Végétation dense, longue distance d’affichage, résolution accrue.' },
+  { preset: 'ultra_realiste', label: 'Ultra réaliste', text: 'Tout au maximum : rendu le plus fin, pelage long, ombres de contact pleine résolution. Carte graphique puissante requise.' },
+];
 
 export const QUALITY_FIELDS = [
   { key: 'resolution', label: 'Échelle de résolution', min: 0.5, max: 2, step: 0.05, format: (v) => Math.round(v * 100) + ' %' },
@@ -24,9 +34,9 @@ export const QUALITY_FIELDS = [
   { key: 'clouds', label: 'Nuages', levels: ['Simples', 'Faible', 'Moyen', 'Élevé', 'Ultra'] },
   { key: 'fog', label: 'Brouillard et rayons', levels: ['Simple', 'Faible', 'Moyen', 'Élevé', 'Ultra'] },
   { key: 'particles', label: 'Particules', levels: ['Minimales', 'Faible', 'Moyen', 'Élevé', 'Ultra'] },
-  { key: 'animals', label: 'Animaux', levels: ['Très faible', 'Faible', 'Moyen', 'Élevé', 'Ultra'] },
+  { key: 'animals', label: 'Animaux et pelage', levels: ['Très faible', 'Faible', 'Moyen', 'Élevé', 'Ultra', 'Ultra réaliste'] },
   { key: 'viewDistance', label: "Distance d'affichage", levels: ['Très courte', 'Courte', 'Moyenne', 'Longue', 'Très longue', 'Ultra', 'Cinématique'] },
-  { key: 'postfx', label: 'Post-traitement', levels: ['Désactivé', 'Faible', 'Moyen', 'Élevé', 'Cinématique'] },
+  { key: 'postfx', label: 'Post-traitement', levels: ['Désactivé', 'Faible', 'Moyen', 'Élevé', 'Cinématique', 'Ultra réaliste'] },
 ];
 
 const DEFAULTS = {
@@ -129,10 +139,14 @@ export function qualityValues(q) {
     godRays: q.fog >= 2 && q.postfx >= 1,
     fogQuality: q.fog,
     particles: pick([0.25, 0.45, 0.7, 1, 1.4], q.particles),
-    animalsNear: pick([12, 20, 32, 48, 70], q.animals),
+    animalsNear: pick([12, 20, 32, 48, 70, 70], q.animals),
     viewDistance: pick([900, 1400, 2200, 3200, 4500, 6000, 8000], q.viewDistance),
     impostorDistance: pick([500, 700, 950, 1300, 1700, 2200, 2800], q.viewDistance),
-    msaa: pick([0, 0, 2, 4, 4], q.postfx),
+    msaa: pick([0, 0, 2, 4, 4, 8], q.postfx),
+    ao: pick([0, 0, 1, 2, 3, 4], q.postfx),              // ombres de contact : 0 sans, 1-2 demi-résolution, 3-4 pleine résolution
+    sharpen: pick([0, 0, 0.12, 0.2, 0.28, 0.4], q.postfx),
+    furShells: pick([0, 0, 8, 12, 16, 24], q.animals),   // couches de pelage sur les animaux proches
+    furRange: pick([0, 0, 14, 22, 32, 48], q.animals),
     bloom: q.postfx >= 2,
     grain: q.postfx >= 3,
   };

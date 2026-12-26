@@ -152,3 +152,32 @@ body.in-menu #hud, body.in-pause #hud { display: none !important; }
 .mn-credit > span { color: var(--paper-dim); }
 .mn-credit b { font-weight: 500; }
 .mn-credit small { display: block; margin-top: 0.15em; color: var(--paper-dim); }
+
+/* Mode graphique : quatre cartes en tête des réglages. */
+.mn-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 4px 0 8px; }
+.mn-mode { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 14px 14px 13px; border-radius: 6px; cursor: pointer; font: inherit; color: var(--paper);
+  background: rgba(236, 232, 223, 0.05); border: 1px solid rgba(236, 232, 223, 0.16); transition: background 0.15s, border-color 0.15s; }
+.mn-mode b { font-size: 15px; letter-spacing: 0.04em; }
+.mn-mode small { font-size: 12px; line-height: 1.45; color: var(--paper-dim); }
+.mn-mode:hover { background: rgba(236, 232, 223, 0.09); }
+.mn-mode:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.mn-mode.on { background: var(--green-soft); border-color: var(--green-2); box-shadow: inset 0 -3px 0 var(--green-2); }
+.mn-mode.top b::after { content: ' ★'; color: var(--orange); }
+.mn-mode.top.on { box-shadow: inset 0 -3px 0 var(--orange); border-color: var(--orange); }
+.mn-mode-note { margin: 0 0 6px; }
+
+/* Nouvelle partie : cartes de mode et de véhicule. */
+.mn-modes-2 { grid-template-columns: 1fr 1fr; }
+.mn-mode-big { padding: 16px 16px 14px; }
+.mn-mode-big b { font-size: 17px; }
+.mn-mode-big ul { margin: 4px 0 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: var(--paper-dim); }
+.mn-cars { grid-template-columns: repeat(3, 1fr); }
+.mn-car img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: rgba(0, 0, 0, 0.35); }
+.mn-car-specs { color: var(--paper) !important; opacity: 0.8; }
+.mn-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.mn-swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(236, 232, 223, 0.25); cursor: pointer; padding: 0; }
+.mn-swatch:hover { border-color: rgba(236, 232, 223, 0.6); }
+.mn-swatch:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.mn-swatch.on { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5) inset; }
+.mn-carbox.hidden, .mn-mode-note.hidden { display: none; }
+@media (max-width: 760px) { .mn-modes-2, .mn-cars { grid-template-columns: 1fr; } }

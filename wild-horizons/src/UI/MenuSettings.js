@@ -1,7 +1,7 @@
 // Paramètres (menu principal et menu Pause) : graphismes, commandes, audio, jeu, interface.
 // Chaque contrôle écrit dans game.config (qui se sauvegarde seul et prévient les systèmes par événements).
 import { el, clear } from './Dom.js';
-import { QUALITY_PRESETS, QUALITY_FIELDS } from '../Core/Config.js';
+import { QUALITY_PRESETS, QUALITY_FIELDS, GRAPHICS_MODES } from '../Core/Config.js';
 import { row, seg, toggle, slider, stepper, select, section } from './MenuWidgets.js';
 import { actionLabel, CONTEXT_LABELS } from './MenuHelp.js';
 
@@ -37,6 +37,9 @@ export function buildSettings(game, state) {
     const q = () => cfg.quality;
     const preset = seg(Object.entries(QUALITY_PRESETS).map(([value, p]) => ({ value, label: p.label })), matchPreset(q()), (name) => cfg.setPreset(name), { wrap: true });
     const custom = el('span', { class: 'mn-chip', text: 'Personnalisé' });
+    // Mode graphique : quatre grandes cartes, le choix le plus simple.
+    const cards = GRAPHICS_MODES.map((m) => el('button', { type: 'button', class: 'mn-mode' + (m.preset === 'ultra_realiste' ? ' top' : ''), 'data-preset': m.preset, onclick: () => cfg.setPreset(m.preset) }, [el('b', { text: m.label }), el('small', { text: m.text })]));
+    const modeNote = el('p', { class: 'mn-text mn-mode-note' });
     const ctrls = {};
     const rows = QUALITY_FIELDS.map((f) => {
       ctrls[f.key] = f.levels
@@ -47,6 +50,9 @@ export function buildSettings(game, state) {
     const sync = () => {
       const m = matchPreset(q());
       preset.set(m); custom.classList.toggle('hidden', m !== 'personnalise');
+      for (const c of cards) { const on = c.dataset.preset === m; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+      const cur = GRAPHICS_MODES.find((g) => g.preset === m);
+      modeNote.textContent = cur ? `Mode actif : ${cur.label}.` : m === 'personnalise' ? 'Mode actif : réglages personnalisés (voir la qualité détaillée ci-dessous).' : `Mode actif : préréglage « ${QUALITY_PRESETS[m].label} ».`;
       for (const f of QUALITY_FIELDS) ctrls[f.key].set(q()[f.key]);
     };
     sync();
@@ -57,7 +63,10 @@ export function buildSettings(game, state) {
     } });
     return el('div', {}, [
       el('p', { class: 'mn-text mn-gpu' }, ['Carte graphique détectée : ', el('b', { text: game.gpu || 'inconnue' })]),
-      section('Préréglage'),
+      section('Mode graphique'),
+      el('div', { class: 'mn-modes' }, cards),
+      modeNote,
+      section('Tous les préréglages'),
       el('div', { class: 'mn-presets' }, [preset.node, custom]),
       section('Affichage'),
       row('Champ de vision', fov),

@@ -5,6 +5,8 @@ import { WEATHER_TYPES } from '../Weather/Weather.js';
 import { row, seg, toggle, slider, stepper, select, section, fmtClock, fmtPlaytime } from './MenuWidgets.js';
 import { buildSettings, DIFFICULTIES } from './MenuSettings.js';
 import { buildHelp, buildHelpWindow, buildCredits } from './MenuHelp.js';
+import { GAME_MODES } from '../Data/story.js';
+import { VEHICLES, PAINTS } from '../Data/vehicles.js';
 
 const SEASONS = ['Printemps', 'Été', 'Automne', 'Hiver'];
 const SLOT_NAMES = { auto: 'Sauvegarde automatique', slot1: 'Emplacement 1', slot2: 'Emplacement 2', slot3: 'Emplacement 3' };
@@ -134,7 +136,8 @@ export class Menus {
     const seed = Number.isFinite(o.spawn.seed) && o.spawn.seed > 0 ? o.spawn.seed : randomSeed();
     return {
       mode: o.mode, season: o.season, weather: o.weather, time: o.time, difficulty: o.difficulty, unlimitedMoney: o.mode === 'free', survival: o.survival,
-      startMoney: o.mode === 'career' ? START_MONEY : null, spawn: { mode: o.spawn.mode, density: o.spawn.density, seed }, slot: o.slot,
+      vehicle: o.mode === 'free' ? o.vehicle : 'pickup', vehicleColor: o.mode === 'free' ? o.vehicleColor : null,
+      startMoney: o.mode === 'story' ? START_MONEY : null, spawn: { mode: o.spawn.mode, density: o.spawn.density, seed }, slot: o.slot,
     };
   }
 
@@ -407,7 +410,7 @@ export class Menus {
   _newDefaults() {
     const g = this.game.config.gameplay, save = this.game.save;
     const free = MANUAL_SLOTS.find((s) => !(save && save.has(s))) || 'slot1';
-    this._new = { mode: 'career', season: 2, weather: 'auto', time: 6.25, difficulty: g.difficulty || 'normal', survival: g.survival !== false,
+    this._new = { mode: 'story', vehicle: 'pickup', vehicleColor: null, season: 2, weather: 'auto', time: 6.25, difficulty: g.difficulty || 'normal', survival: g.survival !== false,
       spawn: { mode: 'natural', density: 1, seed: randomSeed() }, slot: free };
     return this._new;
   }
@@ -415,7 +418,24 @@ export class Menus {
   _screen_new() {
     const save = this.game.save, o = this._new || this._newDefaults();
     const modeHint = el('small'), slotHint = el('small'), spawnHint = el('small');
-    const paintMode = () => { modeHint.textContent = o.mode === 'career' ? `${START_MONEY.toLocaleString('fr-FR')} crédits de départ : chaque achat compte.` : 'Argent illimité : tout l’équipement est accessible.'; };
+    // Deux façons de jouer : l'histoire (on progresse) ou le monde libre (tout est ouvert, on choisit son véhicule).
+    const modeCards = Object.entries(GAME_MODES).map(([id, m]) => el('button', { type: 'button', class: 'mn-mode mn-mode-big', 'data-mode': id, onclick: () => { if (o.mode !== id) { o.mode = id; o.survival = id === 'story'; surv.set(o.survival); } paintMode(); } },
+      [el('b', { text: m.label }), el('small', { text: m.text }), el('ul', {}, m.points.map((t) => el('li', { text: t })))]));
+    const surv = toggle(o.survival, (v) => { o.survival = v; });
+    const carCards = Object.values(VEHICLES).map((d) => el('button', { type: 'button', class: 'mn-mode mn-car', 'data-vehicle': d.id, onclick: () => { o.vehicle = d.id; o.vehicleColor = null; paintMode(); } },
+      [el('img', { src: `assets/ui/vehicles/${d.id}.webp`, alt: '', loading: 'lazy' }), el('b', { text: d.label }), el('small', { text: d.desc }),
+        el('small', { class: 'mn-car-specs', text: `${d.seats} places · ${d.cargoKg} kg de charge · réservoir ${d.fuelMax} L` })]));
+    const swatches = PAINTS.map((c) => el('button', { type: 'button', class: 'mn-swatch', title: c.label, 'aria-label': c.label, 'data-paint': c.id, style: `background:${c.hex}`, onclick: () => { o.vehicleColor = c.hex; paintMode(); } }));
+    const carBox = el('div', { class: 'mn-carbox' }, [el('div', { class: 'mn-modes mn-cars' }, carCards), row('Teinte de carrosserie', el('div', { class: 'mn-swatches' }, swatches), modeHint)]);
+    const storyNote = el('p', { class: 'mn-text mn-mode-note', text: `Vous commencez avec le pick-up du chalet, la carabine et ${START_MONEY.toLocaleString('fr-FR')} crédits. Le fusil, les bracelets et les autres véhicules se gagnent avec le rang.` });
+    const paintMode = () => {
+      const free = o.mode === 'free', hex = o.vehicleColor || VEHICLES[o.vehicle].paint;
+      for (const c of modeCards) c.classList.toggle('on', c.dataset.mode === o.mode);
+      for (const c of carCards) c.classList.toggle('on', c.dataset.vehicle === o.vehicle);
+      for (const c of swatches) c.classList.toggle('on', (PAINTS.find((q) => q.id === c.dataset.paint) || {}).hex === hex);
+      carBox.classList.toggle('hidden', !free); storyNote.classList.toggle('hidden', free);
+      modeHint.textContent = (PAINTS.find((q) => q.hex === hex) || { label: 'Teinte d’origine' }).label;
+    };
     const paintSlot = () => {
       const meta = save ? save.info(o.slot) : null, used = !!(save && save.has(o.slot));
       slotHint.className = used ? 'warn' : '';
@@ -430,10 +450,11 @@ export class Menus {
     const reseed = el('button', { type: 'button', class: 'btn mn-small', 'data-act': 'reseed', text: 'Nouvelle graine', onclick: () => { o.spawn.seed = randomSeed(); seed.value = String(o.spawn.seed); } });
     paintMode(); paintSlot(); paintSpawn();
     const body = el('div', { class: 'mn-form' }, [
+      section('Mode de jeu'),
+      el('div', { class: 'mn-modes mn-modes-2' }, modeCards), storyNote, carBox,
       section('Partie'),
-      row('Mode de jeu', seg([{ value: 'career', label: 'Carrière' }, { value: 'free', label: 'Libre' }], o.mode, (v) => { o.mode = v; paintMode(); }), modeHint),
       row('Difficulté', seg(DIFFICULTIES, o.difficulty, (v) => { o.difficulty = v; })),
-      row('Besoins de survie', toggle(o.survival, (v) => { o.survival = v; }), 'Faim, soif, fatigue et froid.'),
+      row('Besoins de survie', surv, 'Faim, soif, fatigue et froid.'),
       row('Emplacement de sauvegarde', seg(MANUAL_SLOTS.map((value, i) => ({ value, label: String(i + 1) })), o.slot, (v) => { o.slot = v; paintSlot(); }), slotHint),
       section('Monde'),
       row('Saison', seg(SEASONS.map((label, value) => ({ value, label })), o.season, (v) => { o.season = v; })),
