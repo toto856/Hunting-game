@@ -1,0 +1,21 @@
+{
+ "source": "polyhaven:binoculars",
+ "license": "CC0",
+ "triangles": 2961,
+ "size": [
+  0.166,
+  0.066,
+  0.287
+ ],
+ "min": [
+  -0.075,
+  -0.002,
+  -0.229
+ ],
+ "nodes": [
+  "binoculars_left",
+  "binoculars_right",
+  "binoculars_column",
+  "binoculars_strap"
+ ]
+}

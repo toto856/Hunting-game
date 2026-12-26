@@ -1,0 +1,37 @@
+{
+ "species": "pine",
+ "source": "polyhaven:pine_tree_01",
+ "license": "CC0",
+ "variants": [
+  {
+   "name": "v0",
+   "height": 20.29,
+   "radius": 3.89,
+   "lods": {
+    "lod0": 7898,
+    "lod1": 1929,
+    "lod2": 424
+   }
+  },
+  {
+   "name": "v1",
+   "height": 14.79,
+   "radius": 3.42,
+   "lods": {
+    "lod0": 8013,
+    "lod1": 1989,
+    "lod2": 433
+   }
+  },
+  {
+   "name": "v2",
+   "height": 17.45,
+   "radius": 3.54,
+   "lods": {
+    "lod0": 7853,
+    "lod1": 1973,
+    "lod2": 428
+   }
+  }
+ ]
+}

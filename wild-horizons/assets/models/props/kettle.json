@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:vintage_electric_kettle",
+ "license": "CC0",
+ "triangles": 2534,
+ "size": [
+  0.32,
+  0.304,
+  0.248
+ ],
+ "min": [
+  -0.165,
+  0,
+  -0.124
+ ],
+ "nodes": [
+  "vintage_electric_kettle"
+ ]
+}

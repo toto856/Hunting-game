@@ -1,0 +1,21 @@
+{
+ "source": "polyhaven:fern_02",
+ "license": "CC0",
+ "triangles": 2196,
+ "size": [
+  1.973,
+  0.428,
+  1.724
+ ],
+ "min": [
+  -0.528,
+  -0.03,
+  -0.422
+ ],
+ "nodes": [
+  "fern_02_b",
+  "fern_02_c",
+  "fern_02_a",
+  "fern_02_d"
+ ]
+}

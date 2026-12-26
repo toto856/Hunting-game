@@ -1,0 +1,37 @@
+{
+ "species": "fir_young",
+ "source": "polyhaven:fir_sapling_medium",
+ "license": "CC0",
+ "variants": [
+  {
+   "name": "v0",
+   "height": 8.74,
+   "radius": 2.8,
+   "lods": {
+    "lod0": 4839,
+    "lod1": 1111,
+    "lod2": 269
+   }
+  },
+  {
+   "name": "v1",
+   "height": 7.68,
+   "radius": 2.07,
+   "lods": {
+    "lod0": 4919,
+    "lod1": 1238,
+    "lod2": 263
+   }
+  },
+  {
+   "name": "v2",
+   "height": 5.75,
+   "radius": 1.95,
+   "lods": {
+    "lod0": 4919,
+    "lod1": 1241,
+    "lod2": 264
+   }
+  }
+ ]
+}

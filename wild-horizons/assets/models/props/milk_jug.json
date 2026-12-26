@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:jug_01",
+ "license": "CC0",
+ "triangles": 1500,
+ "size": [
+  0.275,
+  0.211,
+  0.168
+ ],
+ "min": [
+  -0.152,
+  0,
+  -0.084
+ ],
+ "nodes": [
+  "jug_01"
+ ]
+}

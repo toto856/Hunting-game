@@ -1,0 +1,1166 @@
+{
+ "asset": "station",
+ "file": "assets/models/buildings/station.glb",
+ "units": "metres",
+ "axes": "game: x east, y up, z south; origin at parcel/structure centre, finished ground y=0",
+ "heading_convention": "heading_deg = rotation.y (deg) of an object whose forward is +Z: 0 south, 90 east, 180 north, -90 west",
+ "door_convention": "door_<id> origin on hinge axis at floor level, closed at rest; swing: rotation.y += open_angle (deg); lift: position.y += travel (m)",
+ "triangles": 68452,
+ "file_kb": 3498,
+ "bounds_size_xyz": [
+  61.1,
+  8.2,
+  44.01
+ ],
+ "node_count": 312,
+ "optimizer": "tools/optimize-glb.mjs",
+ "materials": [
+  "collision [blend]",
+  "palette",
+  "glass [blend]",
+  "shutter",
+  "signs",
+  "screen_prices",
+  "screen_pump",
+  "emit_canopy",
+  "corrugated",
+  "decal_grime [blend]",
+  "concrete",
+  "wall_grey",
+  "emit_garage",
+  "floor_tile",
+  "plaster",
+  "wood",
+  "ceiling",
+  "labels",
+  "wood_dark",
+  "rusty_blue",
+  "rusty",
+  "emit_yard",
+  "emit_sign",
+  "siding",
+  "roof_metal",
+  "emit_shop",
+  "rusty_green"
+ ],
+ "textures": [
+  "palette_col/orm 256px (generated flat colours)",
+  "polyhaven:dirty_concrete (CC0)",
+  "polyhaven:blue_painted_planks (CC0)",
+  "polyhaven:corrugated_iron_02 (CC0)",
+  "polyhaven:box_profile_metal_sheet (CC0)",
+  "polyhaven:painted_metal_shutter (CC0)",
+  "polyhaven:floor_tiles_06 (CC0)",
+  "polyhaven:painted_plaster_wall (CC0)",
+  "polyhaven:plywood (CC0)",
+  "polyhaven:rusty_metal_sheet (CC0)",
+  "station_signs 1024 (generated, original signage; also emissive map of emit_*)",
+  "station_labels 1024 (generated product labels, posters, valley map)",
+  "station_decals 1024 RGBA (generated oil / rust / grime / paint decals)",
+  "screen_prices 512, screen_pump 256x128 (default screens, replaced by the game)"
+ ],
+ "name": "Pine Creek Junction \u2014 fuel station, general store, auto repair",
+ "parcel": {
+  "size_x": 86.0,
+  "size_z": 48.0,
+  "note": "road runs east-west ~6 m beyond the south (+z) edge; buildings face south"
+ },
+ "footprints_xz": {
+  "shop": {
+   "min": [
+    -6.0,
+    -18.0
+   ],
+   "max": [
+    6.0,
+    -9.0
+   ],
+   "floor_y": 0.17,
+   "ceiling_y": 3.2
+  },
+  "garage": {
+   "min": [
+    -26.0,
+    -18.0
+   ],
+   "max": [
+    -12.0,
+    -8.0
+   ],
+   "floor_y": 0.05
+  },
+  "canopy": {
+   "min": [
+    -6.9,
+    5.0
+   ],
+   "max": [
+    6.9,
+    13.0
+   ],
+   "clear_height": 4.6,
+   "top_y": 5.53
+  },
+  "price_pylon": {
+   "position": [
+    34.0,
+    0.0,
+    20.0
+   ],
+   "height": 7.6
+  }
+ },
+ "slabs": [
+  {
+   "note": "forecourt pad (under the canopy)",
+   "top_y": 0.05,
+   "min_xz": [
+    -9.5,
+    2.5
+   ],
+   "max_xz": [
+    9.5,
+    15.5
+   ]
+  },
+  {
+   "note": "parking pad in front of the shop",
+   "top_y": 0.05,
+   "min_xz": [
+    -7.2,
+    -6.7
+   ],
+   "max_xz": [
+    7.2,
+    -1.2
+   ]
+  },
+  {
+   "note": "shop sidewalk / porch",
+   "top_y": 0.17,
+   "min_xz": [
+    -6.8,
+    -9.0
+   ],
+   "max_xz": [
+    6.8,
+    -6.7
+   ]
+  },
+  {
+   "note": "garage apron",
+   "top_y": 0.05,
+   "min_xz": [
+    -26.3,
+    -8.0
+   ],
+   "max_xz": [
+    -11.7,
+    -2.5
+   ]
+  },
+  {
+   "note": "shop back door landing",
+   "top_y": 0.17,
+   "min_xz": [
+    3.3,
+    -19.3
+   ],
+   "max_xz": [
+    5.4,
+    -18.0
+   ]
+  }
+ ],
+ "pumps": [
+  {
+   "pump": 1,
+   "fuel": "gasoline",
+   "position": [
+    -4.6,
+    0.2,
+    9.0
+   ],
+   "faces": "south",
+   "nozzle_node": "nozzle_1",
+   "nozzle_position": [
+    -4.03,
+    1.3,
+    9.1
+   ],
+   "anchor_node": "ix_pump_1",
+   "display_node": "pump_display_1",
+   "vehicle_stop": [
+    -4.6,
+    0.05,
+    11.25
+   ],
+   "vehicle_heading_deg": 90.0,
+   "spawn_node": "spawn_fuel_1"
+  },
+  {
+   "pump": 2,
+   "fuel": "gasoline",
+   "position": [
+    -2.6,
+    0.2,
+    9.0
+   ],
+   "faces": "north",
+   "nozzle_node": "nozzle_2",
+   "nozzle_position": [
+    -3.17,
+    1.3,
+    8.9
+   ],
+   "anchor_node": "ix_pump_2",
+   "display_node": "pump_display_2",
+   "vehicle_stop": [
+    -2.6,
+    0.05,
+    6.75
+   ],
+   "vehicle_heading_deg": -90.0,
+   "spawn_node": "spawn_fuel_2"
+  },
+  {
+   "pump": 3,
+   "fuel": "gasoline",
+   "position": [
+    2.6,
+    0.2,
+    9.0
+   ],
+   "faces": "south",
+   "nozzle_node": "nozzle_3",
+   "nozzle_position": [
+    3.17,
+    1.3,
+    9.1
+   ],
+   "anchor_node": "ix_pump_3",
+   "display_node": "pump_display_3",
+   "vehicle_stop": [
+    2.6,
+    0.05,
+    11.25
+   ],
+   "vehicle_heading_deg": 90.0,
+   "spawn_node": "spawn_fuel_3"
+  },
+  {
+   "pump": 4,
+   "fuel": "diesel",
+   "position": [
+    4.6,
+    0.2,
+    9.0
+   ],
+   "faces": "north",
+   "nozzle_node": "nozzle_4",
+   "nozzle_position": [
+    4.03,
+    1.3,
+    8.9
+   ],
+   "anchor_node": "ix_pump_4",
+   "display_node": "pump_display_4",
+   "vehicle_stop": [
+    4.6,
+    0.05,
+    6.75
+   ],
+   "vehicle_heading_deg": -90.0,
+   "spawn_node": "spawn_fuel_4"
+  }
+ ],
+ "notes": [
+  "Yard slabs stand 5 cm proud of y=0 (sidewalk 17 cm): keep the terrain at y<=0 under them.",
+  "COLOR_0 holds baked ambient occlusion (multiply with base colour); tiling textures keep world-scale UVs.",
+  "emit_<group> materials share the signage atlas as emissive map: dim them per group (canopy/shop/garage/sign/yard).",
+  "screen_prices / screen_pump quads have UV 0-1: replace their map with a canvas texture.",
+  "decal_grime (alpha blend) quads sit 7-12 mm off their surface: give the material polygonOffset if z-fighting shows.",
+  "nozzle_<n>: origin at the grip, +Y up along the grip, spout bends towards local -X (the pump side)."
+ ],
+ "price_sign": {
+  "node": "price_sign",
+  "material": "screen_prices",
+  "position": [
+   34.0,
+   4.27,
+   20.0
+  ],
+  "faces": "east and west, 2.5 x 2.5 m each, UV 0-1 per face"
+ },
+ "shop": {
+  "floor_y": 0.17,
+  "ceiling_y": 3.2,
+  "front_door": "door_shop_front (south wall, x -0.44..0.44)",
+  "back_door": "door_shop_back (north wall, x 3.94..4.76)",
+  "fridge_doors": [
+   "door_fridge_1",
+   "door_fridge_2",
+   "door_fridge_3",
+   "door_fridge_4"
+  ]
+ },
+ "garage": {
+  "floor_y": 0.05,
+  "bay_doors": [
+   {
+    "node": "door_garage_bay_1",
+    "centre_x": -23.4,
+    "width": 3.6,
+    "height": 2.95,
+    "travel": 2.55
+   },
+   {
+    "node": "door_garage_bay_2",
+    "centre_x": -18.6,
+    "width": 3.6,
+    "height": 2.95,
+    "travel": 2.55
+   }
+  ],
+  "office": {
+   "min_xz": [
+    -15.2,
+    -12.5
+   ],
+   "max_xz": [
+    -12.2,
+    -8.2
+   ],
+   "ceiling_y": 2.8
+  }
+ },
+ "doors": [
+  {
+   "node": "door_shop_front",
+   "kind": "swing",
+   "hinge": [
+    -0.44,
+    0.17,
+    -9.1
+   ],
+   "open_angle": -100.0,
+   "note": "glazed aluminium door; opens outwards over the porch"
+  },
+  {
+   "node": "door_shop_back",
+   "kind": "swing",
+   "hinge": [
+    4.755,
+    0.17,
+    -17.9
+   ],
+   "open_angle": -95.0,
+   "note": "steel back door; opens outwards (north)"
+  },
+  {
+   "node": "door_fridge_1",
+   "kind": "swing",
+   "hinge": [
+    -5.6,
+    0.17,
+    -17.02
+   ],
+   "open_angle": -100.0,
+   "note": "glass fridge door; opens towards the customer"
+  },
+  {
+   "node": "door_fridge_2",
+   "kind": "swing",
+   "hinge": [
+    -4.8,
+    0.17,
+    -17.02
+   ],
+   "open_angle": -100.0,
+   "note": "glass fridge door; opens towards the customer"
+  },
+  {
+   "node": "door_fridge_3",
+   "kind": "swing",
+   "hinge": [
+    -4.0,
+    0.17,
+    -17.02
+   ],
+   "open_angle": -100.0,
+   "note": "glass fridge door; opens towards the customer"
+  },
+  {
+   "node": "door_fridge_4",
+   "kind": "swing",
+   "hinge": [
+    -3.2,
+    0.17,
+    -17.02
+   ],
+   "open_angle": -100.0,
+   "note": "glass fridge door; opens towards the customer"
+  },
+  {
+   "node": "door_garage_bay_1",
+   "kind": "lift",
+   "hinge": [
+    -23.4,
+    0.05,
+    -8.227
+   ],
+   "travel": 2.55,
+   "note": "sectional door: translate up by travel (it parks behind the parapet wall)"
+  },
+  {
+   "node": "door_garage_bay_2",
+   "kind": "lift",
+   "hinge": [
+    -18.6,
+    0.05,
+    -8.227
+   ],
+   "travel": 2.55,
+   "note": "sectional door: translate up by travel (it parks behind the parapet wall)"
+  },
+  {
+   "node": "door_garage_office",
+   "kind": "swing",
+   "hinge": [
+    -12.445,
+    0.05,
+    -8.1
+   ],
+   "open_angle": 95.0,
+   "note": "office door; opens outwards (south)"
+  }
+ ],
+ "lights": [
+  {
+   "node": "light_canopy_1",
+   "position": [
+    -3.4,
+    4.25,
+    9.0
+   ],
+   "type": "point",
+   "color": [
+    0.93,
+    0.97,
+    1.0
+   ],
+   "intensity": 1.0,
+   "range": 16.0,
+   "group": "canopy"
+  },
+  {
+   "node": "light_canopy_2",
+   "position": [
+    3.4,
+    4.25,
+    9.0
+   ],
+   "type": "point",
+   "color": [
+    0.93,
+    0.97,
+    1.0
+   ],
+   "intensity": 1.0,
+   "range": 16.0,
+   "group": "canopy"
+  },
+  {
+   "node": "light_sign",
+   "position": [
+    34.0,
+    4.3,
+    20.0
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "intensity": 0.6,
+   "range": 14.0,
+   "group": "sign"
+  },
+  {
+   "node": "light_yard_1",
+   "position": [
+    -18.0,
+    7.6,
+    22.32
+   ],
+   "type": "spot",
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "intensity": 0.9,
+   "range": 24.0,
+   "group": "yard",
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "angle_deg": 130.0
+  },
+  {
+   "node": "light_yard_2",
+   "position": [
+    16.32,
+    7.6,
+    1.0
+   ],
+   "type": "spot",
+   "color": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "intensity": 0.9,
+   "range": 24.0,
+   "group": "yard",
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "angle_deg": 130.0
+  },
+  {
+   "node": "light_shop_1",
+   "position": [
+    -2.4,
+    2.75,
+    -13.4
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.96,
+    0.88
+   ],
+   "intensity": 0.8,
+   "range": 10.0,
+   "group": "shop"
+  },
+  {
+   "node": "light_shop_2",
+   "position": [
+    2.6,
+    2.75,
+    -12.6
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.96,
+    0.88
+   ],
+   "intensity": 0.8,
+   "range": 10.0,
+   "group": "shop"
+  },
+  {
+   "node": "light_shop_porch",
+   "position": [
+    0.0,
+    2.7,
+    -7.7
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.88,
+    0.68
+   ],
+   "intensity": 0.6,
+   "range": 9.0,
+   "group": "shop"
+  },
+  {
+   "node": "light_garage_1",
+   "position": [
+    -23.4,
+    3.9,
+    -13.0
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.97,
+    0.9
+   ],
+   "intensity": 0.9,
+   "range": 13.0,
+   "group": "garage"
+  },
+  {
+   "node": "light_garage_2",
+   "position": [
+    -18.6,
+    3.9,
+    -13.0
+   ],
+   "type": "point",
+   "color": [
+    1.0,
+    0.97,
+    0.9
+   ],
+   "intensity": 0.9,
+   "range": 13.0,
+   "group": "garage"
+  }
+ ],
+ "anchors": [
+  {
+   "node": "ix_pump_1",
+   "position": [
+    -3.98,
+    1.4,
+    9.1
+   ],
+   "pump": 1,
+   "fuel": "gasoline"
+  },
+  {
+   "node": "ix_pump_2",
+   "position": [
+    -3.22,
+    1.4,
+    8.9
+   ],
+   "pump": 2,
+   "fuel": "gasoline"
+  },
+  {
+   "node": "ix_pump_3",
+   "position": [
+    3.22,
+    1.4,
+    9.1
+   ],
+   "pump": 3,
+   "fuel": "gasoline"
+  },
+  {
+   "node": "ix_pump_4",
+   "position": [
+    3.98,
+    1.4,
+    8.9
+   ],
+   "pump": 4,
+   "fuel": "diesel"
+  },
+  {
+   "node": "ix_air_main",
+   "position": [
+    10.6,
+    1.48,
+    -2.8
+   ],
+   "note": "air / water point"
+  },
+  {
+   "node": "ix_payphone_main",
+   "position": [
+    -5.83,
+    1.35,
+    -10.4
+   ],
+   "note": "wall pay phone on the west wall of the shop"
+  },
+  {
+   "node": "ix_propane_main",
+   "position": [
+    5.4,
+    1.27,
+    -8.2
+   ],
+   "note": "propane exchange cage"
+  },
+  {
+   "node": "ix_shop_counter",
+   "position": [
+    3.85,
+    1.37,
+    -12.2
+   ],
+   "note": "till / card reader"
+  },
+  {
+   "node": "ix_shop_fridge",
+   "position": [
+    -4.0,
+    1.42,
+    -16.94
+   ],
+   "note": "wall of glass-door fridges (doors door_fridge_1..4)"
+  },
+  {
+   "node": "ix_shop_coffee",
+   "position": [
+    -1.3,
+    1.37,
+    -17.3
+   ],
+   "note": "coffee corner"
+  },
+  {
+   "node": "ix_shop_gear",
+   "position": [
+    -5.35,
+    1.47,
+    -12.9
+   ],
+   "note": "outdoor gear rack (boots, jackets, optics, tackle)"
+  },
+  {
+   "node": "ix_shop_map",
+   "position": [
+    2.9,
+    1.42,
+    -9.95
+   ],
+   "note": "maps / postcards spinner"
+  },
+  {
+   "node": "ix_shop_board",
+   "position": [
+    5.7,
+    1.67,
+    -9.95
+   ],
+   "note": "notice board with the valley map"
+  },
+  {
+   "node": "ix_garage_service",
+   "position": [
+    -14.2,
+    1.26,
+    -10.5
+   ],
+   "note": "service counter in the garage office"
+  },
+  {
+   "node": "ix_garage_lift",
+   "position": [
+    -21.43,
+    1.55,
+    -13.0
+   ],
+   "note": "two-post lift controls (bay 1)"
+  }
+ ],
+ "spawns": [
+  {
+   "node": "spawn_fuel_1",
+   "position": [
+    -4.6,
+    0.05,
+    11.25
+   ],
+   "heading_deg": 90.0,
+   "note": "vehicle stop for pump 1"
+  },
+  {
+   "node": "spawn_fuel_2",
+   "position": [
+    -2.6,
+    0.05,
+    6.75
+   ],
+   "heading_deg": -90.0,
+   "note": "vehicle stop for pump 2"
+  },
+  {
+   "node": "spawn_fuel_3",
+   "position": [
+    2.6,
+    0.05,
+    11.25
+   ],
+   "heading_deg": 90.0,
+   "note": "vehicle stop for pump 3"
+  },
+  {
+   "node": "spawn_fuel_4",
+   "position": [
+    4.6,
+    0.05,
+    6.75
+   ],
+   "heading_deg": -90.0,
+   "note": "vehicle stop for pump 4"
+  },
+  {
+   "node": "spawn_npc_clerk",
+   "position": [
+    4.95,
+    0.17,
+    -12.3
+   ],
+   "heading_deg": -90.0,
+   "note": "behind the counter, facing the customer side (west)"
+  },
+  {
+   "node": "spawn_npc_mechanic",
+   "position": [
+    -20.6,
+    0.05,
+    -15.6
+   ],
+   "heading_deg": 0.0,
+   "note": "between the bays, facing the doors"
+  },
+  {
+   "node": "spawn_vehicle_bay_1",
+   "position": [
+    -23.4,
+    0.05,
+    -13.0
+   ],
+   "heading_deg": 180.0,
+   "note": "vehicle on the lift, nose to the back wall"
+  }
+ ],
+ "floors": [
+  {
+   "node": "floor_1",
+   "surface": "concrete",
+   "top_y": 0.05,
+   "min": [
+    -9.5,
+    2.5
+   ],
+   "max": [
+    9.5,
+    15.5
+   ],
+   "note": "forecourt pad (under the canopy)"
+  },
+  {
+   "node": "floor_2",
+   "surface": "concrete",
+   "top_y": 0.05,
+   "min": [
+    -7.2,
+    -6.7
+   ],
+   "max": [
+    7.2,
+    -1.2
+   ],
+   "note": "parking pad in front of the shop"
+  },
+  {
+   "node": "floor_3",
+   "surface": "concrete",
+   "top_y": 0.17,
+   "min": [
+    -6.8,
+    -9.0
+   ],
+   "max": [
+    6.8,
+    -6.7
+   ],
+   "note": "shop sidewalk / porch"
+  },
+  {
+   "node": "floor_4",
+   "surface": "concrete",
+   "top_y": 0.05,
+   "min": [
+    -26.3,
+    -8.0
+   ],
+   "max": [
+    -11.7,
+    -2.5
+   ],
+   "note": "garage apron"
+  },
+  {
+   "node": "floor_5",
+   "surface": "concrete",
+   "top_y": 0.17,
+   "min": [
+    3.3,
+    -19.3
+   ],
+   "max": [
+    5.4,
+    -18.0
+   ],
+   "note": "shop back door landing"
+  },
+  {
+   "node": "floor_6",
+   "surface": "concrete",
+   "top_y": 0.2,
+   "min": [
+    -6.3,
+    8.42
+   ],
+   "max": [
+    -0.9,
+    9.58
+   ],
+   "note": "pump island"
+  },
+  {
+   "node": "floor_7",
+   "surface": "concrete",
+   "top_y": 0.2,
+   "min": [
+    0.9,
+    8.42
+   ],
+   "max": [
+    6.3,
+    9.58
+   ],
+   "note": "pump island"
+  },
+  {
+   "node": "floor_8",
+   "surface": "tile",
+   "top_y": 0.17,
+   "min": [
+    -5.8,
+    -17.8
+   ],
+   "max": [
+    5.8,
+    -9.2
+   ],
+   "note": "shop floor"
+  },
+  {
+   "node": "floor_9",
+   "surface": "metal",
+   "top_y": 0.17,
+   "min": [
+    -0.5,
+    -9.2
+   ],
+   "max": [
+    0.5,
+    -9.0
+   ],
+   "note": "front door threshold"
+  },
+  {
+   "node": "floor_10",
+   "surface": "concrete",
+   "top_y": 0.17,
+   "min": [
+    3.9,
+    -18.0
+   ],
+   "max": [
+    4.8,
+    -17.8
+   ],
+   "note": "back door threshold"
+  },
+  {
+   "node": "floor_11",
+   "surface": "concrete",
+   "top_y": 0.05,
+   "min": [
+    -26.0,
+    -18.0
+   ],
+   "max": [
+    -12.0,
+    -8.0
+   ],
+   "note": "garage slab (bays + office)"
+  }
+ ],
+ "ramps": [
+  {
+   "node": "ramp_1",
+   "surface": "concrete",
+   "low": [
+    0.0,
+    0.05,
+    -5.6
+   ],
+   "high": [
+    0.0,
+    0.17,
+    -6.7
+   ],
+   "width": 1.8,
+   "slope_deg": 6.23,
+   "note": "kerb ramp to the shop door"
+  }
+ ],
+ "rooms": [
+  {
+   "node": "room_shop",
+   "min": [
+    -5.8,
+    0.17,
+    -17.8
+   ],
+   "max": [
+    5.8,
+    3.2,
+    -9.2
+   ]
+  },
+  {
+   "node": "room_garage",
+   "min": [
+    -25.8,
+    0.05,
+    -17.8
+   ],
+   "max": [
+    -12.2,
+    4.2,
+    -8.2
+   ]
+  }
+ ],
+ "collision_count": 92,
+ "node_inventory": {
+  "col": "184 nodes (col_1 .. col_184)",
+  "door": [
+   "door_fridge_1",
+   "door_fridge_2",
+   "door_fridge_3",
+   "door_fridge_4",
+   "door_garage_bay_1",
+   "door_garage_bay_2",
+   "door_garage_office",
+   "door_shop_back",
+   "door_shop_front",
+   "door_fridge_1_mesh",
+   "door_fridge_2_mesh",
+   "door_fridge_3_mesh",
+   "door_fridge_4_mesh",
+   "door_garage_bay_1_mesh",
+   "door_garage_bay_2_mesh",
+   "door_garage_office_mesh",
+   "door_shop_back_mesh",
+   "door_shop_front_mesh"
+  ],
+  "floor": "22 nodes (floor_1 .. floor_22)",
+  "ix": [
+   "ix_air_main",
+   "ix_garage_lift",
+   "ix_garage_service",
+   "ix_payphone_main",
+   "ix_propane_main",
+   "ix_pump_1",
+   "ix_pump_2",
+   "ix_pump_3",
+   "ix_pump_4",
+   "ix_shop_board",
+   "ix_shop_coffee",
+   "ix_shop_counter",
+   "ix_shop_fridge",
+   "ix_shop_gear",
+   "ix_shop_map"
+  ],
+  "light": [
+   "light_canopy_1",
+   "light_canopy_2",
+   "light_garage_1",
+   "light_garage_2",
+   "light_shop_1",
+   "light_shop_2",
+   "light_shop_porch",
+   "light_sign",
+   "light_yard_1",
+   "light_yard_2"
+  ],
+  "nozzle": [
+   "nozzle_1",
+   "nozzle_2",
+   "nozzle_3",
+   "nozzle_4",
+   "nozzle_1_mesh",
+   "nozzle_2_mesh",
+   "nozzle_3_mesh",
+   "nozzle_4_mesh"
+  ],
+  "price": [
+   "price_sign",
+   "price_sign_mesh"
+  ],
+  "pump": [
+   "pump_display_1",
+   "pump_display_2",
+   "pump_display_3",
+   "pump_display_4",
+   "pump_display_1_mesh",
+   "pump_display_2_mesh",
+   "pump_display_3_mesh",
+   "pump_display_4_mesh"
+  ],
+  "ramp": "2 nodes (ramp_1 .. ramp_2)",
+  "room": [
+   "room_garage",
+   "room_shop",
+   "room_garage_mesh",
+   "room_shop_mesh"
+  ],
+  "spawn": [
+   "spawn_fuel_1",
+   "spawn_fuel_2",
+   "spawn_fuel_3",
+   "spawn_fuel_4",
+   "spawn_npc_clerk",
+   "spawn_npc_mechanic",
+   "spawn_vehicle_bay_1"
+  ],
+  "mesh": [
+   "station_canopy",
+   "station_decals_fore",
+   "station_decals_garage",
+   "station_decals_pylon",
+   "station_decals_shop",
+   "station_forecourt",
+   "station_garage",
+   "station_garage_interior",
+   "station_glass",
+   "station_lamp_yard_1",
+   "station_lamp_yard_2",
+   "station_pylon",
+   "station_shop",
+   "station_shop_interior",
+   "station_yard_garage",
+   "station_yard_shop",
+   "station_canopy_mesh",
+   "station_decals_fore_mesh",
+   "station_decals_garage_mesh",
+   "station_decals_pylon_mesh",
+   "station_decals_shop_mesh",
+   "station_forecourt_mesh",
+   "station_garage_mesh",
+   "station_garage_interior_mesh",
+   "station_glass_mesh",
+   "station_lamp_yard_1_mesh",
+   "station_lamp_yard_2_mesh",
+   "station_pylon_mesh",
+   "station_shop_mesh",
+   "station_shop_interior_mesh",
+   "station_yard_garage_mesh",
+   "station_yard_shop_mesh"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "source": "polyhaven:potted_plant_02",
+ "license": "CC0",
+ "triangles": 5019,
+ "size": [
+  0.701,
+  0.84,
+  0.656
+ ],
+ "min": [
+  -0.396,
+  0.001,
+  -0.42
+ ],
+ "nodes": [
+  "potted_plant_02_pot",
+  "potted_plant_02_leaves",
+  "potted_plant_02_dirt"
+ ]
+}

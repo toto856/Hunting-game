@@ -1,0 +1,145 @@
+{
+ "name": "boar",
+ "species": "Wild boar (Sus scrofa), adult male",
+ "file": "boar.glb",
+ "units": "metres",
+ "forward": "+Z (glTF)",
+ "up": "+Y",
+ "origin": "ground, under the centre of the trunk",
+ "nodes": {
+  "armature": "boar",
+  "body_mesh": "boar_body",
+  "root_bone": "root"
+ },
+ "materials": [
+  "boar_body",
+  "eye"
+ ],
+ "bones": [
+  "root",
+  "hips",
+  "spine_1",
+  "spine_2",
+  "chest",
+  "neck_1",
+  "neck_2",
+  "head",
+  "jaw",
+  "ear_l",
+  "ear_r",
+  "leg_front_upper_l",
+  "leg_front_lower_l",
+  "leg_front_foot_l",
+  "leg_front_paw_l",
+  "leg_front_upper_r",
+  "leg_front_lower_r",
+  "leg_front_foot_r",
+  "leg_front_paw_r",
+  "tail_1",
+  "tail_2",
+  "tail_3",
+  "tail_4",
+  "tail_5",
+  "leg_hind_upper_l",
+  "leg_hind_lower_l",
+  "leg_hind_foot_l",
+  "leg_hind_paw_l",
+  "leg_hind_upper_r",
+  "leg_hind_lower_r",
+  "leg_hind_foot_r",
+  "leg_hind_paw_r"
+ ],
+ "bone_count": 32,
+ "textures": {
+  "resolution": 1024,
+  "maps": [
+   "baseColor",
+   "normal",
+   "occlusionRoughnessMetallic"
+  ],
+  "sheen": "KHR_materials_sheen"
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "duration": 5.0,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "duration": 0.8667,
+   "loop": true,
+   "speed": 0.9
+  },
+  {
+   "name": "trot",
+   "duration": 0.5,
+   "loop": true,
+   "speed": 2.67
+  },
+  {
+   "name": "run",
+   "duration": 0.4,
+   "loop": true,
+   "speed": 7.71
+  },
+  {
+   "name": "eat",
+   "duration": 3.0,
+   "loop": true
+  },
+  {
+   "name": "lie",
+   "duration": 4.0,
+   "loop": true
+  },
+  {
+   "name": "alert",
+   "duration": 1.4,
+   "loop": false
+  },
+  {
+   "name": "lie_down",
+   "duration": 1.8,
+   "loop": false
+  },
+  {
+   "name": "get_up",
+   "duration": 1.5,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "duration": 1.8,
+   "loop": false
+  }
+ ],
+ "fps": 30,
+ "notes": [
+  "all clips are in place (no root translation): the game moves the node; \"speed\" is the natural ground speed in m/s at playback rate 1",
+  "eat is the rooting loop (snout in the ground)",
+  "alert ends in the alert stance (held); death ends lying on the right flank (held)",
+  "lie_down / get_up connect the standing pose with the lie loop"
+ ],
+ "budget": {
+  "triangles": 12434,
+  "kB": 998,
+  "bbox": [
+   0.53,
+   1.03,
+   2
+  ],
+  "optimised": true
+ },
+ "dimensions": {
+  "shoulder_height": 0.87,
+  "head_body_length": 1.6,
+  "tail_length": 0.25
+ },
+ "skin_source": {
+  "model": "Grab3D « Wild Boar »",
+  "url": "https://grab3d.com/dl/wild-boar/wild-boar-light.glb",
+  "license": "CC0 1.0",
+  "process": "tools/blender/scan_animal.py : allègement, recuit des textures, calage sur le squelette du jeu"
+ }
+}

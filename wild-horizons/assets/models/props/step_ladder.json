@@ -1,0 +1,19 @@
+{
+ "source": "polyhaven:wooden_ladder",
+ "license": "CC0",
+ "triangles": 2997,
+ "size": [
+  0.959,
+  1.335,
+  0.5
+ ],
+ "min": [
+  -0.485,
+  0,
+  -0.25
+ ],
+ "nodes": [
+  "wooden_ladder_supports",
+  "wooden_ladder_steps"
+ ]
+}

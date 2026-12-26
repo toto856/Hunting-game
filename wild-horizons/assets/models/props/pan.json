@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:brass_pan_01",
+ "license": "CC0",
+ "triangles": 1500,
+ "size": [
+  0.191,
+  0.052,
+  0.45
+ ],
+ "min": [
+  -0.095,
+  0,
+  -0.352
+ ],
+ "nodes": [
+  "brass_pan_01"
+ ]
+}

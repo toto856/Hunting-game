@@ -1,0 +1,23 @@
+{
+ "source": "polyhaven:nettle_plant",
+ "license": "CC0",
+ "triangles": 4316,
+ "size": [
+  1.082,
+  0.215,
+  0.095
+ ],
+ "min": [
+  -0.052,
+  -0.005,
+  -0.049
+ ],
+ "nodes": [
+  "nettle_plant_medium_a_LOD0",
+  "nettle_plant_medium_b_LOD0",
+  "nettle_plant_small_a_LOD0",
+  "nettle_plant_small_b_LOD0",
+  "nettle_plant_tall_a_LOD0",
+  "nettle_plant_tall_b_LOD0"
+ ]
+}

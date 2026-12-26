@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:Drill_01",
+ "license": "CC0",
+ "triangles": 1500,
+ "size": [
+  0.183,
+  0.185,
+  0.052
+ ],
+ "min": [
+  -0.128,
+  -0.003,
+  -0.029
+ ],
+ "nodes": [
+  "Drill_01"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:dartboard",
+ "license": "CC0",
+ "triangles": 1499,
+ "size": [
+  0.451,
+  0.451,
+  0.04
+ ],
+ "min": [
+  -0.225,
+  -0.225,
+  0
+ ],
+ "nodes": [
+  "dartboard"
+ ]
+}

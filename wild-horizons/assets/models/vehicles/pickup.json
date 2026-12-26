@@ -1,0 +1,360 @@
+{
+ "name": "pickup",
+ "label": "Pick-up Timberline (dessin original, sans marque)",
+ "file": "assets/models/vehicles/pickup.glb",
+ "generator": "tools/blender/build_vehicle.py",
+ "units": "metres",
+ "frame": "glTF : +Z vers l'avant, +Y haut, +X = côté gauche du véhicule (conducteur) ; origine au sol entre les essieux",
+ "triangles": 70690,
+ "file_kb": 772,
+ "size_xyz": [
+  2.43,
+  2.06,
+  5.45
+ ],
+ "wheelbase": 3.3,
+ "track": 1.66,
+ "wheel_radius": 0.39,
+ "wheel_width": 0.27,
+ "nose": 2.58,
+ "tail": -2.72,
+ "cowl": 0.98,
+ "roof": 1.84,
+ "belt": 1.12,
+ "wheels": {
+  "wheel_fl": [
+   0.83,
+   0.39,
+   1.65
+  ],
+  "wheel_fr": [
+   -0.83,
+   0.39,
+   1.65
+  ],
+  "wheel_rl": [
+   0.83,
+   0.39,
+   -1.65
+  ],
+  "wheel_rr": [
+   -0.83,
+   0.39,
+   -1.65
+  ]
+ },
+ "wheel_axis": "rotation.x = roulement ; braquage : rotation.y du nœud (roues avant)",
+ "doors": {
+  "door_fl": {
+   "hinge": [
+    0.9633,
+    0.44,
+    0.9
+   ],
+   "axis": "y",
+   "open_deg": -62
+  },
+  "door_fr": {
+   "hinge": [
+    -0.9633,
+    0.44,
+    0.9
+   ],
+   "axis": "y",
+   "open_deg": 62
+  }
+ },
+ "hood": {
+  "hinge": [
+   0.0,
+   1.16,
+   1.0
+  ],
+  "axis": "x",
+  "open_deg": -50
+ },
+ "tailgate": {
+  "hinge": [
+   0.0,
+   0.708,
+   -2.7
+  ],
+  "axis": "x",
+  "open_deg": -88
+ },
+ "spin_nodes": "steering_wheel, needle_*, wiper_* : tourner autour de l'axe Z LOCAL du nœud, q = q_repos * rotZ(angle)",
+ "steering_wheel": {
+  "pos": [
+   0.42,
+   1.04,
+   0.405
+  ],
+  "diameter": 0.38,
+  "turns_lock_to_lock": 3.2
+ },
+ "cluster": {
+  "material": "screen_gauges",
+  "note": "u de 0 (gauche du conducteur) à 1, v de 0 (bas) à 1 ; aiguille à 0 rad = verticale ; angle positif = sens horaire vu du conducteur = rotZ(-angle)",
+  "dials": {
+   "speed": {
+    "uv": [
+     0.3,
+     0.5
+    ],
+    "radius_m": 0.056,
+    "radius_uv_x": 0.1474
+   },
+   "rpm": {
+    "uv": [
+     0.7,
+     0.5
+    ],
+    "radius_m": 0.056,
+    "radius_uv_x": 0.1474
+   },
+   "fuel": {
+    "uv": [
+     0.075,
+     0.5
+    ],
+    "radius_m": 0.03,
+    "radius_uv_x": 0.0789
+   },
+   "temp": {
+    "uv": [
+     0.925,
+     0.5
+    ],
+    "radius_m": 0.03,
+    "radius_uv_x": 0.0789
+   }
+  },
+  "quad": {
+   "width": 0.38,
+   "height": 0.14
+  },
+  "ranges": {
+   "speed": {
+    "min": 0,
+    "max": 160,
+    "unit": "km/h",
+    "deg": [
+     -125,
+     125
+    ]
+   },
+   "rpm": {
+    "min": 0,
+    "max": 6,
+    "unit": "x1000 tr/min",
+    "deg": [
+     -125,
+     125
+    ]
+   },
+   "fuel": {
+    "min": 0,
+    "max": 1,
+    "deg": [
+     -55,
+     55
+    ]
+   },
+   "temp": {
+    "min": 0,
+    "max": 1,
+    "deg": [
+     -55,
+     55
+    ]
+   }
+  }
+ },
+ "wipers": {
+  "wiper_l": [
+   0.4181,
+   1.2107,
+   0.97
+  ],
+  "wiper_r": [
+   -0.2562,
+   1.2107,
+   0.9712
+  ],
+  "sweep_deg": 105,
+  "note": "repos = couché vers la droite ; balayage : rotZ(-angle), angle de 0 à sweep_deg"
+ },
+ "lights": [
+  "light_head_l",
+  "light_blink_fl",
+  "light_head_r",
+  "light_blink_fr",
+  "light_tail_l",
+  "light_brake_l",
+  "light_blink_rl",
+  "light_reverse_l",
+  "light_tail_r",
+  "light_brake_r",
+  "light_blink_rr",
+  "light_reverse_r",
+  "light_brake_c",
+  "light_dome"
+ ],
+ "light_materials": "lamp_head, lamp_tail, lamp_brake, lamp_blink, lamp_reverse, lamp_dome : émissif piloté par le jeu (matériau à cloner par nœud)",
+ "screens": {
+  "screen_gauges": "cluster",
+  "screen_plate": [
+   "plate_front",
+   "plate_rear"
+  ]
+ },
+ "plate_text": "BPV 483",
+ "empties": {
+  "door_handle_fl": [
+   0.9882,
+   1.02,
+   -0.14
+  ],
+  "door_handle_fr": [
+   -0.9882,
+   1.02,
+   -0.14
+  ],
+  "seat_driver": [
+   0.42,
+   0.78,
+   -0.12
+  ],
+  "seat_passenger": [
+   -0.42,
+   0.78,
+   -0.12
+  ],
+  "dog_seat": [
+   -0.42,
+   0.74,
+   -0.08
+  ],
+  "eye_driver": [
+   0.42,
+   1.45,
+   -0.055
+  ],
+  "cam_hood": [
+   0.0,
+   1.33,
+   1.03
+  ],
+  "cam_bumper": [
+   0.0,
+   0.72,
+   2.68
+  ],
+  "exhaust_tip": [
+   -0.56,
+   0.42,
+   -2.76
+  ],
+  "fuel_cap": [
+   0.9619,
+   0.92,
+   -2.33
+  ],
+  "hitch": [
+   0.0,
+   0.54,
+   -2.76
+  ],
+  "bed_floor": [
+   0.0,
+   0.7,
+   -1.65
+  ]
+ },
+ "driver_side": "gauche (+X)",
+ "materials": [
+  "alloy",
+  "caliper",
+  "chrome",
+  "dash",
+  "disc",
+  "engine",
+  "floor_mat",
+  "gap",
+  "glass",
+  "glass_dark",
+  "headliner",
+  "lamp_blink",
+  "lamp_brake",
+  "lamp_dome",
+  "lamp_head",
+  "lamp_reverse",
+  "lamp_tail",
+  "lens_amber",
+  "mirror",
+  "paint",
+  "paint_bed",
+  "rubber",
+  "screen_gauges",
+  "screen_plate",
+  "trim_black",
+  "tyre_text",
+  "underbody",
+  "vinyl",
+  "vinyl_dark"
+ ],
+ "vertex_colors": "COLOR_0 = occlusion ambiante cuite",
+ "textures": [],
+ "nodes": [
+  "bed_floor",
+  "body",
+  "cam_bumper",
+  "cam_hood",
+  "cluster",
+  "dog_seat",
+  "door_fl",
+  "door_fr",
+  "door_handle_fl",
+  "door_handle_fr",
+  "exhaust_tip",
+  "eye_driver",
+  "fuel_cap",
+  "glass",
+  "hitch",
+  "hood",
+  "interior",
+  "light_blink_fl",
+  "light_blink_fr",
+  "light_blink_rl",
+  "light_blink_rr",
+  "light_brake_c",
+  "light_brake_l",
+  "light_brake_r",
+  "light_dome",
+  "light_head_l",
+  "light_head_r",
+  "light_reverse_l",
+  "light_reverse_r",
+  "light_tail_l",
+  "light_tail_r",
+  "mirror_center",
+  "mirror_l",
+  "mirror_r",
+  "needle_fuel",
+  "needle_rpm",
+  "needle_speed",
+  "needle_temp",
+  "plate_front",
+  "plate_rear",
+  "seat_driver",
+  "seat_passenger",
+  "steering_wheel",
+  "tailgate",
+  "wheel_fl",
+  "wheel_fr",
+  "wheel_rl",
+  "wheel_rr",
+  "wiper_l",
+  "wiper_r"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:fishermans_hat",
+ "license": "CC0",
+ "triangles": 1500,
+ "size": [
+  0.323,
+  0.124,
+  0.35
+ ],
+ "min": [
+  -0.162,
+  -0.034,
+  -0.172
+ ],
+ "nodes": [
+  "fishermans_hat"
+ ]
+}

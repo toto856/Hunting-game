@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:wicker_basket_01",
+ "license": "CC0",
+ "triangles": 2260,
+ "size": [
+  0.383,
+  0.117,
+  0.293
+ ],
+ "min": [
+  -0.192,
+  -0.001,
+  -0.147
+ ],
+ "nodes": [
+  "wicker_basket_01"
+ ]
+}

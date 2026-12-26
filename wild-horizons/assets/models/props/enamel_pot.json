@@ -1,0 +1,19 @@
+{
+ "source": "polyhaven:pot_enamel_01",
+ "license": "CC0",
+ "triangles": 1998,
+ "size": [
+  0.262,
+  0.178,
+  0.18
+ ],
+ "min": [
+  -0.131,
+  0,
+  -0.09
+ ],
+ "nodes": [
+  "pot_enamel_01_lid",
+  "pot_enamel_01_base"
+ ]
+}

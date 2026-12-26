@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:painted_wooden_chair_01",
+ "license": "CC0",
+ "triangles": 724,
+ "size": [
+  0.432,
+  0.956,
+  0.54
+ ],
+ "min": [
+  -0.217,
+  -0.001,
+  -0.301
+ ],
+ "nodes": [
+  "painted_wooden_chair_01"
+ ]
+}

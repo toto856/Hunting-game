@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:tree_stump_01",
+ "license": "CC0",
+ "triangles": 1800,
+ "size": [
+  1.425,
+  0.57,
+  1.587
+ ],
+ "min": [
+  -0.784,
+  -0.193,
+  -0.759
+ ],
+ "nodes": [
+  "tree_stump_01"
+ ]
+}

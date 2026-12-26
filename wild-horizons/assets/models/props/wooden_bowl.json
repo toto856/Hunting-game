@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:wooden_bowl_01",
+ "license": "CC0",
+ "triangles": 1500,
+ "size": [
+  0.313,
+  0.093,
+  0.308
+ ],
+ "min": [
+  -0.157,
+  0.001,
+  -0.153
+ ],
+ "nodes": [
+  "wooden_bowl_01"
+ ]
+}

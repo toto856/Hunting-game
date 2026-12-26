@@ -1,0 +1,19 @@
+{
+ "source": "polyhaven:wooden_bucket_01",
+ "license": "CC0",
+ "triangles": 1997,
+ "size": [
+  0.366,
+  0.55,
+  0.341
+ ],
+ "min": [
+  -0.184,
+  0,
+  -0.17
+ ],
+ "nodes": [
+  "wooden_bucket_01",
+  "wooden_bucket_01_handle"
+ ]
+}

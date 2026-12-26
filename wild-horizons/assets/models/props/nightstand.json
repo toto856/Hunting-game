@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:ClassicNightstand_01",
+ "license": "CC0",
+ "triangles": 2002,
+ "size": [
+  0.568,
+  0.7,
+  0.424
+ ],
+ "min": [
+  -0.284,
+  0,
+  -0.212
+ ],
+ "nodes": [
+  "ClassicNightstand_01"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:desk_lamp_arm_01",
+ "license": "CC0",
+ "triangles": 3059,
+ "size": [
+  0.202,
+  0.893,
+  0.613
+ ],
+ "min": [
+  -0.118,
+  -0.088,
+  -0.296
+ ],
+ "nodes": [
+  "desk_lamp_arm_01"
+ ]
+}

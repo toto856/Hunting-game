@@ -1,0 +1,19 @@
+{
+ "source": "polyhaven:fancy_picture_frame_01",
+ "license": "CC0",
+ "triangles": 938,
+ "size": [
+  0.603,
+  0.464,
+  0.02
+ ],
+ "min": [
+  -0.302,
+  -0.232,
+  0.002
+ ],
+ "nodes": [
+  "fancy_picture_frame_01",
+  "fancy_picture_frame_01_canvas"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:wooden_bookshelf_worn",
+ "license": "CC0",
+ "triangles": 4999,
+ "size": [
+  1.374,
+  2.063,
+  0.581
+ ],
+ "min": [
+  -0.687,
+  0,
+  -0.291
+ ],
+ "nodes": [
+  "wooden_bookshelf_worn"
+ ]
+}
