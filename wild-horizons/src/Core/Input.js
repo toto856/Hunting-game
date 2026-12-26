@@ -15,7 +15,7 @@ export function defaultBindings(layout = 'azerty') {
   return {
     global: {
       pause: ['Escape'], inventory: ['Tab'], map: [mapKey], phone: ['KeyP'], journal: ['KeyJ'], help: ['F1'], photo: ['F2'], hud: ['F3'],
-      quicksave: ['F5'],
+      quicksave: ['F5'], settings: ['KeyO'], gfxMode: ['F6'],
     },
     foot: {
       forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'],
@@ -187,7 +187,7 @@ export class Input {
   exitLock() { if (document.pointerLockElement) document.exitPointerLock(); }
 
   _bind() {
-    const gameKeys = /^(Tab|Space|F1|F2|F3|F5|Arrow|AltLeft|Slash|Quote|Backquote)/;
+    const gameKeys = /^(Tab|Space|F1|F2|F3|F5|F6|Arrow|AltLeft|Slash|Quote|Backquote)/;
     window.addEventListener('keydown', (e) => {
       const tag = e.target && e.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;

@@ -36,7 +36,7 @@ export class Dog {
       model.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
       // Poil court et dense du labrador (pelage en couches, voir Animals/Fur.js).
       this.furs = []; const coats = []; model.traverse((o) => { if (o.isSkinnedMesh && o.material && /_body$/.test(o.material.name)) coats.push(o); });
-      for (const o of coats) { const f = addFur(o, { length: 0.013, density: 400, tail: 1.3 }); if (f) this.furs.push(f); }
+      for (const o of coats) { const f = addFur(o, { length: 0.008, density: 520, tail: 1.5 }); if (f) this.furs.push(f); }
       this.mixer = new THREE.AnimationMixer(model); this.actions = {};
       for (const c of gltf.animations) this.actions[c.name] = this.mixer.clipAction(c);
       game.scene.add(root); this.loaded = true;

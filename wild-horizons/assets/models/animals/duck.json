@@ -1,106 +1,112 @@
 {
-  "name": "duck",
-  "species": "Mallard (Anas platyrhynchos), adult drake; hen as a material variant",
-  "file": "duck.glb",
-  "units": "metres",
-  "forward": "+Z (glTF)",
-  "up": "+Y",
-  "origin": "ground, under the centre of the trunk",
-  "nodes": {
-    "armature": "duck",
-    "body_mesh": "duck_body",
-    "root_bone": "root"
-  },
-  "materials": [
-    "duck_body",
-    "eye",
-    "duck_hen"
+ "name": "duck",
+ "species": "Mallard (Anas platyrhynchos), adult drake; hen as a material variant",
+ "file": "duck.glb",
+ "units": "metres",
+ "forward": "+Z (glTF)",
+ "up": "+Y",
+ "origin": "ground, under the centre of the trunk",
+ "nodes": {
+  "armature": "duck",
+  "body_mesh": "duck_body",
+  "root_bone": "root"
+ },
+ "materials": [
+  "duck_body",
+  "eye",
+  "duck_hen"
+ ],
+ "bones": [
+  "root",
+  "hips",
+  "chest",
+  "neck_1",
+  "neck_2",
+  "head",
+  "wing_1_l",
+  "wing_2_l",
+  "wing_1_r",
+  "wing_2_r",
+  "tail_1"
+ ],
+ "bone_count": 11,
+ "textures": {
+  "resolution": 512,
+  "maps": [
+   "baseColor",
+   "normal",
+   "occlusionRoughnessMetallic"
   ],
-  "bones": [
-    "root",
-    "hips",
-    "chest",
-    "neck_1",
-    "neck_2",
-    "head",
-    "wing_1_l",
-    "wing_2_l",
-    "wing_1_r",
-    "wing_2_r",
-    "tail_1"
-  ],
-  "bone_count": 11,
-  "textures": {
-    "resolution": 512,
-    "maps": [
-      "baseColor",
-      "normal",
-      "occlusionRoughnessMetallic"
-    ],
-    "sheen": "KHR_materials_sheen"
+  "sheen": "KHR_materials_sheen"
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "duration": 4.0,
+   "loop": true
   },
-  "animations": [
-    {
-      "name": "idle",
-      "duration": 4.0,
-      "loop": true
-    },
-    {
-      "name": "swim",
-      "duration": 1.0,
-      "loop": true,
-      "speed": 0.4
-    },
-    {
-      "name": "eat",
-      "duration": 3.2,
-      "loop": true
-    },
-    {
-      "name": "alert",
-      "duration": 1.2,
-      "loop": false
-    },
-    {
-      "name": "fly",
-      "duration": 0.2,
-      "loop": true,
-      "speed": 14.0
-    },
-    {
-      "name": "death",
-      "duration": 1.2,
-      "loop": false
-    }
-  ],
-  "fps": 30,
-  "notes": [
-    "all clips are in place (no root translation): the game moves the node; \"speed\" is the natural ground speed in m/s at playback rate 1",
-    "z = 0 is the waterline: the game places the node at the water level",
-    "wings are spread only in \"fly\"; the other clips shrink them into the shoulders (bone scale)",
-    "material \"duck_hen\": female plumage, carried by a hidden triangle",
-    "death ends floating on the flank (held)"
-  ],
-  "budget": {
-    "triangles": 3281,
-    "kB": 144,
-    "bbox": [
-      2,
-      2,
-      1.09
-    ],
-    "optimised": true
+  {
+   "name": "swim",
+   "duration": 1.0,
+   "loop": true,
+   "speed": 0.4
   },
-  "dimensions": {
-    "length": 0.54,
-    "wingspan": 1.0,
-    "waterline": "z = 0"
+  {
+   "name": "eat",
+   "duration": 3.2,
+   "loop": true
   },
-  "variants": {
-    "hen": {
-      "material": "duck_hen",
-      "holder_node": "variant_hen",
-      "note": "hide the holder node; assign its material to the body mesh for this variant"
-    }
+  {
+   "name": "alert",
+   "duration": 1.2,
+   "loop": false
+  },
+  {
+   "name": "fly",
+   "duration": 0.2,
+   "loop": true,
+   "speed": 14.0
+  },
+  {
+   "name": "death",
+   "duration": 1.2,
+   "loop": false
   }
+ ],
+ "fps": 30,
+ "notes": [
+  "all clips are in place (no root translation): the game moves the node; \"speed\" is the natural ground speed in m/s at playback rate 1",
+  "z = 0 is the waterline: the game places the node at the water level",
+  "wings are spread only in \"fly\"; the other clips shrink them into the shoulders (bone scale)",
+  "material \"duck_hen\": female plumage, carried by a hidden triangle",
+  "death ends floating on the flank (held)"
+ ],
+ "budget": {
+  "triangles": 7195,
+  "kB": 574,
+  "bbox": [
+   2,
+   2,
+   1.09
+  ],
+  "optimised": true
+ },
+ "dimensions": {
+  "length": 0.54,
+  "wingspan": 1.0,
+  "waterline": "z = 0"
+ },
+ "variants": {
+  "hen": {
+   "material": "duck_hen",
+   "holder_node": "variant_hen",
+   "note": "hide the holder node; assign its material to the body mesh for this variant"
+  }
+ },
+ "skin_source": {
+  "model": "Grab3D « Mallard Duck »",
+  "url": "https://grab3d.com/dl/duck/duck-light.glb",
+  "license": "CC0 1.0",
+  "process": "tools/blender/scan_animal.py : allègement, recuit des textures, calage sur le squelette du jeu"
+ }
 }

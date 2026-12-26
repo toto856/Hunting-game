@@ -6,6 +6,7 @@ import { row, seg, toggle, slider, stepper, select, section, fmtClock, fmtPlayti
 import { buildSettings, DIFFICULTIES } from './MenuSettings.js';
 import { buildHelp, buildHelpWindow, buildCredits } from './MenuHelp.js';
 import { GAME_MODES } from '../Data/story.js';
+import { GRAPHICS_MODES } from '../Core/Config.js';
 import { VEHICLES, PAINTS } from '../Data/vehicles.js';
 
 const SEASONS = ['Printemps', 'Été', 'Automne', 'Hiver'];
@@ -53,7 +54,14 @@ export class Menus {
   async init(game) {
     useStyle('styles/menus.css');
     const ev = game.events;
-    ev.on('game:state', ({ state }) => { document.body.classList.toggle('in-menu', state === 'menu'); document.body.classList.toggle('in-pause', state === 'paused'); });
+    ev.on('game:state', ({ state }) => {
+      document.body.classList.toggle('in-menu', state === 'menu'); document.body.classList.toggle('in-pause', state === 'paused');
+      if (state === 'playing' && !this._hinted) {                       // rappel unique : les réglages s'ouvrent sans quitter la partie
+        this._hinted = true;
+        const k = (a) => (this.game.input.label ? this.game.input.label(a, 'global') : '') || (a === 'settings' ? 'O' : 'F6');
+        setTimeout(() => { if (this.game.state === 'playing') ev.emit('hud:toast', { title: 'Paramètres en jeu', text: `${k('settings')} ouvre les paramètres · ${k('gfxMode')} change le mode graphique`, time: 6 }); }, 12000);
+      }
+    });
     ev.on('game:enter', () => {
       this._grace = performance.now() + 1000; this._closeLayer(); this._releaseCamera();
       if (game.hud && game.config.hud.enabled === false) game.hud.visible = false; // réglage « Afficher l'interface en jeu » conservé d'une session à l'autre
@@ -84,6 +92,23 @@ export class Menus {
     game.input.setContext('ui'); game.input.exitLock();
     this._openLayer('pause');
     return true;
+  }
+
+  // Paramètres ouverts directement depuis le jeu (touche dédiée) : Retour ramène au jeu, pas au menu de pause.
+  openSettings(tab) {
+    if (!this.openPause()) return false;
+    if (tab) this._settings.tab = tab;
+    this._direct = true;
+    return this.open('settings');
+  }
+
+  // Mode graphique suivant, appliqué tout de suite, sans quitter la partie.
+  cycleGraphics() {
+    const cfg = this.game.config, cur = cfg.data.quality && cfg.data.quality.preset;
+    const i = GRAPHICS_MODES.findIndex((m) => m.preset === cur), next = GRAPHICS_MODES[(i + 1) % GRAPHICS_MODES.length];
+    cfg.setPreset(next.preset);
+    this.game.events.emit('hud:toast', { title: 'Mode graphique', text: next.label + ' — ' + next.text, time: 3.2 });
+    return next.preset;
   }
 
   // fromClick : la reprise vient d'un clic, le navigateur accepte alors de reverrouiller la souris.
@@ -192,6 +217,8 @@ export class Menus {
     const busy = !!(panels && panels.any);
     if (input.pressed('help')) { this.toggleHelp(); return; }
     if (input.pressed('quicksave') && game.save && !busy) game.save.save(this.slot || 'auto');
+    if (input.pressed('gfxMode') && !busy) { this.cycleGraphics(); return; }
+    if (input.pressed('settings') && !busy && performance.now() >= this._grace) { this.openSettings(); return; }
     if (input.pressed('pause') && !busy && (!panels || panels.escapeFrame !== game.frame) && performance.now() >= this._grace) this.openPause();
   }
 
@@ -263,7 +290,7 @@ export class Menus {
     if (!this.layer) return;
     this._closeSheet();
     this.layer.remove();
-    this.layer = null; this.kind = null; this.col = null; this.sheetHost = null; this._confirmQuit = false;
+    this.layer = null; this.kind = null; this.col = null; this.sheetHost = null; this._confirmQuit = false; this._direct = false;
   }
 
   _closeSheet() {
@@ -302,6 +329,7 @@ export class Menus {
   back() {
     if (!this.layer) return false;
     if (this._cancelInline) { const cancel = this._cancelInline; this._cancelInline = null; cancel(); return true; }
+    if (this.screen && this._direct && this.kind === 'pause') { this._direct = false; this._closeSheet(); return this.resume(false); }
     if (this.screen) { const prev = this.screen; this._closeSheet(); this._renderCol(prev); return true; }
     if (this.kind === 'pause') return this.resume(false);
     return false;

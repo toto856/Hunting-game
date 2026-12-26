@@ -6,17 +6,17 @@
  "up": "+Y",
  "forward": "+Z",
  "origin": "ground level, under the centre of the body",
- "triangles": 9980,
- "file_kb": 1177,
+ "triangles": 15415,
+ "file_kb": 792,
  "bbox_min": [
-  -0.24,
-  0.0,
-  -1.159
+  -0.263,
+  0.001,
+  -0.748
  ],
  "bbox_max": [
-  0.24,
-  1.703,
-  0.73
+  0.243,
+  1.649,
+  1.18
  ],
  "nodes": {
   "armature": "deer",
@@ -207,5 +207,11 @@
   "triangles_max": 16000,
   "file_kb_max": 3072,
   "bones_max": 40
+ },
+ "skin_source": {
+  "model": "Grab3D « Red Deer Stag »",
+  "url": "https://grab3d.com/dl/red-deer-stag/red-deer-stag-light.glb",
+  "license": "CC0 1.0",
+  "process": "tools/blender/scan_animal.py : allègement, recuit des textures, calage sur le squelette du jeu"
  }
 }

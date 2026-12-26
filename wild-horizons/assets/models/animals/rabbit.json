@@ -1,113 +1,119 @@
 {
-  "name": "rabbit",
-  "species": "European rabbit (Oryctolagus cuniculus), adult",
-  "file": "rabbit.glb",
-  "units": "metres",
-  "forward": "+Z (glTF)",
-  "up": "+Y",
-  "origin": "ground, under the centre of the trunk",
-  "nodes": {
-    "armature": "rabbit",
-    "body_mesh": "rabbit_body",
-    "root_bone": "root"
+ "name": "rabbit",
+ "species": "European rabbit (Oryctolagus cuniculus), adult",
+ "file": "rabbit.glb",
+ "units": "metres",
+ "forward": "+Z (glTF)",
+ "up": "+Y",
+ "origin": "ground, under the centre of the trunk",
+ "nodes": {
+  "armature": "rabbit",
+  "body_mesh": "rabbit_body",
+  "root_bone": "root"
+ },
+ "materials": [
+  "rabbit_body",
+  "eye"
+ ],
+ "bones": [
+  "root",
+  "hips",
+  "spine_1",
+  "spine_2",
+  "chest",
+  "neck_1",
+  "head",
+  "jaw",
+  "ear_l",
+  "ear_r",
+  "nose",
+  "leg_front_upper_l",
+  "leg_front_lower_l",
+  "leg_front_foot_l",
+  "leg_front_paw_l",
+  "leg_front_upper_r",
+  "leg_front_lower_r",
+  "leg_front_foot_r",
+  "leg_front_paw_r",
+  "tail_1",
+  "leg_hind_upper_l",
+  "leg_hind_lower_l",
+  "leg_hind_foot_l",
+  "leg_hind_paw_l",
+  "leg_hind_upper_r",
+  "leg_hind_lower_r",
+  "leg_hind_foot_r",
+  "leg_hind_paw_r"
+ ],
+ "bone_count": 28,
+ "textures": {
+  "resolution": 1024,
+  "maps": [
+   "baseColor",
+   "normal",
+   "occlusionRoughnessMetallic"
+  ],
+  "sheen": "KHR_materials_sheen"
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "duration": 4.0,
+   "loop": true
   },
-  "materials": [
-    "rabbit_body",
-    "eye"
-  ],
-  "bones": [
-    "root",
-    "hips",
-    "spine_1",
-    "spine_2",
-    "chest",
-    "neck_1",
-    "head",
-    "jaw",
-    "ear_l",
-    "ear_r",
-    "nose",
-    "leg_front_upper_l",
-    "leg_front_lower_l",
-    "leg_front_foot_l",
-    "leg_front_paw_l",
-    "leg_front_upper_r",
-    "leg_front_lower_r",
-    "leg_front_foot_r",
-    "leg_front_paw_r",
-    "tail_1",
-    "leg_hind_upper_l",
-    "leg_hind_lower_l",
-    "leg_hind_foot_l",
-    "leg_hind_paw_l",
-    "leg_hind_upper_r",
-    "leg_hind_lower_r",
-    "leg_hind_foot_r",
-    "leg_hind_paw_r"
-  ],
-  "bone_count": 28,
-  "textures": {
-    "resolution": 1024,
-    "maps": [
-      "baseColor",
-      "normal",
-      "occlusionRoughnessMetallic"
-    ],
-    "sheen": "KHR_materials_sheen"
+  {
+   "name": "hop",
+   "duration": 0.5,
+   "loop": true,
+   "speed": 0.4
   },
-  "animations": [
-    {
-      "name": "idle",
-      "duration": 4.0,
-      "loop": true
-    },
-    {
-      "name": "hop",
-      "duration": 0.5,
-      "loop": true,
-      "speed": 0.4
-    },
-    {
-      "name": "run",
-      "duration": 0.2333,
-      "loop": true,
-      "speed": 4.02
-    },
-    {
-      "name": "eat",
-      "duration": 2.0,
-      "loop": true
-    },
-    {
-      "name": "alert",
-      "duration": 1.5,
-      "loop": false
-    },
-    {
-      "name": "death",
-      "duration": 1.3,
-      "loop": false
-    }
-  ],
-  "fps": 30,
-  "notes": [
-    "all clips are in place (no root translation): the game moves the node; \"speed\" is the natural ground speed in m/s at playback rate 1",
-    "idle carries the nose twitch on the \"nose\" bone; alert ends sitting up on the hind legs (held)",
-    "death ends lying on the right flank (held)"
-  ],
-  "budget": {
-    "triangles": 3936,
-    "kB": 356,
-    "bbox": [
-      0.63,
-      0.97,
-      2
-    ],
-    "optimised": true
+  {
+   "name": "run",
+   "duration": 0.2333,
+   "loop": true,
+   "speed": 4.02
   },
-  "dimensions": {
-    "length_nose_to_rump": 0.42,
-    "ear_length": 0.075,
-    "back_height": 0.18
+  {
+   "name": "eat",
+   "duration": 2.0,
+   "loop": true
+  },
+  {
+   "name": "alert",
+   "duration": 1.5,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "duration": 1.3,
+   "loop": false
   }
+ ],
+ "fps": 30,
+ "notes": [
+  "all clips are in place (no root translation): the game moves the node; \"speed\" is the natural ground speed in m/s at playback rate 1",
+  "idle carries the nose twitch on the \"nose\" bone; alert ends sitting up on the hind legs (held)",
+  "death ends lying on the right flank (held)"
+ ],
+ "budget": {
+  "triangles": 5964,
+  "kB": 647,
+  "bbox": [
+   0.63,
+   0.97,
+   2
+  ],
+  "optimised": true
+ },
+ "dimensions": {
+  "length_nose_to_rump": 0.42,
+  "ear_length": 0.075,
+  "back_height": 0.18
+ },
+ "skin_source": {
+  "model": "Grab3D « Rabbit »",
+  "url": "https://grab3d.com/dl/rabbit/rabbit-light.glb",
+  "license": "CC0 1.0",
+  "process": "tools/blender/scan_animal.py : allègement, recuit des textures, calage sur le squelette du jeu"
+ }
 }

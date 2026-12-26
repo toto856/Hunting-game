@@ -38,3 +38,13 @@ par des scripts Blender reproductibles, puis optimisés.
   corriger proportions, trous, normales, matériaux jusqu'à un résultat crédible.
 - Vérifier le GLB final avec la sortie de `optimize-glb.mjs` (triangles, nœuds, animations, dimensions).
 - Écrire à côté du GLB une fiche `<nom>.json` : dimensions, nœuds utiles, pivots, animations, budget.
+
+## Faune : modèles numérisés libres (CC0)
+- `tools/blender/scan_animal.py <espèce|all> [--previews] [--overlay] [--no-export]` remplace la peau d'un animal du jeu
+  par un modèle numérisé sous licence CC0 (source et licence inscrites dans la fiche `<nom>.json`, champ `skin_source`).
+  Le squelette, les poids et les animations restent ceux du modèle du jeu (`tools/.cache/animals/<nom>_raw.glb`).
+- Entrée attendue : `tools/.cache/scans/<identifiant>/model.glb` (non versionné). Dépendance Python : `xatlas`.
+- Étapes : soudure des sommets, remaillage et allègement, dépliage, recuisson couleur + normales (Cycles),
+  repères anatomiques sur les deux modèles, déformation vers la pose de repos, transfert des poids, export.
+- Toujours regarder les aperçus (`--previews`) et la superposition (`--overlay`) avant d'exporter : un modèle livré
+  dans une pose trop éloignée (queue enroulée, membres soudés au corps) ne se laisse pas animer et doit être écarté.

@@ -67,13 +67,19 @@ Fenêtres ouvrantes : non vérifié. Cuisine de plats, lessive, décoration : **
 
 | Espèce | État |
 |---|---|
-| Cerf élaphe (cerf, biche) | Fait — modèle animé, IA |
-| Sanglier (mâle, laie) | Fait — modèle animé construit avec Blender ; silhouette à affiner |
-| Renard roux | Fait |
-| Lapin de garenne | Fait |
-| Écureuil roux | Fait — modèle animé construit avec Blender ; espèce protégée (photo seulement, amende en cas de tir) ; reste au sol, ne grimpe pas aux arbres |
+| Cerf élaphe (cerf, biche) | Fait — robe et forme issues d'un modèle numérisé libre (CC0), squelette et 13 animations du jeu ; bois séparés, la biche n'en porte pas |
+| Sanglier (mâle, laie) | Fait — même procédé (modèle numérisé CC0, 10 animations) |
+| Lapin de garenne | Fait — même procédé (6 animations) |
+| Écureuil roux | Fait — même procédé ; espèce protégée (photo seulement, amende en cas de tir) ; reste au sol, ne grimpe pas aux arbres |
+| Canard colvert (mâle, cane) | Fait — corps numérisé CC0 pour le mâle, robe brune dérivée pour la cane ; les ailes restent celles du modèle construit avec Blender ; vit sur le lac en petits groupes, barbote, s'envole quand on l'approche ; ne marche pas sur la berge |
+| Renard roux | Partiel — toujours le modèle construit avec Blender : le modèle numérisé disponible a la queue enroulée contre le corps et n'a pas pu être animé proprement |
 | Chevreuil | Partiel — utilise le modèle du cerf réduit et reteinté, pas de modèle propre |
-| Canard colvert (mâle, cane) | Fait — modèle animé construit avec Blender ; vit sur le lac en petits groupes, barbote, s'envole quand on l'approche et se repose plus loin sur l'eau ; ne marche pas sur la berge ; un oiseau abattu dérive lentement vers la rive |
+
+Procédé (`tools/blender/scan_animal.py`) : le modèle numérisé (400 000 triangles, pose naturelle) est recousu, allégé
+(6 000 à 15 000 triangles), déplié, sa couleur et son relief recuits en textures 1024, puis déformé vers la pose de repos
+du squelette du jeu, dont il reprend les poids et les animations. Relu à l'image dans le jeu : les huit animaux côte à
+côte, à l'arrêt ou en train de brouter, sans erreur. Non relu : chaque animation de chaque espèce en mouvement
+(course, vol, mort), et le rendu sur une vraie carte graphique.
 
 IA commune : besoins, activité selon l'heure, hardes, vue / ouïe / odorat avec le vent, alerte, fuite, mémoire de la peur,
 cris, zones vitales, mort et récupération. Dix modes d'apparition et graine de monde : **Fait**.
@@ -83,7 +89,8 @@ Variantes rares, cycle de vie complet, traces et indices au sol : **Absent**.
 
 Ruby dort au chalet, se réveille au sifflet ou à la caresse. Ordres : au pied, assis, couché, pas bouger, cherche, va jouer,
 en voiture. Piste à l'odeur selon le vent, marque l'arrêt, retrouve un animal abattu, monte dans le pick-up, nage,
-affection, faim, énergie : **Fait** (suivi, recherche et arrêt testés ; pose assise relue à l'image, les autres animations non).
+affection, faim, énergie : **Fait** (suivi, recherche et arrêt testés ; poses debout et assise relues à l'image, les autres animations non).
+Modèle : Labrador chocolat issu d'un modèle numérisé libre (CC0), même procédé que la faune ; le collier du premier modèle a disparu.
 Meutes, chenil, colliers GPS, autres races : **Absent**.
 
 ## Phase 7 — Jeu
@@ -122,6 +129,9 @@ Un scénario complet tourne sans erreur dans le navigateur de test (`tools/shot.
 - **Photo** : cliché noté et vendu au parc ; première mission validée.
 - **Chalet et station** : chaque interaction ouvre son panneau ou produit son effet (café, douche, lit, réfrigérateur, ordinateur, boutique, atelier…).
 - **Sauvegarde** : écriture puis relecture de l'état complet.
+
+- **Paramètres en jeu** : la touche O ouvre les paramètres sans passer par le menu de pause et Retour ramène à la partie ; F6 passe d'un mode graphique au suivant (Performance, Équilibré, Haute qualité, Ultra réaliste), appliqué tout de suite. Les deux touches se réaffectent dans Paramètres → Commandes.
+- **Véhicules** : les trois modèles se chargent et s'affichent sans erreur après l'ajout des jeux de portières et de capot, des répétiteurs, des monogrammes et des poignées arrière (relu à l'image, à l'arrêt).
 
 Ce que ces essais ne disent pas : le ressenti des commandes à la main, la fluidité sur une vraie carte graphique, le rendu sonore.
 

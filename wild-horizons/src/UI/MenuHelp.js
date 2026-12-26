@@ -8,6 +8,7 @@ export const ACTION_LABELS = {
   global: {
     pause: 'Pause / menu', inventory: 'Inventaire', map: 'Carte', phone: 'Téléphone', journal: 'Journal', help: 'Aide et commandes',
     photo: 'Mode photo', hud: 'Afficher / masquer l’interface', quicksave: 'Sauvegarde rapide',
+    settings: 'Paramètres (en jeu)', gfxMode: 'Changer de mode graphique',
   },
   foot: {
     forward: 'Avancer', back: 'Reculer', left: 'Aller à gauche', right: 'Aller à droite', run: 'Courir', crouch: 'S’accroupir', prone: 'S’allonger',
@@ -42,7 +43,7 @@ const GROUPS = [
     ['vehicle', 'blinkRight'], ['vehicle', 'hazards'], ['vehicle', 'wipers'], ['vehicle', 'horn'], ['vehicle', 'awd'],
     ['vehicle', 'camera'], ['vehicle', 'radio']]],
   ['Interface', [['global', 'pause'], ['global', 'map'], ['global', 'phone'], ['global', 'journal'], ['global', 'help'], ['global', 'photo'],
-    ['global', 'hud'], ['global', 'quicksave']]],
+    ['global', 'hud'], ['global', 'quicksave'], ['global', 'settings'], ['global', 'gfxMode']]],
 ];
 
 const helpRow = (label, keys) => el('div', { class: 'help-row' }, [el('span', { text: label }), el('span', { class: 'mn-keys' }, keys)]);
@@ -104,6 +105,7 @@ export function buildCredits() {
     line('Moteur de rendu', 'three.js (r180)', 'Licence MIT'),
     section('Ressources'),
     line('Textures et environnements', 'Poly Haven', 'Licence CC0'),
+    line('Modèles numérisés de la faune et du chien', 'Grab3D', 'Licence CC0'),
     line('Modèles 3D', 'Réalisés avec Blender pour ce projet', null),
   ]);
 }

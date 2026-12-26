@@ -176,7 +176,7 @@ def materials():
     mat('paint', S.paint, 0.36, 0.45, coat=1.0)
     mat('paint_bed', '#101112', 0.9); mat('underbody', '#0c0d0e', 0.88); mat('trim_black', '#0d0d0e', 0.62)
     mat('chrome', '#eef1f3', 0.06, 1.0); mat('alloy', '#b9bcc0', 0.3, 0.9); mat('disc', '#7d8085', 0.38, 1.0); mat('caliper', '#a3241a', 0.45, 0.2)
-    mat('rubber', '#0b0b0b', 0.9); mat('engine', '#3a4750', 0.55, 0.4)
+    mat('rubber', '#0b0b0b', 0.9); mat('engine', '#3a4750', 0.55, 0.4); mat('gap', '#050506', 0.95); mat('lens_amber', '#c26a16', 0.18)
     mat('glass', '#9fb5ad', 0.03, 0.0, alpha=0.24); mat('glass_dark', '#27302e', 0.03, 0.0, alpha=0.62); mat('mirror', '#f0f2f2', 0.03, 1.0, double=False)
     mat('vinyl', S.vinyl, 0.58); mat('vinyl_dark', S.vinyl_dark, 0.62); mat('dash', '#222224', 0.7); mat('headliner', '#b7af9d', 0.92); mat('floor_mat', '#161514', 0.9)
     mat('lamp_head', '#f4f1e4', 0.08, emit='#fff1d0', double=False); mat('lamp_tail', '#7a0f0c', 0.25, emit='#ff2a14', double=False)
@@ -548,6 +548,49 @@ def extras_body():
             x = side_x(fa - S.ARCH, S.ROCK) - 0.02; b.box((s * (x - S.WW + 0.03), fa - S.ARCH + 0.03, S.ROCK - 0.17), (s * x, fa - S.ARCH + 0.015, S.ROCK + 0.04), 'trim_black', 0.004)
     SHELL['fuel'] = (side_x(fc, S.BELT - 0.2), fc, S.BELT - 0.2)
 
+def tube(pt, pts, r, m, n=5):
+    for a, b_ in zip(pts, pts[1:]):
+        if (a - b_).length > 1e-4: pt.cyl(a, b_, r, m, n, caps=False)
+
+def seams():
+    """Jeux d'ouvrants, joints et petits équipements : ce qui fait lire la tôle comme des panneaux assemblés."""
+    b = part('body'); R = 0.0042; IN = 0.0018
+    def side_line(s, f, z0=None, z1=None, n=18):
+        pts = []; zb = z_bot(f) + S.rs + 0.03 if z0 is None else z0; zt = z_sh(f) - 0.004 if z1 is None else z1
+        for i in range(n + 1):
+            z = lerp(zb, zt, i / n)
+            if arch_d(f, z)[0] < 0.035: continue
+            pts.append(P(s * (side_x(f, z) - IN), f, z))
+        return pts
+    def hood_line(s, k, f0, f1, n=22):
+        pts = []
+        for i in range(n + 1):
+            f = lerp(f0, f1, i / n); x, ff, z = upper(f)[k]; pts.append(P(s * x, ff, z - IN))
+        return pts
+    for s in (1, -1):
+        for f in (S.DOOR_F, S.DOOR_R): tube(b, side_line(s, f), R, 'gap')                        # portières
+        zl = z_bot(0) + S.rs + 0.035
+        tube(b, [P(s * (side_x(f, zl) - IN), f, zl) for f in [lerp(S.DOOR_R, S.DOOR_F, i / 14) for i in range(15)]], R, 'gap')
+        if S.kind == 'suv' and len(S.pillars) > 1:                                              # portière arrière
+            fr = S.pillars[1][0] + 0.03; tube(b, side_line(s, fr), R, 'gap')
+            hz = S.BELT - 0.1; hf = fr + 0.16; hx = side_x(hf, hz)
+            b.box((s * (hx - 0.004), hf + 0.07, hz - 0.019), (s * (hx + 0.024), hf - 0.07, hz + 0.019), 'paint', 0.012, 3)
+            b.box((s * (hx - 0.01), hf + 0.06, hz - 0.03), (s * (hx + 0.004), hf - 0.06, hz - 0.012), 'trim_black', 0.004)
+        f0, f1 = S.COWL + 0.03, S.NOSE - S.rn * 0.5
+        tube(b, hood_line(s, 1, f0, f1), R, 'gap')                                               # capot / aile
+        # Répétiteur de clignotant et monogramme sur l'aile avant.
+        fa = S.WB + S.ARCH + 0.16 if S.NOSE - S.WB - S.ARCH > 0.42 else S.WB - S.ARCH - 0.14; za = z_sh(fa) - 0.13; xa = side_x(fa, za)
+        b.box((s * (xa - 0.006), fa + 0.045, za - 0.016), (s * (xa + 0.009), fa - 0.045, za + 0.016), 'lens_amber', 0.007, 3)
+        fb = S.DOOR_F + 0.2; zb2 = z_sh(fb) - 0.22; xb = side_x(fb, zb2)
+        if arch_d(fb, zb2)[0] > 0.1:
+            b.box((s * (xb - 0.004), fb + 0.085, zb2 - 0.012), (s * (xb + 0.005), fb - 0.085, zb2 + 0.012), 'chrome', 0.004)
+            b.box((s * (xb - 0.004), fb + 0.085, zb2 - 0.04), (s * (xb + 0.004), fb + 0.0, zb2 - 0.024), 'chrome', 0.003)
+    for f in (S.COWL + 0.03, S.NOSE - S.rn * 0.5):                                               # bords avant et arrière du capot
+        row = upper(f)[1:]; right = [P(x, ff, z - IN) for x, ff, z in row]; left = [P(-x, ff, z - IN) for x, ff, z in row]
+        tube(b, right + left[::-1][1:], R, 'gap')
+    fx, ff, fz = SHELL['fuel']; n = 20                                                           # trappe à carburant
+    tube(b, [P(fx - 0.004, ff + 0.082 * math.cos(i * 2 * math.pi / n), fz + 0.082 * math.sin(i * 2 * math.pi / n)) for i in range(n + 1)], 0.0035, 'gap')
+
 def underbody():
     b = part('body'); T, N = S.TAIL, S.NOSE; z = S.ROCK
     for s in (1, -1):
@@ -837,7 +880,7 @@ def build(name):
     S = Spec(name); MATS.clear(); OBJS.clear(); PARTS.clear(); LIGHTS.clear(); CLUSTER.clear(); SHELL.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.unit_settings.system = 'METRIC'
     materials(); build_shell(); arches()
-    zf = bumper(True); zr = bumper(False); front_face(zf); rear_face(zr); extras_body(); underbody()
+    zf = bumper(True); zr = bumper(False); front_face(zf); rear_face(zr); extras_body(); seams(); underbody()
     if S.kind == 'pickup': bed()
     doors()
     C, B, D = S.COWL, S.BELT, S.DRV
