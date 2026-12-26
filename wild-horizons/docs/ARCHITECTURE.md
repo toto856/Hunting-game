@@ -171,3 +171,25 @@ avance de N images (`game.tick(1/30)`), capture, et imprime un JSON (`errors`, `
 `q=<préréglage>` (tres_faible … cinematique), `debug`, `play` (sans menu), `time=h`, `weather=<type>`, `pos=x,z`, `yaw=r`,
 `season=n`, `noveg` (sans végétation : chargement rapide), `mods=…`, `only=…`. Un essai utile : agir par l'API ou en
 simulant les touches (`game.input.keys.add('KeyW')`), avancer de quelques images, vérifier l'état et l'image.
+`--after "code"` s'exécute après les images et avant la capture ; `b=<bâtiment>` place le joueur devant un bâtiment ;
+`seed=`, `spawn=`, `density=` règlent la faune.
+
+## 11. Systèmes de jeu ajoutés (modules de `MODULES`, `src/main.js`)
+
+| Système | Ordre | Rôle et points d'entrée |
+|---|---|---|
+| `game.buildings` | 16 | Chalet, station. `spawn(id)`, `anchor(id)`, `use(id)`, `state(id)`, `setDoor`, `setLights`, `roomAt`, `isIndoor`, `pump`. Émet `ix:use {kind, id, pos, state, shelf}`, `door:open|close`, `light:switch`. |
+| `game.vehicles` | 17 | `list`, `current`, `nearest(pos, r)`, `enter(v, seat)`, `exit()`, `camMode`. Véhicule : `pos, yaw, speedKmh, rpm, gear, engineOn, fuel, damage, dirt, lights, refuel(), repair(), wash(), setPart()`. |
+| `game.lights` | 18 | Réserve de lumières ponctuelles partagée ; règle `env.artificial` (adaptation de l'œil), avec `env.lampAdapt` et `env.headAdapt`. |
+| `game.wildlife` | 22 | `animals`, `species`, `configure`, `spawnHerd`, `near`, `scare`, `raycast`, `hit`, `collect`, `inView(camera, max)`. |
+| `game.dog` | 24 | `command(id)`, `pet()`, `feed()`, `whistle()`, `openMenu()` ; états sleep, follow, hold, free, search, toCar, ride. |
+| `game.economy` | 100 | `money`, `unlimited`, `canAfford`, `spend(n, libellé)`, `earn`, `ledger`. |
+| `game.inventory` | 104 | `items`, `containers`, `worn`, `count/has/add/remove/list/weight`, `container(id)`, `move(de, vers, id, n)`, `use(id)`. |
+| `game.needs` | 108 | `hunger, thirst, fatigue`, `consume({…})`, `sleep(jusquà)`. |
+| `game.tools` | 112 | `hand` (null, camera, rifle), `equip`, `takePhoto`, `sellPhotos`, `reload`, `fire`, `harvestInfo`, `harvest`, `call`, `photos`, `stats`, `species`. |
+| `game.missions` (= `game.phone`) | 116 | `mission`, `objectives()`, `start(id)`, `message(id)`, `messages` ; première scène sur `game:enter {fresh}` ; conséquences des `ix:use`. |
+| `game.gamePanels` | 120 | `openInventory`, `openStorage(id)`, `openShop(rayon)`, `openGarage`, `openSleep`, `openComputer`, `openNotices`, `openPhone`, `openMap`, `openJournal`, `openHarvest(animal)`. |
+| `game.audio` | 170 | Son synthétisé (WebAudio), démarré au premier clic ; réagit aux événements, volumes de `config.audio`. |
+
+Fiches de données : `src/Data/animals.js` (espèces, modes d'apparition), `vehicles.js`, `buildings.js`, `items.js`, `missions.js`.
+Ajouter une espèce : un modèle `assets/models/animals/<nom>.glb` + `.json` (script `tools/blender/build_<nom>.py`) et une entrée dans `SPECIES`.

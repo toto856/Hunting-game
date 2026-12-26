@@ -109,3 +109,74 @@ h3.section:first-child { margin-top: 0; }
 .veh-hud .gauge { margin: 8px 0 6px auto; }
 .veh-hud .gauge-fill.low { background: var(--orange); }
 .veh-icons { font-size: 10px; letter-spacing: 0.16em; color: var(--paper-dim); min-height: 1.3em; }
+
+/* Chien */
+.hud-dog { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-dim); text-shadow: 0 1px 3px #000; }
+.dog-panel { padding: 18px 20px; width: min(430px, 92vw); position: absolute; left: 28px; bottom: 70px; }
+.dog-panel h3, .gp h3 { margin: 0 0 4px; font-weight: 500; font-size: 17px; letter-spacing: 0.04em; }
+.dog-meta { font-size: 12px; color: var(--paper-dim); margin: 6px 0; }
+.dog-list { display: grid; gap: 6px; margin: 10px 0; }
+.dog-btn { display: grid; grid-template-columns: 34px 110px 1fr; align-items: center; text-align: left; padding: 7px 10px; font: inherit; color: inherit; }
+.dog-btn small { color: var(--paper-dim); font-size: 12px; }
+
+/* Panneaux de jeu */
+.gp { width: min(560px, 94vw); max-height: 84vh; display: flex; flex-direction: column; padding: 18px 20px 16px; }
+.gp.wide { width: min(860px, 96vw); }
+.gp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.gp-sub { font-size: 12px; color: var(--paper-dim); letter-spacing: 0.04em; }
+.gp-x { padding: 5px 12px; font-size: 12px; }
+.gp-body { overflow-y: auto; padding-top: 10px; display: grid; gap: 6px; scrollbar-width: thin; }
+.gp-cat { margin-top: 10px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--orange); }
+.gp-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 7px 10px; background: rgba(236, 232, 223, 0.045); border-radius: 4px; }
+.gp-row.owned { box-shadow: inset 2px 0 0 var(--green-2); }
+.gp-row.unread { box-shadow: inset 2px 0 0 var(--orange); }
+.gp-row.dim { opacity: 0.6; }
+.gp-row.neg .gp-qty { color: var(--red); } .gp-row.pos .gp-qty { color: #8fc79a; }
+.gp-item { display: grid; gap: 2px; min-width: 0; }
+.gp-item b { font-weight: 500; font-size: 14px; }
+.gp-item small { color: var(--paper-dim); font-size: 12px; line-height: 1.35; }
+.gp-qty { font-size: 12px; color: var(--paper-dim); }
+.gp-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.gp-actions.end { justify-content: flex-end; margin-top: 10px; }
+.gp .btn { font: inherit; font-size: 13px; color: inherit; padding: 6px 12px; }
+.gp .btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+.gp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.gp-note { margin: 6px 2px; font-size: 13px; color: var(--paper-dim); line-height: 1.5; }
+.gp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gp-col { display: grid; gap: 6px; align-content: start; }
+.gp-list { display: grid; gap: 8px; }
+.gp-list .btn { text-align: left; padding: 10px 14px; font-size: 14px; }
+.gp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 8px; }
+.gp-photo { display: grid; gap: 4px; font-size: 12px; color: var(--paper-dim); }
+.gp-photo img, .gp-nothumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; border: 1px solid var(--line); background: #0d100e; display: grid; place-items: center; }
+.gp-photo.sold { opacity: 0.6; }
+.gp-map { width: min(640px, 100%); height: auto; justify-self: center; border: 1px solid var(--line); border-radius: 3px; }
+@media (max-width: 640px) { .gp-cols { grid-template-columns: 1fr; } }
+
+/* Objectif, besoins, munitions */
+.hud-objective { position: absolute; left: 22px; top: 42%; max-width: 300px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95); border-left: 2px solid var(--orange); padding-left: 10px; }
+.obj-title { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.obj-line { font-size: 13px; line-height: 1.45; }
+.obj-line.done { color: var(--paper-dim); text-decoration: line-through; }
+.obj-line.opt { color: var(--paper-dim); }
+.hud-needs { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); text-shadow: 0 1px 3px #000; }
+.hud-ammo { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); text-shadow: 0 1px 3px #000; }
+
+/* Visée : appareil photo et lunette */
+.viewfinder, .scope { position: absolute; inset: 0; pointer-events: none; }
+.vf-frame { position: absolute; inset: 7% 9%; border: 1px solid rgba(236, 232, 223, 0.55); box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5); }
+.vf-focus { position: absolute; left: 50%; top: 50%; width: 46px; height: 32px; margin: -16px 0 0 -23px; border: 1px solid rgba(236, 232, 223, 0.8); }
+.vf-info { position: absolute; left: 50%; bottom: 8.5%; transform: translateX(-50%); font-size: 13px; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; color: var(--paper); text-shadow: 0 1px 3px #000; }
+.vf-subject { position: absolute; left: 50%; top: 12%; transform: translateX(-50%); font-size: 13px; letter-spacing: 0.08em; color: var(--orange); text-shadow: 0 1px 3px #000; }
+.scope-ring { position: absolute; left: 50%; top: 50%; width: 92vmin; height: 92vmin; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 100vmax #000, inset 0 0 60px 26px rgba(0, 0, 0, 0.85); }
+.scope-h, .scope-v { position: absolute; left: 50%; top: 50%; background: rgba(0, 0, 0, 0.88); }
+.scope-h { width: 92vmin; height: 1px; transform: translate(-50%, -50%); }
+.scope-v { width: 1px; height: 92vmin; transform: translate(-50%, -50%); }
+.scope-info { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.14em; color: var(--paper-dim); }
+.shutter { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.shutter.on { opacity: 1; }
+.wake-fade { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; transition: opacity 2.6s ease; z-index: 5; }
+.wake-fade.out { opacity: 0; }
+
+body.aiming .hud-objective { opacity: 0; }
+.hud-objective { transition: opacity 0.25s ease; }

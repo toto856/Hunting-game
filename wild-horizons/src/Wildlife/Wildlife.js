@@ -5,6 +5,9 @@ import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { SPECIES, SPAWN_MODES } from '../Data/animals.js';
 import { clamp, damp, dampAngle, angleDelta, lerp, mulberry32 } from '../Core/MathUtil.js';
 
+// Vigilance de la faune selon la difficulté choisie.
+const DIFFICULTY_WARY = { debutant: 0.72, normal: 1, simulation: 1.28 };
+
 export async function register(game) { game.addSystem('wildlife', new Wildlife(), 22); }
 
 const TAU = Math.PI * 2;
@@ -268,7 +271,7 @@ export class Wildlife {
 
   // Sens : vue (champ, lumière, brouillard, couvert, posture), ouïe (bruit du joueur, pluie), odorat (sous le vent).
   _perceive(a, dt, tp, player) {
-    const game = this.game, env = game.env, w = game.world, s = a.def.senses, wary = this.mode.wary * (1 + a.fear * 0.8);
+    const game = this.game, env = game.env, w = game.world, s = a.def.senses, wary = this.mode.wary * (DIFFICULTY_WARY[game.config.gameplay.difficulty] || 1) * (1 + a.fear * 0.8);
     const dx = tp.x - a.pos.x, dz = tp.z - a.pos.z, d = Math.hypot(dx, dz) || 0.01;
     let stim = 0, cause = null;
     const driving = !!player.driving;
@@ -292,7 +295,7 @@ export class Wildlife {
       // Odorat : l'animal est-il sous le vent du joueur ?
       if (!driving) {
         const wind = env.wind, wl = Math.hypot(wind.x, wind.z) || 1, wx = wind.x / wl, wz = wind.z / wl;
-        const along = -(dx * wx + dz * wz), lat = Math.abs(-dx * wz + dz * wx), rs = s.smell * (0.35 + (wind.strength || 0.2) * 1.3) * wary;
+        const along = -(dx * wx + dz * wz), lat = Math.abs(-dx * wz + dz * wx), rs = s.smell * (0.35 + (wind.strength || 0.2) * 1.3) * wary * (player.scentMod || 1);
         if (along > 0 && along < rs && lat < along * 0.32 + 5) { const k = 0.75 * (1 - along / rs); if (k > stim) { stim = k; cause = 'scent'; } }
       }
     }

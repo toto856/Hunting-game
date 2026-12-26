@@ -102,7 +102,7 @@ export class Assets {
   gltf(p) {
     const key = 'gltf:' + p;
     if (!this._cache.has(key)) {
-      this._cache.set(key, this._track(new Promise((res, rej) => this._gltf.load(this.url(p), res, undefined, rej)), p));
+      this._cache.set(key, this._track(new Promise((res, rej) => this._gltf.load(this.url(p), (g) => { softenSheen(g.scene); res(g); }, undefined, rej)), p));
     }
     return this._cache.get(key);
   }
@@ -112,4 +112,16 @@ export class Assets {
     if (!this._cache.has(key)) this._cache.set(key, this._track(fetch(this.url(p)).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }), p));
     return this._cache.get(key);
   }
+}
+
+// Pelages : le lobe de duvet (sheen) du moteur est plus vif en plein soleil que dans le rendu de référence ;
+// on l'adoucit une fois pour toutes au chargement, sinon les robes claires virent au blanc.
+const SHEEN_GAIN = 0.45;
+function softenSheen(root) {
+  const seen = new Set();
+  root.traverse((o) => {
+    const m = o.material;
+    if (!m || seen.has(m) || !(m.sheen > 0)) return;
+    seen.add(m); m.sheen = SHEEN_GAIN;
+  });
 }

@@ -56,7 +56,7 @@ export class Player {
     // --- Regard ---
     if (control) {
       const look = input.lookDelta(rdt);
-      const zoomK = this.binoculars ? 1 / (this.zoom * 0.8) : this.aimFov ? 0.5 : 1;
+      const zoomK = this.binoculars ? 1 / (this.zoom * 0.8) : this.aimFov ? clamp(this.aimFov / 55, 0.07, 1) : 1;
       this.yaw -= look.x * zoomK; this.pitch = clamp(this.pitch - look.y * zoomK, -1.5, 1.5);
       if (input.pressed('camera')) { this.mode = this.mode === 'fp' ? 'tp' : 'fp'; game.events.emit('player:camera', this.mode); }
       if (input.pressed('crouch')) this.setStance(this.stance === 'crouch' ? 'stand' : 'crouch');
@@ -130,8 +130,8 @@ export class Player {
     }
     const surfNoise = { forest: 0.9, grass: 0.6, gravel: 1.1, dirt: 0.7, asphalt: 0.5, snow: 0.8, mud: 0.9, water: 1.3, wood: 0.9, rock: 0.6 }[this.surface] || 0.7;
     const stanceNoise = this.stance === 'stand' ? 1 : this.stance === 'crouch' ? 0.4 : 0.2;
-    this.noise = damp(this.noise, clamp(this.speed / RUN, 0, 1.2) * surfNoise * stanceNoise, 5, dt);
-    this.visibility = (this.stance === 'stand' ? 1 : this.stance === 'crouch' ? 0.55 : 0.25) * (0.55 + 0.45 * clamp(this.speed / 2.5, 0, 1));
+    this.noise = damp(this.noise, clamp(this.speed / RUN, 0, 1.2) * surfNoise * stanceNoise * (this.noiseMod || 1), 5, dt);
+    this.visibility = (this.stance === 'stand' ? 1 : this.stance === 'crouch' ? 0.55 : 0.25) * (0.55 + 0.45 * clamp(this.speed / 2.5, 0, 1)) * (this.visMod || 1);
     this.eye = damp(this.eye, st.eye, 9, dt);
     this.bodyYaw = dampAngle(this.bodyYaw, this.yaw, 8, dt);
     this.bobAmp = damp(this.bobAmp, this.grounded ? clamp(this.speed / RUN, 0, 1) : 0, 8, dt);
@@ -148,7 +148,7 @@ export class Player {
     this.game.events.emit('player:binoculars', on);
   }
 
-  _lamp(rdt) { this.lamp.intensity = damp(this.lamp.intensity, this.lampOn ? 260 : 0, 14, rdt); }
+  _lamp(rdt) { this.lamp.intensity = damp(this.lamp.intensity, this.lampOn ? 30 : 0, 14, rdt); if (this.game.env) this.game.env.lampAdapt = this.lampOn ? 0.8 : 0; }
 
   _syncCamera(rdt) {
     const game = this.game, cam = game.camera;

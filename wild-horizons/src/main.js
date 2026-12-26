@@ -18,7 +18,7 @@ import { Panels } from './UI/Panels.js';
 
 const params = new URLSearchParams(location.search);
 // Modules de jeu chargés au démarrage (chemins relatifs à src/). Chaque fichier exporte register(game).
-const MODULES = ['Buildings/Buildings.js', 'Vehicles/Vehicles.js', 'Wildlife/Wildlife.js', 'UI/Menus.js'];
+const MODULES = ['Buildings/Buildings.js', 'Vehicles/Vehicles.js', 'Wildlife/Wildlife.js', 'Dogs/Dog.js', 'Gameplay/Gameplay.js', 'Audio/Audio.js', 'UI/Menus.js'];
 // Systèmes sans lesquels le monde ne peut pas s'afficher.
 const CORE = ['world', 'env', 'weather', 'terrain', 'water', 'player', 'interact', 'hud', 'postfx'];
 const fill = document.getElementById('ld-fill'), label = document.getElementById('ld-label'), loading = document.getElementById('loading');

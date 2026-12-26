@@ -11,14 +11,15 @@ export const ACTION_LABELS = {
   },
   foot: {
     forward: 'Avancer', back: 'Reculer', left: 'Aller à gauche', right: 'Aller à droite', run: 'Courir', crouch: 'S’accroupir', prone: 'S’allonger',
-    jump: 'Sauter', freelook: 'Regard libre', interact: 'Interagir', secondary: 'Action secondaire', camera: 'Changer de vue', skills: 'Compétences',
+    jump: 'Sauter', interact: 'Interagir', secondary: 'Action secondaire', camera: 'Changer de vue',
+    slot1: 'Appareil photo', slot2: 'Carabine', slot3: 'Ranger l’équipement', slot4: 'Appeau',
     binoculars: 'Jumelles', lamp: 'Lampe', reload: 'Recharger', fire: 'Tirer / utiliser', aim: 'Viser', dogCome: 'Rappeler le chien', dogMenu: 'Ordres au chien',
   },
   vehicle: {
     throttle: 'Accélérer', brake: 'Freiner / reculer', steerLeft: 'Tourner à gauche', steerRight: 'Tourner à droite', interact: 'Sortir du véhicule',
     engine: 'Démarrer / couper le moteur', horn: 'Klaxon', headlights: 'Phares', wipers: 'Essuie-glaces', blinkLeft: 'Clignotant gauche',
     blinkRight: 'Clignotant droit', hazards: 'Feux de détresse', handbrake: 'Frein à main', camera: 'Changer de vue', awd: 'Quatre roues motrices',
-    trailer: 'Atteler / dételer la remorque', freelook: 'Regard libre', radio: 'Radio', gearUp: 'Rapport supérieur', gearDown: 'Rapport inférieur',
+    radio: 'Radio',
   },
 };
 
@@ -32,13 +33,13 @@ export function actionLabel(context, action) {
 // Groupes de la référence : [contexte, action] ; une action absente des raccourcis du jeu est simplement omise.
 const GROUPS = [
   ['Déplacement', [['foot', 'forward'], ['foot', 'back'], ['foot', 'left'], ['foot', 'right'], ['foot', 'run'], ['foot', 'crouch'], ['foot', 'prone'],
-    ['foot', 'jump'], ['foot', 'freelook'], ['foot', 'camera']]],
+    ['foot', 'jump'], ['foot', 'camera']]],
   ['Actions', [['foot', 'interact'], ['foot', 'secondary'], ['foot', 'fire'], ['foot', 'aim'], ['foot', 'reload'], ['foot', 'binoculars'], ['foot', 'lamp'],
     ['foot', 'dogCome'], ['foot', 'dogMenu']]],
-  ['Équipement', [['global', 'inventory'], ['foot', 'slots'], ['foot', 'skills']]],
+  ['Équipement', [['global', 'inventory'], ['foot', 'slots']]],
   ['Véhicule', [['vehicle', 'throttle'], ['vehicle', 'brake'], ['vehicle', 'steerLeft'], ['vehicle', 'steerRight'], ['vehicle', 'handbrake'],
-    ['vehicle', 'interact'], ['vehicle', 'engine'], ['vehicle', 'gearUp'], ['vehicle', 'gearDown'], ['vehicle', 'headlights'], ['vehicle', 'blinkLeft'],
-    ['vehicle', 'blinkRight'], ['vehicle', 'hazards'], ['vehicle', 'wipers'], ['vehicle', 'horn'], ['vehicle', 'awd'], ['vehicle', 'trailer'],
+    ['vehicle', 'interact'], ['vehicle', 'engine'], ['vehicle', 'headlights'], ['vehicle', 'blinkLeft'],
+    ['vehicle', 'blinkRight'], ['vehicle', 'hazards'], ['vehicle', 'wipers'], ['vehicle', 'horn'], ['vehicle', 'awd'],
     ['vehicle', 'camera'], ['vehicle', 'radio']]],
   ['Interface', [['global', 'pause'], ['global', 'map'], ['global', 'phone'], ['global', 'journal'], ['global', 'help'], ['global', 'photo'],
     ['global', 'hud'], ['global', 'quicksave']]],
@@ -65,7 +66,9 @@ export function buildHelp(game) {
     if (title === 'Déplacement') grid.append(helpRow('Regarder', [kbd('Souris')]));
     for (const [ctx, action] of entries) {
       if (action === 'slots') {
-        if (b.foot.slot1) grid.append(helpRow('Emplacements rapides', [kbd(key('slot1', 'foot')), ' à ', kbd(key('slot9', 'foot'))]));
+        for (const [slot, label] of [['slot1', 'Appareil photo'], ['slot2', 'Carabine'], ['slot3', 'Ranger l’équipement'], ['slot4', 'Appeau']]) {
+          if (b.foot[slot] && b.foot[slot].length) grid.append(helpRow(label, [kbd(key(slot, 'foot'))]));
+        }
         continue;
       }
       const codes = b[ctx] && b[ctx][action];

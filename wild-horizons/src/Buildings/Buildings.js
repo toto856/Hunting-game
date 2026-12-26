@@ -14,6 +14,7 @@ export async function register(game) {
 
 const BULB = 46;            // intensité (cd) d'une ampoule de référence : « intensity: 1 » dans les modèles
 const _box = new THREE.Box3(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
+const _v2 = new THREE.Vector3();
 const rad = (d) => (d * Math.PI) / 180;
 const ease = (t) => t * t * (3 - 2 * t);
 
@@ -148,6 +149,20 @@ export class Buildings {
     const bx = this._localBox(o); if (bx.isEmpty()) return;
     const c = bx.getCenter(_v), s = bx.getSize(_s), w = b.toWorld(c.x, 0, c.z);
     game.world.addPlatform({ x: w.x, z: w.z, w: s.x, d: s.z, rot: b.pad.rot || 0, y: b.pad.y + bx.max.y, surface: ud.surface || 'wood', thickness: 0.22 });
+    this._clearGrass(game.world, b, bx.min.x, bx.max.x, bx.min.z, bx.max.z);
+  }
+
+  // Pas d'herbe sous les planchers : la carte de biome (2 m par texel) est remise à zéro sous l'emprise, marge comprise.
+  _clearGrass(w, b, x0, x1, z0, z1, margin = 2.3) {
+    const N = Math.round(Math.sqrt(w.biome.length / 4)), cell = w.size / N, r = Math.hypot(x1 - x0, z1 - z0) / 2 + margin + cell;
+    const c = b.toWorld((x0 + x1) / 2, 0, (z0 + z1) / 2, _v2);
+    const i0 = Math.max(0, Math.floor((c.x - r + w.half) / cell)), i1 = Math.min(N - 1, Math.ceil((c.x + r + w.half) / cell));
+    const j0 = Math.max(0, Math.floor((c.z - r + w.half) / cell)), j1 = Math.min(N - 1, Math.ceil((c.z + r + w.half) / cell));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const dx = -w.half + (i + 0.5) * cell - b.pad.x, dz = -w.half + (j + 0.5) * cell - b.pad.z, lx = dx * b.cos - dz * b.sin, lz = dx * b.sin + dz * b.cos;
+      if (lx > x0 - margin && lx < x1 + margin && lz > z0 - margin && lz < z1 + margin) w.biome[(j * N + i) * 4] = 0;
+    }
+    if (w.biomeTex) w.biomeTex.needsUpdate = true;
   }
 
   _ramp(game, b, r) {

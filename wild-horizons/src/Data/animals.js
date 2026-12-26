@@ -29,6 +29,14 @@ export const SPECIES = {
     body: { back: 0.7, length: 0.98, radius: 0.175 }, vitals: [0, 0.52, 0.21, 0.09], head: [0, 0.85, 0.54, 0.08],
     activity: [0.45, 0.3, 1.0, 0.55, 0.3, 0.45, 1.0, 0.7], swims: true, clips: LOCO, call: 'roe', value: 260, photoScore: 90,
   },
+  boar: {
+    label: 'Sanglier', category: 'Grand gibier', model: 'models/animals/boar',
+    variants: [{ id: 'boar', label: 'Sanglier', sex: 'm', share: 0.4, scale: [0.98, 1.1], weight: [80, 130], hide: [] }, { id: 'sow', label: 'Laie', sex: 'f', share: 0.6, scale: [0.86, 0.95], weight: [60, 90], hide: [] }],
+    perKm2: 3.5, herd: [2, 6], home: 300, habitat: { forest: 1, grass: 0.5, marsh: 0.9 }, edge: 0.4,
+    speed: { walk: 1.1, trot: 2.7, run: 10.5 }, turn: 2.2, senses: { sight: 70, hearing: 140, smell: 260 }, fleeDist: 110,
+    body: { back: 0.86, length: 1.6, radius: 0.22 }, vitals: [0, 0.55, 0.18, 0.13], head: [0, 0.47, 0.72, 0.1],
+    activity: [0.9, 0.85, 0.7, 0.25, 0.15, 0.3, 0.85, 1.0], swims: true, clips: { ...LOCO, drink: 'eat', swim: 'trot' }, call: 'boar', value: 320, photoScore: 130,
+  },
   fox: {
     label: 'Renard roux', category: 'Prédateur', model: 'models/animals/fox',
     variants: [{ id: 'dog', label: 'Renard', sex: 'm', share: 0.5, scale: [0.97, 1.06], weight: [6, 9], hide: [] }, { id: 'vixen', label: 'Renarde', sex: 'f', share: 0.5, scale: [0.9, 0.98], weight: [4.5, 7], hide: [] }],
@@ -45,6 +53,16 @@ export const SPECIES = {
     body: { back: 0.18, length: 0.4, radius: 0.085 }, vitals: [0, 0.11, 0.07, 0.05], head: [0, 0.17, 0.19, 0.045],
     activity: [0.6, 0.5, 1.0, 0.5, 0.25, 0.4, 1.0, 0.8], swims: false,
     clips: { ...LOCO, walk: 'hop', trot: 'hop', drink: 'eat', lie: 'idle', lieDown: null, getUp: null, swim: 'hop' }, call: null, value: 35, photoScore: 50,
+  },
+  // Écureuil roux : espèce protégée (aucun prélèvement autorisé), sujet de photographie.
+  squirrel: {
+    label: 'Écureuil roux', category: 'Espèce protégée', model: 'models/animals/squirrel', protected: true,
+    variants: [{ id: 'male', label: 'Écureuil', sex: 'm', share: 0.5, scale: [0.95, 1.08], weight: [0.28, 0.36], hide: [] }, { id: 'female', label: 'Écureuil', sex: 'f', share: 0.5, scale: [0.93, 1.05], weight: [0.27, 0.35], hide: [] }],
+    perKm2: 7, herd: [1, 2], home: 35, habitat: { forest: 1, grass: 0.08, marsh: 0.05 }, edge: 0.3,
+    speed: { walk: 0.35, trot: 1.5, run: 5.5 }, turn: 7, senses: { sight: 55, hearing: 70, smell: 40 }, fleeDist: 28,
+    body: { back: 0.085, length: 0.21, radius: 0.04 }, vitals: [0, 0.055, 0.03, 0.03], head: [0, 0.07, 0.085, 0.025],
+    activity: [0.05, 0.05, 0.9, 1.0, 0.7, 0.8, 0.6, 0.1], swims: false,
+    clips: { ...LOCO, trot: 'run', drink: 'eat', lie: 'idle', lieDown: null, getUp: null, swim: 'run' }, call: null, value: 0, photoScore: 70,
   },
 };
 

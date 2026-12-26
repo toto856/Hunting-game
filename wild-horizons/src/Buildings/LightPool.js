@@ -39,7 +39,7 @@ export class LightPool {
     }
     this.local = local;
     // Adaptation de l'œil : près d'une lumière artificielle, l'exposition de nuit redescend.
-    if (game.env) game.env.artificial = damp(game.env.artificial || 0, Math.min(1, local / 1.4), 2.5, rdt);
+    if (game.env) game.env.artificial = damp(game.env.artificial || 0, Math.min(1, local / 1.4 + (game.env.lampAdapt || 0) + (game.env.headAdapt || 0)), 2.5, rdt);
     const order = this.sources.filter((s) => s._w > 0).sort((a, b) => b._w - a._w);
     for (let i = 0; i < this.pool.length; i++) {
       const l = this.pool[i], s = order[i];

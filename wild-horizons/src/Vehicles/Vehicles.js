@@ -281,7 +281,7 @@ class Vehicle {
         if (vn < 0) {
           this.vel.x -= nx * vn * 1.12; this.vel.z -= nz * vn * 1.12;
           if (lz !== 0) this.yaw += clamp((nx * cy - nz * sy) * Math.sign(lz) * -vn * 0.012, -0.05, 0.05);
-          if (-vn > 2.2) { this.damage = clamp(this.damage + (-vn - 2.2) * 0.012, 0, 1); game.events.emit('vehicle:crash', { vehicle: this, speed: -vn }); }
+          if (-vn > 2.2) { if (game.config.gameplay.wear !== false) this.damage = clamp(this.damage + (-vn - 2.2) * 0.012, 0, 1); game.events.emit('vehicle:crash', { vehicle: this, speed: -vn }); }
         }
       }
       const lim = w.half - 8;
@@ -304,7 +304,7 @@ class Vehicle {
     // Grandeurs dérivées, consommation, température, salissure.
     this.speed = vf; this.speedKmh = Math.abs(vf) * 3.6; this.odo += Math.abs(vf) * h / 1000; this.spin += vf * h / d.wheelRadius;
     if (this.engineOn) {
-      this.fuel -= (d.fuelIdle + d.fuelLoad * accel * this.rpm / 4000) / 3600 * h * d.fuelScale;
+      if (game.config.gameplay.fuel !== false) this.fuel -= (d.fuelIdle + d.fuelLoad * accel * this.rpm / 4000) / 3600 * h * d.fuelScale;
       this.temp = damp(this.temp, 0.48 + accel * 0.14 + this.damage * 0.25, 0.012, h);
       if (this.fuel <= 0) { this.fuel = 0; this.stopEngine('fuel'); if (driven) game.events.emit('hud:toast', { text: 'Le moteur cale : le réservoir est vide.', title: 'Panne sèche', kind: 'warn' }); }
       if (this.depth > 0.95) { this.stopEngine('water'); if (driven) game.events.emit('hud:toast', { text: 'Le moteur a pris l’eau et s’est arrêté.', kind: 'warn' }); }
@@ -375,7 +375,7 @@ class Vehicle {
     const dome = this.isOpen('door_fl') || this.isOpen('door_fr') || this.parts.door_fl.t > 0.02;
     lamp('light_dome', dome ? 2.2 : 0);
     const night = 1 - smoothstep(0.0, 0.25, env.sunDir ? env.sunDir.y : 1);
-    this.spot.intensity = damp(this.spot.intensity, L.head === 2 ? 2100 : L.head === 1 ? 950 : 0, 12, dt) ;
+    this.spot.intensity = damp(this.spot.intensity, L.head === 2 ? 230 : L.head === 1 ? 100 : 0, 12, dt);
     this.spot.angle = L.head === 2 ? 0.52 : 0.66; this.spot.target.position.y = L.head === 2 ? 0.55 : 0.05;
     this.toWorld(0, 0.95, -2.9, this.rearPos); this.toWorld(0, 1.5, -0.05, this.domePos);
     if (this.rearSrc) { this.rearSrc.on = tail > 0 || this.braking; this.rearSrc.intensity = this.braking ? 5 : 1.3; this.domeSrc.on = dome; }
@@ -418,7 +418,7 @@ export class Vehicles {
   _place(v) {
     const b = this.game.buildings, sp = b && b.spawn ? b.spawn('pickup') : null;
     if (sp) v.teleport(sp.pos.x, sp.pos.z, sp.yaw + Math.PI);
-    else { const pad = this.world.padById ? this.world.padById('house') : null; const p = this.game.player.pos; v.teleport(pad ? pad.x - 22 : p.x + 6, pad ? pad.z + 6 : p.z + 4, 0); }
+    else { const pad = this.world.padById ? this.world.padById.house : null; const p = this.game.player.pos; v.teleport(pad ? pad.x - 22 : p.x + 6, pad ? pad.z + 6 : p.z + 4, 0); }
   }
   _reset(v) {
     const d = v.def;
@@ -519,6 +519,8 @@ export class Vehicles {
 
   update(dt, rdt) {
     const game = this.game, input = game.input, v = this.current;
+    // Phares allumés : l'œil s'adapte (l'exposition de nuit redescend), au volant comme à côté du véhicule.
+    if (game.env) { let adapt = 0; for (const o of this.list) if (o.lights.head > 0) adapt = Math.max(adapt, o === v ? 1 : clamp(1.2 - o.pos.distanceTo(game.player.pos) / 22, 0, 0.7)); game.env.headAdapt = adapt; }
     if (this._pendingEnter) { const pv = this.byId(this._pendingEnter); this._pendingEnter = null; if (pv && game.state === 'playing') { this.enter(pv); this.blend = 1; pv.parts.door_fl.timer = 0; pv.setPart('door_fl', false, true); } }
     if (v) {
       if (game.controlling) {

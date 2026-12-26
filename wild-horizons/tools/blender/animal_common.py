@@ -1675,9 +1675,10 @@ def pbr_material(name, base, normal, orm, sheen=0.0, sheen_tint=(1, 1, 1), sheen
     grp.node_tree = gltf_output_group()
     nt.links.new(sep.outputs['Red'], grp.inputs['Occlusion'])
     if sheen > 0:
-        b.inputs['Sheen Weight'].default_value = sheen
+        # glTF only carries the sheen colour: the weight is folded into the tint so that the export matches the render
+        b.inputs['Sheen Weight'].default_value = 1.0
         b.inputs['Sheen Roughness'].default_value = sheen_rough
-        b.inputs['Sheen Tint'].default_value = (*sheen_tint, 1)
+        b.inputs['Sheen Tint'].default_value = (sheen_tint[0] * sheen, sheen_tint[1] * sheen, sheen_tint[2] * sheen, 1)
     return m
 
 

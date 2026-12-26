@@ -19,20 +19,19 @@ export function defaultBindings(layout = 'azerty') {
     },
     foot: {
       forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'],
-      run: ['ShiftLeft'], crouch: ['ControlLeft', 'KeyC'], prone: ['KeyZ'], jump: ['Space'], freelook: ['AltLeft'],
-      interact: ['KeyE'], secondary: ['KeyF'], camera: ['KeyV'], skills: ['KeyK'],
+      run: ['ShiftLeft'], crouch: ['ControlLeft', 'KeyC'], prone: ['KeyZ'], jump: ['Space'],
+      interact: ['KeyE'], secondary: ['KeyF'], camera: ['KeyV'],
       binoculars: ['KeyB'], lamp: ['KeyL'], reload: ['KeyR'], fire: ['Mouse0'], aim: ['Mouse2'],
-      slot1: ['Digit1'], slot2: ['Digit2'], slot3: ['Digit3'], slot4: ['Digit4'], slot5: ['Digit5'],
-      slot6: ['Digit6'], slot7: ['Digit7'], slot8: ['Digit8'], slot9: ['Digit9'],
+      slot1: ['Digit1'], slot2: ['Digit2'], slot3: ['Digit3'], slot4: ['Digit4'],
       dogCome: ['KeyG'], dogMenu: ['KeyT'],
     },
     vehicle: {
       throttle: ['KeyW', 'ArrowUp'], brake: ['KeyS', 'ArrowDown'], steerLeft: ['KeyA', 'ArrowLeft'], steerRight: ['KeyD', 'ArrowRight'],
       interact: ['KeyE'], engine: ['KeyI'], horn: ['KeyH'], headlights: ['KeyL'], wipers: ['KeyK'],
       blinkLeft: ['KeyQ'], blinkRight: ['KeyR'], hazards: ['KeyX'], handbrake: ['Space'], camera: ['KeyC', 'KeyV'],
-      awd: ['KeyG'], trailer: ['KeyT'], freelook: ['AltLeft'], radio: ['KeyF'], gearUp: ['ShiftLeft'], gearDown: ['ControlLeft'],
+      awd: ['KeyG'], radio: ['KeyF'],
     },
-    ui: { confirm: ['Enter'], back: ['Backspace'] },
+    ui: { back: ['Backspace'] },
   };
 }
 
@@ -85,7 +84,7 @@ export class Input {
     if (forced) this._layoutForced = true;
     const custom = this._custom || {};
     this.bindings = defaultBindings(layout);
-    for (const ctx of Object.keys(custom)) for (const act of Object.keys(custom[ctx])) this.bindings[ctx][act] = custom[ctx][act];
+    for (const ctx of Object.keys(custom)) for (const act of Object.keys(custom[ctx])) if (this.bindings[ctx] && act in this.bindings[ctx]) this.bindings[ctx][act] = custom[ctx][act];
     this.events.emit('input:layout', layout);
   }
 
