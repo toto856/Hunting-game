@@ -1,0 +1,34 @@
+{
+ "source": "polyhaven:grass_medium_01",
+ "license": "CC0",
+ "triangles": 24730,
+ "size": [
+  5.605,
+  0.343,
+  0.327
+ ],
+ "min": [
+  -2.553,
+  -0.026,
+  -0.158
+ ],
+ "nodes": [
+  "grass_medium_01_small_a_LOD0",
+  "grass_medium_01_large_b_LOD0",
+  "grass_medium_01_mid_b_LOD0",
+  "grass_medium_01_tall_b_LOD0",
+  "grass_medium_01_tall_a_LOD0",
+  "grass_medium_01_tall_c_LOD0",
+  "grass_medium_01_small_b_LOD0",
+  "grass_medium_01_mid_c_LOD0",
+  "grass_medium_01_mid_a_LOD0",
+  "grass_medium_01_large_a_LOD0",
+  "grass_medium_01_large_c_LOD0",
+  "grass_medium_01_tiny_c_LOD0",
+  "grass_medium_01_tiny_a_LOD0",
+  "grass_medium_01_tiny_b_LOD0",
+  "grass_medium_01_tiny_d_LOD0",
+  "grass_medium_01_tiny_e_LOD0",
+  "grass_medium_01_tiny_f_LOD0"
+ ]
+}

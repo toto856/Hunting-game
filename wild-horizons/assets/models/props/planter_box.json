@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:planter_box_01",
+ "license": "CC0",
+ "triangles": 2499,
+ "size": [
+  0.913,
+  0.425,
+  0.413
+ ],
+ "min": [
+  -0.457,
+  0,
+  -0.207
+ ],
+ "nodes": [
+  "planter_box_01"
+ ]
+}

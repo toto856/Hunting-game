@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:cross_pein_hammer",
+ "license": "CC0",
+ "triangles": 1500,
+ "size": [
+  0.099,
+  0.3,
+  0.024
+ ],
+ "min": [
+  -0.044,
+  -0.123,
+  -0.01
+ ],
+ "nodes": [
+  "cross_pein_hammer"
+ ]
+}

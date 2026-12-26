@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:painted_wooden_bench",
+ "license": "CC0",
+ "triangles": 630,
+ "size": [
+  1.165,
+  0.889,
+  0.496
+ ],
+ "min": [
+  -0.576,
+  -0.001,
+  -0.254
+ ],
+ "nodes": [
+  "painted_wooden_bench"
+ ]
+}

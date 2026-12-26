@@ -1,0 +1,24 @@
+{
+ "source": "polyhaven:metal_tool_chest",
+ "license": "CC0",
+ "triangles": 3315,
+ "size": [
+  0.685,
+  0.652,
+  0.407
+ ],
+ "min": [
+  -0.369,
+  0.001,
+  -0.197
+ ],
+ "nodes": [
+  "metal_tool_chest_chest",
+  "metal_tool_chest_hinge_chest",
+  "metal_tool_chest_lid",
+  "metal_tool_chest_handle_left",
+  "metal_tool_chest_lock",
+  "metal_tool_chest_hinge_lid",
+  "metal_tool_chest_handle_right"
+ ]
+}

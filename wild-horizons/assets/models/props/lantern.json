@@ -1,0 +1,19 @@
+{
+ "source": "polyhaven:Lantern_01",
+ "license": "CC0",
+ "triangles": 2512,
+ "size": [
+  0.121,
+  0.294,
+  0.096
+ ],
+ "min": [
+  -0.061,
+  0,
+  -0.048
+ ],
+ "nodes": [
+  "Lantern_01",
+  "Lantern_01_glass"
+ ]
+}

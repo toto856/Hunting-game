@@ -1,0 +1,20 @@
+{
+ "source": "polyhaven:outdoor_table_chair_set_01",
+ "license": "CC0",
+ "triangles": 5078,
+ "size": [
+  0.74,
+  0.851,
+  1.695
+ ],
+ "min": [
+  -0.426,
+  -0.004,
+  -0.801
+ ],
+ "nodes": [
+  "outdoor_table_chair_set_01_chair_01",
+  "outdoor_table_chair_set_01_table",
+  "outdoor_table_chair_set_01_chair_02"
+ ]
+}

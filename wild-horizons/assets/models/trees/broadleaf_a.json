@@ -1,0 +1,17 @@
+{
+ "species": "broadleaf_a",
+ "source": "polyhaven:island_tree_01",
+ "license": "CC0",
+ "variants": [
+  {
+   "name": "v0",
+   "height": 5.01,
+   "radius": 2.27,
+   "lods": {
+    "lod0": 7013,
+    "lod1": 1877,
+    "lod2": 291
+   }
+  }
+ ]
+}

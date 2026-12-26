@@ -1,0 +1,23 @@
+{
+ "source": "polyhaven:metal_toolbox",
+ "license": "CC0",
+ "triangles": 2976,
+ "size": [
+  0.4,
+  0.305,
+  0.27
+ ],
+ "min": [
+  -0.2,
+  0,
+  -0.156
+ ],
+ "nodes": [
+  "metal_toolbox",
+  "metal_toolbox_tray",
+  "metal_toolbox_handle",
+  "metal_toolbox_handle_latch_l",
+  "metal_toolbox_handle_latch_r",
+  ""
+ ]
+}

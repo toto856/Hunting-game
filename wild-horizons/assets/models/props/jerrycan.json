@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:metal_jerrycan",
+ "license": "CC0",
+ "triangles": 2499,
+ "size": [
+  0.35,
+  0.455,
+  0.172
+ ],
+ "min": [
+  -0.17,
+  0,
+  -0.089
+ ],
+ "nodes": [
+  "metal_jerrycan"
+ ]
+}

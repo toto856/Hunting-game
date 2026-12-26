@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:shrub_01",
+ "license": "CC0",
+ "triangles": 2993,
+ "size": [
+  2.586,
+  0.396,
+  0.218
+ ],
+ "min": [
+  -1.854,
+  -0.009,
+  -0.113
+ ],
+ "nodes": [
+  "shrub_01_a"
+ ]
+}

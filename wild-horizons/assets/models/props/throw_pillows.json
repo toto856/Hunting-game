@@ -1,0 +1,19 @@
+{
+ "source": "polyhaven:throw_pillows_01",
+ "license": "CC0",
+ "triangles": 1998,
+ "size": [
+  0.94,
+  0.45,
+  0.45
+ ],
+ "min": [
+  -0.464,
+  -0.002,
+  -0.176
+ ],
+ "nodes": [
+  "throw_pillows_01_pillow02",
+  "throw_pillows_01_pillow01"
+ ]
+}

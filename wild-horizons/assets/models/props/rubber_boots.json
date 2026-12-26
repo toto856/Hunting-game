@@ -1,0 +1,21 @@
+{
+ "source": "polyhaven:rubber_boots",
+ "license": "CC0",
+ "triangles": 3000,
+ "size": [
+  0.89,
+  0.372,
+  0.266
+ ],
+ "min": [
+  -0.445,
+  0,
+  -0.133
+ ],
+ "nodes": [
+  "rubber_boots_l",
+  "rubber_boots_r",
+  "rubber_boots_dirty_l",
+  "rubber_boots_dirt_r"
+ ]
+}

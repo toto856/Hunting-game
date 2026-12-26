@@ -1,0 +1,22 @@
+{
+ "source": "polyhaven:ammo_box",
+ "license": "CC0",
+ "triangles": 1510,
+ "size": [
+  0.086,
+  0.177,
+  0.258
+ ],
+ "min": [
+  -0.043,
+  0,
+  -0.128
+ ],
+ "nodes": [
+  "ammo_box_handle_ring_b",
+  "ammo_box",
+  "ammo_box_handle_ring_a",
+  "ammo_box_latch",
+  "ammo_box_handle"
+ ]
+}
