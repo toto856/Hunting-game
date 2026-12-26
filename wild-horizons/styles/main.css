@@ -99,3 +99,13 @@ h3.section:first-child { margin-top: 0; }
 .overlay-clear { background: none; }
 .panels { position: absolute; inset: 0; }
 .panels > .overlay { z-index: 20; }
+
+/* Véhicule */
+.veh-hud { position: absolute; right: 22px; bottom: 20px; text-align: right; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
+.veh-row { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; }
+.veh-speed { font-size: 44px; font-weight: 300; letter-spacing: 0.02em; line-height: 1; min-width: 1.6em; }
+.veh-unit { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper-dim); }
+.veh-gear { font-size: 18px; font-weight: 600; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--ink); min-width: 1.6em; text-align: center; }
+.veh-hud .gauge { margin: 8px 0 6px auto; }
+.veh-hud .gauge-fill.low { background: var(--orange); }
+.veh-icons { font-size: 10px; letter-spacing: 0.16em; color: var(--paper-dim); min-height: 1.3em; }
