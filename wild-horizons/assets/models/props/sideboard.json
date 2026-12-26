@@ -1,0 +1,23 @@
+{
+ "source": "polyhaven:WoodenTable_03",
+ "license": "CC0",
+ "triangles": 2298,
+ "size": [
+  1.327,
+  0.83,
+  0.575
+ ],
+ "min": [
+  -0.659,
+  0,
+  -0.281
+ ],
+ "nodes": [
+  "WoodenTable_03_drawer02",
+  "WoodenTable_03_door",
+  "WoodenTable_03_body",
+  "WoodenTable_03_drawer04",
+  "WoodenTable_03_drawer03",
+  "WoodenTable_03_drawer01"
+ ]
+}

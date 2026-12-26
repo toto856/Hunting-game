@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:life_jacket",
+ "license": "CC0",
+ "triangles": 3000,
+ "size": [
+  0.695,
+  0.992,
+  0.183
+ ],
+ "min": [
+  -0.354,
+  -0.463,
+  -0.088
+ ],
+ "nodes": [
+  "life_jacket"
+ ]
+}

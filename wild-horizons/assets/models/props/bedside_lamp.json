@@ -1,0 +1,20 @@
+{
+ "source": "polyhaven:industrial_pipe_lamp",
+ "license": "CC0",
+ "triangles": 2476,
+ "size": [
+  0.183,
+  0.364,
+  0.262
+ ],
+ "min": [
+  -0.091,
+  0,
+  -0.127
+ ],
+ "nodes": [
+  "industrial_pipe_lamp",
+  "industrial_pipe_lamp_bulb",
+  "industrial_pipe_lamp_switch"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:stone_fire_pit",
+ "license": "CC0",
+ "triangles": 3000,
+ "size": [
+  1.448,
+  0.388,
+  1.433
+ ],
+ "min": [
+  -0.736,
+  -0.193,
+  -0.715
+ ],
+ "nodes": [
+  "stone_fire_pit"
+ ]
+}

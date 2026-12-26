@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:croissant",
+ "license": "CC0",
+ "triangles": 1500,
+ "size": [
+  0.2,
+  0.062,
+  0.076
+ ],
+ "min": [
+  -0.102,
+  -0.001,
+  -0.032
+ ],
+ "nodes": [
+  "croissant"
+ ]
+}

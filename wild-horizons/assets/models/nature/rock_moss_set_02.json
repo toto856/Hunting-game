@@ -1,0 +1,24 @@
+{
+ "source": "polyhaven:rock_moss_set_02",
+ "license": "CC0",
+ "triangles": 5990,
+ "size": [
+  8.276,
+  1.356,
+  3.41
+ ],
+ "min": [
+  -3.809,
+  -0.305,
+  -1.914
+ ],
+ "nodes": [
+  "rock_moss_set_02_rock08",
+  "rock_moss_set_02_rock09",
+  "rock_moss_set_02_rock12",
+  "rock_moss_set_02_rock13",
+  "rock_moss_set_02_rock10",
+  "rock_moss_set_02_rock11",
+  "rock_moss_set_02_rock07"
+ ]
+}

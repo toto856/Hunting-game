@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:mid_century_lounge_chair",
+ "license": "CC0",
+ "triangles": 4000,
+ "size": [
+  1.009,
+  1.169,
+  1.19
+ ],
+ "min": [
+  -0.504,
+  0,
+  -0.661
+ ],
+ "nodes": [
+  "mid_century_lounge_chair"
+ ]
+}

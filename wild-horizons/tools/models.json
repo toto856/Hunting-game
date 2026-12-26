@@ -1,0 +1,15 @@
+[
+  { "id": "boulder_01", "out": "nature/boulder_01", "tris": 2400, "tex": 1024 },
+  { "id": "rock_moss_set_01", "out": "nature/rock_moss_set_01", "tris": 6000, "tex": 1024 },
+  { "id": "rock_moss_set_02", "out": "nature/rock_moss_set_02", "tris": 6000, "tex": 1024 },
+  { "id": "tree_stump_01", "out": "nature/tree_stump_01", "tris": 1800, "tex": 1024 },
+  { "id": "tree_stump_02", "out": "nature/tree_stump_02", "tris": 1800, "tex": 1024 },
+  { "id": "dead_quiver_branch_01", "out": "nature/dead_branch_01", "tris": 1500, "tex": 512 },
+  { "id": "dry_branches_medium_01", "out": "nature/dry_branches_01", "tris": 2500, "tex": 512 },
+  { "id": "fern_02", "out": "nature/fern_02", "tris": 2200, "tex": 1024 },
+  { "id": "grass_medium_01", "out": "nature/grass_medium_01", "tris": 0, "tex": 1024 },
+  { "id": "shrub_01", "out": "nature/shrub_01", "tris": 3000, "tex": 1024 },
+  { "id": "shrub_03", "out": "nature/shrub_03", "tris": 3000, "tex": 1024 },
+  { "id": "nettle_plant", "out": "nature/nettle_plant", "tris": 1400, "tex": 512 },
+  { "id": "dandelion_01", "out": "nature/dandelion_01", "tris": 900, "tex": 512 }
+]

@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:Rockingchair_01",
+ "license": "CC0",
+ "triangles": 4000,
+ "size": [
+  0.708,
+  0.995,
+  0.834
+ ],
+ "min": [
+  -0.354,
+  0.102,
+  -0.354
+ ],
+ "nodes": [
+  "Rockingchair_01"
+ ]
+}

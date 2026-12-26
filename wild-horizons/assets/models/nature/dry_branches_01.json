@@ -1,0 +1,20 @@
+{
+ "source": "polyhaven:dry_branches_medium_01",
+ "license": "CC0",
+ "triangles": 2843,
+ "size": [
+  1.056,
+  0.34,
+  1.296
+ ],
+ "min": [
+  -0.546,
+  -0.016,
+  -0.69
+ ],
+ "nodes": [
+  "dry_branches_medium_01_c",
+  "dry_branches_medium_01_b",
+  "dry_branches_medium_01_a"
+ ]
+}

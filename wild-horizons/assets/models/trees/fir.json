@@ -1,0 +1,37 @@
+{
+ "species": "fir",
+ "source": "polyhaven:fir_tree_01",
+ "license": "CC0",
+ "variants": [
+  {
+   "name": "v0",
+   "height": 18.84,
+   "radius": 2.97,
+   "lods": {
+    "lod0": 8849,
+    "lod1": 2187,
+    "lod2": 487
+   }
+  },
+  {
+   "name": "v1",
+   "height": 13.97,
+   "radius": 2.85,
+   "lods": {
+    "lod0": 8833,
+    "lod1": 2219,
+    "lod2": 479
+   }
+  },
+  {
+   "name": "v2",
+   "height": 14.43,
+   "radius": 2.94,
+   "lods": {
+    "lod0": 8778,
+    "lod1": 2162,
+    "lod2": 477
+   }
+  }
+ ]
+}

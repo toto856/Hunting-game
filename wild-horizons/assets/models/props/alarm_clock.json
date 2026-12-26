@@ -1,0 +1,21 @@
+{
+ "source": "polyhaven:alarm_clock_01",
+ "license": "CC0",
+ "triangles": 2016,
+ "size": [
+  0.131,
+  0.174,
+  0.066
+ ],
+ "min": [
+  -0.066,
+  -0.001,
+  -0.024
+ ],
+ "nodes": [
+  "alarm_clock_01",
+  "houd_hand",
+  "minute_hand",
+  "second_hand"
+ ]
+}

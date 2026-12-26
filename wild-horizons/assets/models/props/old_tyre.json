@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:old_tyre",
+ "license": "CC0",
+ "triangles": 2000,
+ "size": [
+  0.6,
+  0.6,
+  0.165
+ ],
+ "min": [
+  -0.3,
+  -0.3,
+  -0.083
+ ],
+ "nodes": [
+  "old_tyre"
+ ]
+}

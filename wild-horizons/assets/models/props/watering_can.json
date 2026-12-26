@@ -1,0 +1,18 @@
+{
+ "source": "polyhaven:watering_can_metal_01",
+ "license": "CC0",
+ "triangles": 2499,
+ "size": [
+  0.191,
+  0.197,
+  0.452
+ ],
+ "min": [
+  -0.095,
+  -0.001,
+  -0.175
+ ],
+ "nodes": [
+  "watering_can_metal_01"
+ ]
+}

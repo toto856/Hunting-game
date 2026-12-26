@@ -1,0 +1,17 @@
+{
+ "species": "broadleaf_b",
+ "source": "polyhaven:tree_small_02",
+ "license": "CC0",
+ "variants": [
+  {
+   "name": "v0",
+   "height": 4.53,
+   "radius": 2.07,
+   "lods": {
+    "lod0": 6039,
+    "lod1": 1472,
+    "lod2": 334
+   }
+  }
+ ]
+}
