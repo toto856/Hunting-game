@@ -76,8 +76,8 @@ class Vehicle {
       let m = cache.get(key); if (m) return m;
       if (src.name === 'paint') {
         // Peinture métallisée sous vernis : la base accroche la lumière, le vernis renvoie le ciel.
-        m = new THREE.MeshPhysicalMaterial({ color: src.color, metalness: 0.3, roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.06, vertexColors: src.vertexColors, side: src.side });
-        m.envMapIntensity = 1.0; this.mats.paint = m;
+        m = new THREE.MeshPhysicalMaterial({ color: src.color, metalness: 0.35, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.045, vertexColors: src.vertexColors, side: src.side });
+        m.envMapIntensity = 1.2; this.mats.paint = m;
       } else m = src.clone();
       m.name = src.name; cache.set(key, m);
       if (src.name in DIRTY) dirty(m, DIRTY[src.name]);
@@ -382,7 +382,7 @@ class Vehicle {
     const head = L.head === 2 ? 9 : L.head === 1 ? 4.5 : 0, tail = L.head ? 1.1 : 0;
     lamp('light_head_l', head); lamp('light_head_r', head);
     lamp('light_tail_l', tail * 1.6); lamp('light_tail_r', tail * 1.6);
-    const brakeI = this.braking ? 6 : tail * 0.5; lamp('light_brake_l', brakeI); lamp('light_brake_r', brakeI);
+    const brakeI = this.braking ? 6 : tail * 0.5; lamp('light_brake_l', brakeI); lamp('light_brake_r', brakeI); lamp('light_brake_c', this.braking ? 6 : 0);
     const rev = this.reversing && this.engineOn ? 3.5 : 0; lamp('light_reverse_l', rev); lamp('light_reverse_r', rev);
     const bl = this.blinkOn && (L.hazards || L.blinkL) ? 5 : 0, br = this.blinkOn && (L.hazards || L.blinkR) ? 5 : 0;
     lamp('light_blink_fl', bl); lamp('light_blink_rl', bl); lamp('light_blink_fr', br); lamp('light_blink_rr', br);

@@ -44,7 +44,11 @@ en ligne de commande (`tools/blender/`), les textures viennent de Poly Haven (CC
 
 | Élément | État |
 |---|---|
-| Carrosserie, habitacle, benne, moteur sous le capot (modèle Blender, 28 700 triangles) | Fait |
+| Carrosserie, habitacle, benne, moteur sous le capot (modèles Blender, 64 000 à 71 000 triangles par véhicule) | Fait |
+| Optiques en profondeur (couronne, parabole, ampoule, glace), feux arrière striés, troisième feu stop | Fait |
+| Joints de vitres, gouttières, grille d'auvent, nervures de capot, baguettes, coiffes de ridelles | Fait |
+| Lettrages en relief : nom du modèle sur les ailes et le hayon, marquage des flancs de pneus | Fait |
+| Textures peintes à la main sur la carrosserie (salissures fines, micro-rayures) | Absent : matériaux unis, occlusion cuite par sommet |
 | Portières, capot, hayon animés | Fait, non vérifié à l'image en jeu |
 | Conduite : moteur, boîte automatique, propulsion ou 4 roues motrices, suspension, adhérence par surface, collisions | Fait |
 | Volant animé, tableau de bord à aiguilles, témoins, compteur kilométrique | Fait |
@@ -131,7 +135,7 @@ Un scénario complet tourne sans erreur dans le navigateur de test (`tools/shot.
 - **Sauvegarde** : écriture puis relecture de l'état complet.
 
 - **Paramètres en jeu** : la touche O ouvre les paramètres sans passer par le menu de pause et Retour ramène à la partie ; F6 passe d'un mode graphique au suivant (Performance, Équilibré, Haute qualité, Ultra réaliste), appliqué tout de suite. Les deux touches se réaffectent dans Paramètres → Commandes.
-- **Véhicules** : les trois modèles se chargent et s'affichent sans erreur après l'ajout des jeux de portières et de capot, des répétiteurs, des monogrammes et des poignées arrière (relu à l'image, à l'arrêt).
+- **Véhicules** : les trois modèles se chargent et s'affichent sans erreur ; portières, capots et hayons s'ouvrent jusqu'au bout (l'abattant du pick-up passe entre les feux, qui restent sur les ailes) ; feux, stops et troisième feu stop s'allument ; montée à bord et vue du poste de conduite relues à l'image (planche de bord, aérateurs, compteurs, plus de jour sur le moteur au pied du pare-brise). Non relu : conduite prolongée, salissure et dégâts sur les nouvelles pièces.
 
 Ce que ces essais ne disent pas : le ressenti des commandes à la main, la fluidité sur une vraie carte graphique, le rendu sonore.
 

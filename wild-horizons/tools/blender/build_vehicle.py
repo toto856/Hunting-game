@@ -28,12 +28,12 @@ BASE = dict(taper_n=0.05, taper_t=0.03, rn=0.17, rt=0.10, rz=0.10, lift_n=0.12, 
             tuck=0.05, shoulder_in=0.012, crease=0.006, flare=0.03, flare_w=0.085, rs=0.05, bow=0.05, crown_h=0.012, crown_r=0.022,
             n_hood=3.4, n_cab=7.5, tum=0.1, clad_rows=0, privacy=False, spare=False, rails=False, steps=False, bar=False,
             pillars=[], solid=[], seats_rear=False, flare_mat='trim_black', bumper_mat='trim_black', grille='bars', lamps='rect', rim='six',
-            rim_r=0.225, paint='#2a3f31', vinyl='#6d4f36', vinyl_dark='#3f2d20')
+            rim_r=0.225, paint='#2a3f31', vinyl='#6d4f36', vinyl_dark='#3f2d20', tyre_text='#0e0e0e', tyre='TRAILGRIP H/T', tyre_size='265/65 R17', rub=False)
 SPECS = {
     'pickup': dict(label='Pick-up Timberline', kind='pickup', WB=1.65, TRACK=0.83, WR=0.39, WW=0.27, ARCH=0.50, NOSE=2.58, TAIL=-2.72,
                    COWL=0.98, ROOF_F=0.40, ROOF_R=-0.50, CAB_R=-0.585, ROCK=0.44, BELT=1.12, SH_N=1.07, HOOD=1.17, HOOD_N=1.12, ROOF=1.84, W=0.975,
                    DOOR_F=0.90, DOOR_R=-0.28, DRV=0.42, BED_F=-0.66, BED_Z=0.70, pillars=[(-0.38, -0.28)], solid=[(-0.585, -0.38)],
-                   bumper_mat='chrome', grille='bars', lamps='rect', rim='six', steps=True, bar=True, paint='#27402f', plate='BPV 483'),
+                   bumper_mat='chrome', grille='bars', lamps='rect', rim='six', steps=True, bar=True, paint='#27402f', plate='BPV 483', tyre_text='#d8d5ca', tyre='TRAILGRIP A/T', tyre_size='LT265/75 R16', rub=True),
     'warden': dict(label='4×4 Warden', kind='suv', WB=1.40, TRACK=0.82, WR=0.40, WW=0.275, ARCH=0.51, NOSE=2.30, TAIL=-2.40,
                    COWL=0.80, ROOF_F=0.22, ROOF_R=-2.08, CAB_R=-2.30, ROCK=0.45, BELT=1.14, SH_N=1.10, HOOD=1.20, HOOD_N=1.15, ROOF=1.88, W=0.965,
                    DOOR_F=0.72, DOOR_R=-0.38, DRV=0.41, pillars=[(-0.48, -0.38), (-1.36, -1.27)], solid=[(-2.40, -1.96)], n_hood=3.6, n_cab=8.0, tum=0.1,
@@ -43,7 +43,7 @@ SPECS = {
                    COWL=0.62, ROOF_F=0.16, ROOF_R=-1.66, CAB_R=-1.82, ROCK=0.41, BELT=1.05, SH_N=1.02, HOOD=1.10, HOOD_N=1.07, ROOF=1.74, W=0.85,
                    DOOR_F=0.56, DOOR_R=-0.52, DRV=0.36, pillars=[(-0.62, -0.52)], solid=[(-1.90, -1.56)], n_hood=4.4, n_cab=9.0, tum=0.075, rn=0.13, rt=0.08,
                    flare=0.045, clad_rows=2, spare=True, rails=True, seats_rear=True, grille='mesh', lamps='round', rim='steel', rim_r=0.205,
-                   paint='#b9a472', vinyl='#3a3a38', vinyl_dark='#232322', taper_n=0.03, bow=0.035, plate='BPV 259'),
+                   paint='#b9a472', vinyl='#3a3a38', vinyl_dark='#232322', taper_n=0.03, bow=0.035, plate='BPV 259', tyre='TRAILGRIP M/T', tyre_size='215/80 R15'),
 }
 class Spec:
     def __init__(s, name):
@@ -175,11 +175,11 @@ def mat(name, color, rough=0.6, metal=0.0, alpha=1.0, emit=None, double=True, co
 def materials():
     mat('paint', S.paint, 0.36, 0.45, coat=1.0)
     mat('paint_bed', '#101112', 0.9); mat('underbody', '#0c0d0e', 0.88); mat('trim_black', '#0d0d0e', 0.62)
-    mat('chrome', '#eef1f3', 0.06, 1.0); mat('alloy', '#b9bcc0', 0.3, 0.9); mat('disc', '#7d8085', 0.38, 1.0); mat('caliper', '#a3241a', 0.45, 0.2)
-    mat('rubber', '#0b0b0b', 0.9); mat('engine', '#3a4750', 0.55, 0.4); mat('gap', '#050506', 0.95); mat('lens_amber', '#c26a16', 0.18)
+    mat('chrome', '#eef1f3', 0.06, 1.0); mat('alloy', '#b9bcc0', 0.3, 0.9); mat('disc', '#7d8085', 0.38, 1.0); mat('caliper', '#55575b', 0.5, 0.7)
+    mat('rubber', '#0b0b0b', 0.9); mat('engine', '#3a4750', 0.55, 0.4); mat('gap', '#050506', 0.95); mat('lens_amber', '#c26a16', 0.18); mat('tyre_text', S.tyre_text, 0.82)
     mat('glass', '#9fb5ad', 0.03, 0.0, alpha=0.24); mat('glass_dark', '#27302e', 0.03, 0.0, alpha=0.62); mat('mirror', '#f0f2f2', 0.03, 1.0, double=False)
     mat('vinyl', S.vinyl, 0.58); mat('vinyl_dark', S.vinyl_dark, 0.62); mat('dash', '#222224', 0.7); mat('headliner', '#b7af9d', 0.92); mat('floor_mat', '#161514', 0.9)
-    mat('lamp_head', '#f4f1e4', 0.08, emit='#fff1d0', double=False); mat('lamp_tail', '#7a0f0c', 0.25, emit='#ff2a14', double=False)
+    mat('lamp_head', '#f1efe6', 0.14, 0.95, emit='#fff1d0', double=False); mat('lamp_tail', '#7a0f0c', 0.25, emit='#ff2a14', double=False)
     mat('lamp_brake', '#8c100c', 0.25, emit='#ff2010', double=False); mat('lamp_blink', '#b86a12', 0.25, emit='#ff9a1a', double=False)
     mat('lamp_reverse', '#e8e6de', 0.2, emit='#ffffff', double=False); mat('lamp_dome', '#efe7d2', 0.4, emit='#ffe2b0', double=False)
     mat('screen_gauges', '#101010', 0.35, emit='#ffffff', double=False); mat('screen_plate', '#e9e6d8', 0.5, double=False)
@@ -281,6 +281,34 @@ class Part:
         if parent is not None: o.parent = OBJS[parent]; o.matrix_parent_inverse = OBJS[parent].matrix_world.inverted(); o.matrix_world = Matrix.Translation(org) @ R
         for k, v in (extras or {}).items(): o[k] = v
         OBJS[s.name] = o; return o
+
+def revolve_f(pt, cx, cz, prof, m, n=24, hint=(0, -1, 0)):
+    """Révolution autour de l'axe longitudinal passant par (cx, cz). prof : [(f, rayon)]."""
+    rows = [[P(cx + r * math.cos(i * 2 * math.pi / n), f, cz + r * math.sin(i * 2 * math.pi / n)) for f, r in prof] for i in range(n + 1)]
+    return pt.loft(rows, m, hint)
+
+GLYPHS = {}
+def glyph(text, size, depth):
+    """Maillage d'un texte en relief (police intégrée de Blender), centré : x vers la droite, y vers le haut, z vers le lecteur."""
+    key = (text, round(size, 4), round(depth, 4))
+    if key in GLYPHS: return GLYPHS[key]
+    def raw(t):
+        cu = bpy.data.curves.new('txt', 'FONT'); cu.body = t; cu.size = size; cu.extrude = depth / 2; cu.resolution_u = 2; cu.space_character = 1.2; cu.space_word = 0.25
+        ob = bpy.data.objects.new('txt', cu); bpy.context.scene.collection.objects.link(ob); bpy.context.view_layer.update()
+        me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(ob); bpy.data.curves.remove(cu)
+        return me
+    me = raw(text)
+    if 'H' not in GLYPHS: ref = raw('H'); ys = [v.co.y for v in ref.vertices]; GLYPHS['H'] = (min(ys) + max(ys)) / 2; bpy.data.meshes.remove(ref)
+    xs = [v.co.x for v in me.vertices] or [0.0]; cx = (min(xs) + max(xs)) / 2; cy = GLYPHS['H']
+    for v in me.vertices: v.co.x -= cx; v.co.y -= cy
+    GLYPHS[key] = (me, max(xs) - min(xs)); return GLYPHS[key]
+
+def emboss(pt, text, size, origin, right, up, m, depth=0.005):
+    """Pose un texte en relief sur une pièce. right × up doit donner la normale sortante."""
+    me, width = glyph(text, size, depth); right, up = Vector(right).normalized(), Vector(up).normalized(); n = right.cross(up)
+    M = Matrix((right, up, n)).transposed().to_4x4(); M.translation = Vector(origin)
+    tmp = me.copy(); tmp.transform(M); before = set(pt.bm.faces); pt.bm.from_mesh(tmp); bpy.data.meshes.remove(tmp)
+    pt._own([f for f in pt.bm.faces if f not in before], m, False); return width
 
 def sphere(part, c, r, m, u=12, v=8):
     res = bmesh.ops.create_uvsphere(part.bm, u_segments=u, v_segments=v, radius=r, matrix=Matrix.Translation(c))
@@ -396,6 +424,13 @@ def lamp(name, m, lo, hi, bevel=0.008, parent=None):
     p = Part(name); p.box(lo, hi, m, bevel, 3); c = [(a + b) / 2 for a, b in zip(lo, hi)]
     p.finish(origin=tuple(c), parent=parent); LIGHTS.append(name)
 
+def headlamp(light, b, cx, cz, rad, f0, lip=0.015, lens=True):
+    """Optique en profondeur : couronne, parabole réfléchissante (allumée par le jeu), ampoule, glace bombée."""
+    revolve_f(b, cx, cz, [(f0 - 0.012, rad + lip + 0.002), (f0 + 0.040, rad + lip), (f0 + 0.047, rad + lip * 0.45), (f0 + 0.041, rad + 0.001), (f0 + 0.012, rad - 0.001)], 'chrome', 28)
+    revolve_f(light, cx, cz, [(f0 + 0.040, rad), (f0 + 0.027, rad * 0.9), (f0 + 0.017, rad * 0.7), (f0 + 0.010, rad * 0.4), (f0 + 0.007, 0.0)], 'lamp_head', 28)
+    light.cyl(P(cx, f0 + 0.007, cz), P(cx, f0 + 0.024, cz), 0.012, 'lamp_head', 10); sphere(light, P(cx, f0 + 0.026, cz), 0.013, 'lamp_head', 10, 6)
+    if lens: revolve_f(part('glass'), cx, cz, [(f0 + 0.041, rad + 0.001), (f0 + 0.047, rad * 0.84), (f0 + 0.051, rad * 0.5), (f0 + 0.052, 0.0)], 'glass', 28)
+
 def bumper(front):
     b = part('body'); sg = 1 if front else -1; E = S.NOSE if front else S.TAIL; r = S.rn if front else S.rt
     z0 = z_bot(E) - 0.03
@@ -413,10 +448,11 @@ def bumper(front):
     b.loft(rows, S.bumper_mat, (0, -sg, 0))
     # Protection basse et crochets.
     b.box((-0.42, E + sg * 0.03, z0 - 0.05), (0.42, E - sg * 0.16, z0 + 0.03), 'alloy', 0.02, 2, rot=Matrix.Rotation(sg * 0.35, 3, 'X'))
-    for x in (-0.3, 0.3): b.box((x - 0.022, E + sg * 0.075, z0 + 0.02), (x + 0.022, E + sg * 0.02, z0 + 0.075), 'caliper' if front else 'underbody', 0.008)
+    for x in (-0.3, 0.3): b.box((x - 0.022, E + sg * 0.075, z0 + 0.02), (x + 0.022, E + sg * 0.02, z0 + 0.075), 'underbody', 0.008)
     name = 'plate_front' if front else 'plate_rear'; p = Part(name); f = E + sg * 0.062; z = z0 + 0.118; w, h = 0.16, 0.058
     p.quad(P(-sg * w, f, z - h), P(sg * w, f, z - h), P(sg * w, f, z + h), P(-sg * w, f, z + h), 'screen_plate', (0, -sg, 0), uv=True)   # lu de l'extérieur : la gauche du lecteur est à -sg·x
     p.finish(origin=(0, f, z))
+    b.box((-w - 0.012, f - sg * 0.003, z - h - 0.011), (w + 0.012, f - sg * 0.014, z + h + 0.011), 'trim_black', 0.004)
     return z0 + 0.21
 
 def front_face(zb):
@@ -440,42 +476,43 @@ def front_face(zb):
     for s, sd in ((1, 'l'), (-1, 'r')):
         if S.lamps == 'round':
             c = (s * (xw - 0.125), N + 0.012, (z0 + zt) / 2 + 0.01); rad = 0.092
-            b.cyl(P(c[0], N - 0.02, c[2]), P(c[0], N + 0.016, c[2]), rad + 0.016, 'chrome', 28)
-            p = Part('light_head_' + sd); cc = P(*c); rows = []
-            for i in range(29):
-                a = i * 2 * math.pi / 28
-                rows.append([cc + Vector((math.cos(a) * r, -d, math.sin(a) * r)) for r, d in ((rad, 0.004), (rad * 0.93, 0.016), (rad * 0.62, 0.024), (0.0, 0.028))])
-            p.loft(rows, 'lamp_head', (0, -1, 0)); p.finish(origin=c); LIGHTS.append('light_head_' + sd)
+            b.cyl(P(c[0], N - 0.03, c[2]), P(c[0], N - 0.008, c[2]), rad + 0.016, 'trim_black', 28)
+            p = Part('light_head_' + sd); headlamp(p, b, c[0], c[2], rad, N - 0.004, 0.016)
+            p.finish(origin=c); LIGHTS.append('light_head_' + sd)
             lamp('light_blink_f' + sd, 'lamp_blink', (s * (xw - 0.20), N + 0.002, z0 - 0.002), (s * (xw - 0.05), N + 0.014, z0 + 0.04))
         else:
             x0, x1 = s * (gx + 0.035), s * (xw - 0.015); wide = S.lamps == 'wide'; zl = zt - (0.11 if wide else 0.16); zm = (zl + zt - 0.008) / 2
-            b.box((x0 - s * 0.012, N - 0.03, zl - 0.012), (x1 + s * 0.012, N + 0.006, zt + 0.004), 'chrome' if not wide else 'trim_black', 0.012)
-            b.box((x0, N - 0.02, zl), (x1, N + 0.008, zt - 0.008), 'trim_black', 0.01)
-            p = Part('light_head_' + sd); rad = (zt - 0.008 - zl) / 2 - 0.012
-            for u in ((0.27, 0.73) if not wide else (0.2, 0.5, 0.8)):
-                cx = lerp(x0, x1, u); b.cyl(P(cx, N + 0.002, zm), P(cx, N + 0.011, zm), rad + 0.009, 'chrome', 22)
-                rows = []
-                for k in range(23):
-                    a = k * 2 * math.pi / 22; rows.append([P(cx, N + 0.012, zm) + Vector((math.cos(a) * r_, -d_, math.sin(a) * r_)) for r_, d_ in ((rad, 0.0), (rad * 0.8, 0.006), (rad * 0.4, 0.01), (0.0, 0.011))])
-                p.loft(rows, 'lamp_head', (0, -1, 0))
+            fm_ = 'chrome' if not wide else 'trim_black'; ft = N + 0.052                         # cadre creux : l'optique est au fond
+            b.box((x0, N - 0.03, zl), (x1, N + 0.006, zt - 0.008), 'trim_black', 0.004)
+            b.box((x0 - s * 0.013, N - 0.03, zt - 0.008), (x1 + s * 0.013, ft, zt + 0.005), fm_, 0.005); b.box((x0 - s * 0.013, N - 0.03, zl - 0.013), (x1 + s * 0.013, ft, zl), fm_, 0.005)
+            b.box((x0 - s * 0.013, N - 0.03, zl), (x0, ft, zt - 0.008), fm_, 0.005); b.box((x1, N - 0.03, zl), (x1 + s * 0.013, ft, zt - 0.008), fm_, 0.005)
+            p = Part('light_head_' + sd); rad = (zt - 0.008 - zl) / 2 - 0.011
+            for u in ((0.27, 0.73) if not wide else (0.19, 0.5, 0.81)):
+                headlamp(p, b, lerp(x0, x1, u), zm, rad, N + 0.002, 0.008, lens=False)
             p.finish(origin=((x0 + x1) / 2, N + 0.012, zm)); LIGHTS.append('light_head_' + sd)
-            part('glass').box((x0, N + 0.02, zl), (x1, N + 0.026, zt - 0.008), 'glass', 0.012)
-            lamp('light_blink_f' + sd, 'lamp_blink', (x0, N, zl - (0.05 if wide else 0.06)), (x1, N + 0.014, zl - 0.014))
+            part('glass').box((x0, N + 0.045, zl), (x1, N + 0.05, zt - 0.008), 'glass', 0.003)
+            lamp('light_blink_f' + sd, 'lamp_blink', (x0, N, zl - (0.05 if wide else 0.06)), (x1, N + 0.03, zl - 0.016))
     # Antibrouillards dans le bouclier.
-    for s in (1, -1): b.cyl(P(s * (xw - 0.2), N + 0.03, zb - 0.085), P(s * (xw - 0.2), N + 0.062, zb - 0.085), 0.04, 'chrome', 16)
+    for s in (1, -1):
+        b.cyl(P(s * (xw - 0.2), N + 0.03, zb - 0.085), P(s * (xw - 0.2), N + 0.062, zb - 0.085), 0.04, 'chrome', 16)
+        revolve_f(part('glass'), s * (xw - 0.2), zb - 0.085, [(N + 0.062, 0.037), (N + 0.068, 0.024), (N + 0.07, 0.0)], 'glass', 16)
 
 def rear_face(zb):
     b = part('body'); T = S.TAIL; top = z_sh(T) - 0.03
     for s, sd in ((1, 'l'), (-1, 'r')):
         z = top; stack = (('light_tail_', 'lamp_tail', 0.09), ('light_brake_', 'lamp_brake', 0.09), ('light_blink_r', 'lamp_blink', 0.07), ('light_reverse_', 'lamp_reverse', 0.055))
         xo = side_x(T, top - 0.15) - 0.012; x0, x1 = s * (xo - 0.125), s * xo
-        b.box((x0 - s * 0.01, T + 0.02, top - sum(h for _, _, h in stack) - 0.03), (x1 + s * 0.006, T - 0.006, top + 0.01), 'trim_black', 0.012)
+        if S.kind == 'pickup': x0 = s * (xo - LAMP_W)                       # tout le bloc reste sur l'aile : l'abattant passe à côté
+        b.box((x0 - s * 0.008, T + 0.02, top - sum(h for _, _, h in stack) - 0.03), (x1 + s * 0.006, T - 0.006, top + 0.01), 'trim_black', 0.012)
         for nm, m, h in stack:
-            lamp(nm + sd, m, (x0, T + 0.004, z - h), (x1, T - 0.016, z - 0.006)); z -= h
+            lamp(nm + sd, m, (x0, T + 0.004, z - h), (x1, T - 0.016, z - 0.006))
+            for q in (0.36, 0.68): zr = z - h + (h - 0.006) * q; b.box((x0 + s * 0.012, T - 0.0145, zr - 0.0017), (x1 - s * 0.012, T - 0.0172, zr + 0.0017), 'gap')
+            z -= h
     if S.kind == 'suv':                                                  # hayon : bandeau, poignée, essuie-glace
         t = part('tailgate'); xo = side_x(T, top - 0.15) - 0.16
         t.box((-xo, T + 0.004, top - 0.2), (xo, T - 0.014, top - 0.12), 'trim_black', 0.012, 3)
         t.box((-0.09, T - 0.01, top - 0.185), (0.09, T - 0.022, top - 0.135), 'chrome', 0.008)
+        emboss(t, S.label.split()[-1].upper(), 0.058, P((0.5 if S.spare else -0.46), T - 0.002, top - 0.29), (-1, 0, 0), (0, 0, 1), 'chrome', 0.006)
         zg = z_sh(S.CAB_R) + S.deck + 0.02
         t.cyl(P(0.0, S.CAB_R - 0.01, zg), P(0.0, S.CAB_R - 0.03, zg + 0.02), 0.016, 'trim_black', 10)
         t.box((-0.3, S.CAB_R - 0.004, zg + 0.012), (0.0, S.CAB_R - 0.016, zg + 0.024), 'trim_black', 0.004)
@@ -552,6 +589,66 @@ def tube(pt, pts, r, m, n=5):
     for a, b_ in zip(pts, pts[1:]):
         if (a - b_).length > 1e-4: pt.cyl(a, b_, r, m, n, caps=False)
 
+def mirror_row(row):
+    """Demi-rangée (du flanc vers l'axe) → rangée complète d'un flanc à l'autre."""
+    return [P(x, f, z) for x, f, z in row] + [P(-x, f, z) for x, f, z in reversed(row[:-1])]
+
+def trims():
+    """Joints de vitres, gouttières, nervures de capot, baguettes latérales, monogrammes : la petite quincaillerie d'une vraie caisse."""
+    b = part('body'); gl = 'trim_black'
+    # Pare-brise : joint sur tout le pourtour.
+    f0 = S.COWL - 0.055 * (S.COWL - S.ROOF_F); n = 16
+    for s in (1, -1):
+        side = [upper(lerp(f0, S.ROOF_F, i / n))[6] for i in range(n + 1)]
+        tube(b, [P(s * x, f, z) for x, f, z in side], 0.007, gl, 6)
+        # Gouttière au-dessus des vitres latérales.
+        rail = [upper(lerp(f0, S.ROOF_R, i / 30))[4] for i in range(31)]
+        tube(b, [P(s * (x + 0.002), f, z + 0.002) for x, f, z in rail], 0.0055, 'chrome' if S.kind == 'pickup' else gl, 6)
+    for f in (f0, S.ROOF_F): tube(b, mirror_row(upper(f)[6:]), 0.007, gl, 6)
+    if S.kind == 'pickup':                                             # lunette arrière de la cabine
+        fr = S.CAB_R + 0.012
+        for s in (1, -1): tube(b, [P(s * x, f, z) for x, f, z in (upper(lerp(fr, S.ROOF_R, i / 6))[6] for i in range(7))], 0.006, gl, 6)
+        for f in (fr, S.ROOF_R): tube(b, mirror_row(upper(f)[6:]), 0.006, gl, 6)
+    # Auvent : la grille noire entre le capot et le pare-brise ferme la baie moteur vue du poste de conduite.
+    def sunk(f, d): return mirror_row([(x, ff, z - d) for x, ff, z in upper(f)[1:]])
+    b.loft([sunk(S.COWL + 0.1, 0.018), sunk(S.COWL + 0.035, 0.015), sunk(S.COWL, 0.002)], gl, (0, 0, 1))
+    for k in range(-7, 8):
+        if k: x = k * 0.085; b.box((x - 0.03, S.COWL + 0.027, S.HOOD - 0.016), (x + 0.03, S.COWL + 0.012, S.HOOD - 0.006), 'gap', 0.002)
+    # Capot : deux nervures qui prennent la lumière.
+    h = part('hood'); f1, f2 = S.COWL + 0.07, S.NOSE - S.rn * 0.5 - 0.07; n = 22
+    for s in (1, -1):
+        pts = []
+        for i in range(n + 1):
+            u = i / n; x, f, z = upper(lerp(f1, f2, u))[8]; sink = 0.0085 + 0.014 * (1 - smooth(min(u, 1 - u) / 0.14))
+            pts.append(P(s * x, f, z - sink))
+        tube(h, pts, 0.014, 'paint', 8)
+    # Baguette latérale (caisse et portières).
+    if S.rub:
+        zr = lerp(S.ROCK, S.BELT, 0.40)
+        for s in (1, -1):
+            d = part(door_name(s))
+            def run(pt, fa, fb):
+                pts = []
+                for i in range(21):
+                    f = lerp(fa, fb, i / 20)
+                    if arch_d(f, zr)[0] < 0.075 or (S.kind == 'pickup' and S.BED_F - 0.02 < f < S.CAB_R + 0.02):
+                        tube(pt, pts, 0.013, gl, 6); pts = []; continue
+                    pts.append(P(s * (side_x(f, zr) - 0.0055), f, zr))
+                tube(pt, pts, 0.013, gl, 6)
+            run(d, S.DOOR_R + 0.012, S.DOOR_F - 0.012); run(b, S.DOOR_F + 0.012, S.WB); run(b, -S.WB, S.DOOR_R - 0.012)
+    # Troisième feu stop, en haut de la lunette.
+    x_, f_, z_ = upper(S.ROOF_R)[-1]
+    if S.kind == 'pickup':
+        fa, za = lerp(S.ROOF_R, S.CAB_R + 0.012, 0.16), lerp(z_, upper(S.CAB_R + 0.012)[6][2], 0.16)
+        b.box((-0.13, fa + 0.012, za - 0.02), (0.13, fa - 0.02, za + 0.014), gl, 0.006); lamp('light_brake_c', 'lamp_brake', (-0.115, fa - 0.012, za - 0.012), (0.115, fa - 0.026, za + 0.006), 0.004)
+    else:
+        b.box((-0.15, f_ + 0.05, z_ - 0.004), (0.15, f_ - 0.035, z_ + 0.022), gl, 0.008); lamp('light_brake_c', 'lamp_brake', (-0.13, f_ - 0.028, z_ + 0.001), (0.13, f_ - 0.042, z_ + 0.016), 0.004)
+    # Monogramme sur les ailes avant.
+    word = S.label.split()[-1].upper()
+    for s in (1, -1):
+        fb = S.DOOR_F + 0.2; zb2 = z_sh(fb) - 0.22
+        if arch_d(fb, zb2)[0] > 0.1: emboss(b, word, 0.042, P(s * (side_x(fb, zb2) + 0.0008), fb, zb2), (0, s, 0), (0, 0, 1), 'chrome', 0.006)
+
 def seams():
     """Jeux d'ouvrants, joints et petits équipements : ce qui fait lire la tôle comme des panneaux assemblés."""
     b = part('body'); R = 0.0042; IN = 0.0018
@@ -581,10 +678,6 @@ def seams():
         # Répétiteur de clignotant et monogramme sur l'aile avant.
         fa = S.WB + S.ARCH + 0.16 if S.NOSE - S.WB - S.ARCH > 0.42 else S.WB - S.ARCH - 0.14; za = z_sh(fa) - 0.13; xa = side_x(fa, za)
         b.box((s * (xa - 0.006), fa + 0.045, za - 0.016), (s * (xa + 0.009), fa - 0.045, za + 0.016), 'lens_amber', 0.007, 3)
-        fb = S.DOOR_F + 0.2; zb2 = z_sh(fb) - 0.22; xb = side_x(fb, zb2)
-        if arch_d(fb, zb2)[0] > 0.1:
-            b.box((s * (xb - 0.004), fb + 0.085, zb2 - 0.012), (s * (xb + 0.005), fb - 0.085, zb2 + 0.012), 'chrome', 0.004)
-            b.box((s * (xb - 0.004), fb + 0.085, zb2 - 0.04), (s * (xb + 0.004), fb + 0.0, zb2 - 0.024), 'chrome', 0.003)
     for f in (S.COWL + 0.03, S.NOSE - S.rn * 0.5):                                               # bords avant et arrière du capot
         row = upper(f)[1:]; right = [P(x, ff, z - IN) for x, ff, z in row]; left = [P(-x, ff, z - IN) for x, ff, z in row]
         tube(b, right + left[::-1][1:], R, 'gap')
@@ -620,25 +713,41 @@ def underbody():
     b.box((0.4, fc - 0.1, zt - 0.28), (0.6, fc - 0.3, zt - 0.1), 'headliner', 0.03)
     b.box((-xw + 0.06, f1 - 0.07, z + 0.12), (xw - 0.06, f1 - 0.02, zt - 0.02), 'trim_black')
 
+LAMP_W = 0.108
+def bed_xi(): return side_x(S.TAIL, z_sh(S.TAIL) - 0.18) - 0.012 - LAMP_W - 0.022           # l'abattant s'arrête avant les feux
 def bed():
-    b = part('body'); xi = side_x(-S.WB, S.BELT) - 0.085; zf = S.BED_Z; T = S.TAIL
+    b = part('body'); xi = bed_xi(); zf = S.BED_Z; T = S.TAIL
     for s in (1, -1): b.box((s * (xi - 0.26), -S.WB + 0.5, zf - 0.01), (s * (xi + 0.01), -S.WB - 0.5, zf + 0.26), 'paint_bed', 0.06, 3)
     for i in range(-5, 6): b.box((i * 0.13 - 0.032, S.BED_F - 0.03, zf), (i * 0.13 + 0.032, T + 0.05, zf + 0.011), 'paint_bed', 0.005)
     b.box((-xi - 0.02, S.BED_F - 0.002, zf - 0.02), (xi + 0.02, S.BED_F - 0.04, S.BELT + 0.02), 'paint_bed', 0.006)
     b.box((-xi - 0.1, S.CAB_R + 0.02, S.ROCK + 0.05), (xi + 0.1, S.BED_F - 0.02, S.BELT - 0.1), 'underbody')
     for s in (1, -1): b.box((s * (xi - 0.004), T + 0.05, zf - 0.03), (s * (side_x(T, S.BELT) - 0.004), T + 0.004, S.BELT + 0.02), 'paint', 0.004)
+    for s in (1, -1):                                                   # coiffes de ridelles et anneaux d'arrimage
+        pts = [P(s * (side_x(f, S.BELT + 0.02) - 0.045), f, z_sh(f) + 0.012) for f in np.linspace(S.BED_F - 0.03, T + 0.06, 9)]
+        for a_, c_ in zip(pts, pts[1:]): b.box((min(a_.x, c_.x) - 0.045, -a_.y, min(a_.z, c_.z) - 0.004), (max(a_.x, c_.x) + 0.045, -c_.y, max(a_.z, c_.z) + 0.012), 'trim_black', 0.006)
+        for f in (S.BED_F - 0.22, T + 0.3): b.cyl(P(s * (xi - 0.012), f, zf + 0.3), P(s * (xi - 0.03), f, zf + 0.3), 0.022, 'chrome', 10); b.cyl(P(s * (xi - 0.03), f, zf + 0.3), P(s * (xi - 0.034), f, zf + 0.3), 0.012, 'gap', 8)
     t = Part('tailgate'); f0 = T + 0.045
     t.box((-xi - 0.004, f0, zf + 0.008), (xi + 0.004, T - 0.012, S.BELT + 0.02), 'paint', 0.016, 3)
     t.box((-xi + 0.12, T - 0.006, zf + 0.09), (xi - 0.12, T - 0.016, S.BELT - 0.1), 'paint', 0.012, 2)
     t.box((-xi + 0.06, f0 + 0.004, zf + 0.06), (xi - 0.06, f0 - 0.004, S.BELT - 0.03), 'paint_bed', 0.004)
     t.box((-0.1, T - 0.01, S.BELT - 0.075), (0.1, T - 0.026, S.BELT - 0.03), 'trim_black', 0.01, 3)
+    emboss(t, ' '.join(S.label.split()[-1].upper()), 0.1, P(0, T - 0.0165, (zf + 0.09 + S.BELT - 0.1) / 2 - 0.012), (-1, 0, 0), (0, 0, 1), 'paint', 0.004)
     t.finish(origin=(0, T + 0.02, zf + 0.008), extras={'kind': 'drop', 'open_angle': 90.0})
 
 def wheel(name, s, f):
     w = Part(name); c = Vector((0, 0, 0)); h = S.WW / 2; R = S.WR; rr = S.rim_r
-    tyre = [(-h + 0.03, rr), (-h + 0.004, rr + 0.012), (-h - 0.006, lerp(rr, R, 0.45)), (-h + 0.004, R - 0.05), (-h + 0.028, R - 0.022), (-h + 0.05, R - 0.014),
-            (0.0, R - 0.012), (h - 0.05, R - 0.014), (h - 0.028, R - 0.022), (h - 0.004, R - 0.05), (h + 0.006, lerp(rr, R, 0.45)), (h - 0.004, rr + 0.012), (h - 0.03, rr)]
+    mid = lerp(rr, R, 0.45); band = min(0.016, 0.4 * (R - 0.05 - mid))           # bandeau plat du flanc : il porte le marquage
+    tyre = [(-h + 0.03, rr), (-h + 0.004, rr + 0.012), (-h - 0.006, mid), (-h + 0.004, R - 0.05), (-h + 0.028, R - 0.022), (-h + 0.05, R - 0.014),
+            (0.0, R - 0.012), (h - 0.05, R - 0.014), (h - 0.028, R - 0.022), (h - 0.004, R - 0.05), (h + 0.0045, mid + band + 0.004), (h + 0.006, mid + band),
+            (h + 0.006, mid - band), (h + 0.0045, mid - band - 0.004), (h - 0.004, rr + 0.012), (h + 0.002, rr + 0.004), (h - 0.03, rr)]
     w.lathe([(x, r, 'rubber') for x, r in tyre], c, 'rubber', 48, s)
+    size = (2 * band - 0.005) / 0.72; adv = 0.74 * size / mid
+    for text, a0, m_ in ((S.tyre, math.pi / 2, 'tyre_text'), (S.tyre_size, -math.pi / 2, 'rubber')):
+        for i, ch in enumerate(text):
+            if ch == ' ': continue
+            a = a0 - s * (i - (len(text) - 1) / 2) * adv; up = Vector((0, math.cos(a), math.sin(a))); nrm = Vector((s, 0, 0))
+            emboss(w, ch, size, Vector((s * (h + 0.0062), mid * math.cos(a), mid * math.sin(a))), up.cross(nrm), up, m_, 0.0036)
+    q = Vector((s * (h - 0.03), 0.0, rr - 0.012)); w.cyl(q, q + Vector((s * 0.034, 0.0, -0.012)), 0.0045, 'underbody', 6)          # valve
     # Sculptures : pavés décalés et crampons d'épaule.
     def block(x0, x1, r0, r1, a, wt):
         fs = w.box((s * x0, -wt / 2, r0), (s * x1, wt / 2, r1), 'rubber'); Rm = Matrix.Rotation(a, 3, 'X')
@@ -686,16 +795,27 @@ def interior():
     rear = (S.CAB_R + 0.03) if S.kind == 'pickup' else (S.TAIL + 0.14)
     i.box((-wi, C + 0.03, FL - 0.02), (wi, rear, FL), 'floor_mat')
     i.box((-0.13, C, FL), (0.13, C - 1.5, FL + 0.11), 'floor_mat', 0.04, 3)                                             # tunnel
-    i.loft([[P(-wi, C + 0.02, FL), P(wi, C + 0.02, FL)], [P(-wi, C + 0.02, B - 0.02), P(wi, C + 0.02, B - 0.02)]], 'floor_mat', (0, 1, 0))
+    zc_ = S.HOOD - 0.004                                                  # le tablier et la planche montent jusqu'au pied du pare-brise : pas de jour sur le moteur
+    i.loft([[P(-wi, C + 0.02, FL), P(wi, C + 0.02, FL)], [P(-wi, C + 0.02, zc_), P(wi, C + 0.02, zc_)]], 'floor_mat', (0, 1, 0))
     # Planche de bord.
     i.box((-wi, C - 0.02, B - 0.27), (wi, C - 0.3, B - 0.02), 'dash', 0.05, 3)
-    i.loft([[P(-wi, C + 0.02, B + 0.02), P(wi, C + 0.02, B + 0.02)], [P(-wi, C - 0.27, B - 0.012), P(wi, C - 0.27, B - 0.012)]], 'dash', (0, 0, 1))
+    i.loft([[P(-wi - 0.04, C + 0.03, zc_), P(wi + 0.04, C + 0.03, zc_)], [P(-wi - 0.04, C - 0.02, max(zc_ - 0.012, B + 0.02)), P(wi + 0.04, C - 0.02, max(zc_ - 0.012, B + 0.02))], [P(-wi, C - 0.27, B - 0.012), P(wi, C - 0.27, B - 0.012)]], 'dash', (0, 0, 1))
     i.box((D - 0.24, C - 0.27, B - 0.16), (D + 0.24, C - 0.375, B + 0.03), 'dash', 0.035, 3)                           # casquette des instruments
     i.box((-0.2, C - 0.29, B - 0.2), (0.14, C - 0.318, B - 0.03), 'trim_black', 0.008)                                # console centrale
     i.box((-0.17, C - 0.315, B - 0.13), (0.11, C - 0.322, B - 0.045), 'glass_dark', 0.004)
     for x in (-0.14, -0.03, 0.08): i.cyl(P(x, C - 0.318, B - 0.17), P(x, C - 0.335, B - 0.17), 0.017, 'chrome', 12)
-    for x in (-wi + 0.08, -0.42): i.box((x, C - 0.295, B - 0.09), (x + 0.16, C - 0.305, B - 0.04), 'trim_black', 0.006)
+    for x in (-wi + 0.08, -0.42, min(D + 0.26, wi - 0.2)):                                                              # aérateurs à lamelles
+        x1 = min(x + 0.16, wi - 0.04); i.box((x, C - 0.295, B - 0.09), (x1, C - 0.305, B - 0.04), 'trim_black', 0.006)
+        for k in range(4): z = B - 0.082 + k * 0.0115; i.box((x + 0.008, C - 0.303, z), (x1 - 0.008, C - 0.309, z + 0.0045), 'dash', 0.0015, 1, rot=Matrix.Rotation(-0.35, 3, 'X'))
+        i.box(((x + x1) / 2 - 0.004, C - 0.305, B - 0.085), ((x + x1) / 2 + 0.004, C - 0.313, B - 0.045), 'chrome', 0.002)
+    for sx in (-1, 1): i.box((sx * (wi - 0.3), C - 0.02, B - 0.011), (sx * (wi - 0.05), C - 0.07, B - 0.004), 'trim_black', 0.003)          # buses de dégivrage
+    emboss(i, S.label.split()[-1].upper(), 0.022, P(-(wi - 0.07 + 0.26) / 2 - 0.0, C - 0.3045, B - 0.115), (-1, 0, 0), (0, 0, 1), 'chrome', 0.003)
     i.box((-wi + 0.07, C - 0.298, B - 0.25), (-0.26, C - 0.304, B - 0.13), 'dash', 0.008); i.cyl(P(-0.5, C - 0.304, B - 0.145), P(-0.5, C - 0.312, B - 0.145), 0.012, 'chrome', 10)
+    for sx in (1, -1):                                                   # habillage des montants de pare-brise
+        f0_ = C - 0.04 * (C - S.ROOF_F); pts = []
+        for k in range(9):
+            x, f, z = upper(lerp(f0_, S.ROOF_F, k / 8))[5]; pts.append(P(sx * (x - 0.03), f - 0.022, z - 0.014))
+        tube(i, pts, 0.03, 'dash', 8)
     # Colonne, pédales, levier, frein à main, accoudoir central.
     hub = P(D, C - 0.575, B - 0.08); col = Vector((0, math.cos(math.radians(28)), math.sin(math.radians(28))))
     i.cyl(hub - col * 0.42, hub - col * 0.03, 0.03, 'dash', 12); i.box((D - 0.03, C - 0.335, B - 0.165), (D + 0.15, C - 0.37, B - 0.14), 'trim_black', 0.006)
@@ -785,7 +905,7 @@ def hemi(n):
     for i in range(n):
         u = (i + 0.5) / n; ph = i * 2.399963229728653; r = math.sqrt(u); out.append((r * math.cos(ph), r * math.sin(ph), math.sqrt(1 - u)))
     return out
-def bake_ao(R=0.9, nrays=20, lo=0.4):
+def bake_ao(R=0.9, nrays=36, lo=0.4):
     skip = ('glass', 'lamp_', 'screen_', 'mirror')
     verts, polys = [], []
     meshes = [o for o in OBJS.values() if o.type == 'MESH']
@@ -816,6 +936,21 @@ def bake_ao(R=0.9, nrays=20, lo=0.4):
                         best = max(best, 1.0 - occ / nrays)
                     a = lo + (1 - lo) * best; cache[key] = a; total += 1
                 cols[li, :3] = a
+        # Grands panneaux peints : on lisse l'occlusion de proche en proche, sinon le bruit d'échantillonnage fait des taches sur la laque.
+        big = [p for p in me.polygons if names[p.material_index] == 'paint' and p.use_smooth]
+        if big:
+            nv_ = len(me.vertices); acc = np.zeros(nv_); cnt = np.zeros(nv_); pairs = set()
+            for p in big:
+                vs = list(p.vertices)
+                for k, li in enumerate(p.loop_indices): acc[vs[k]] += cols[li, 0]; cnt[vs[k]] += 1
+                for k in range(len(vs)): pairs.add((min(vs[k], vs[k - 1]), max(vs[k], vs[k - 1])))
+            val = np.where(cnt > 0, acc / np.maximum(cnt, 1), 1.0); pr = np.array(sorted(pairs), dtype=np.int64)
+            for _ in range(6):
+                sm = np.zeros(nv_); nb = np.zeros(nv_)
+                np.add.at(sm, pr[:, 0], val[pr[:, 1]]); np.add.at(sm, pr[:, 1], val[pr[:, 0]]); np.add.at(nb, pr[:, 0], 1); np.add.at(nb, pr[:, 1], 1)
+                val = np.where(nb > 0, 0.45 * val + 0.55 * sm / np.maximum(nb, 1), val)
+            for p in big:
+                for k, li in enumerate(p.loop_indices): cols[li, :3] = 0.76 * val[p.vertices[k]] + 0.24
         ca.data.foreach_set('color', cols.reshape(-1)); me.update()
     log(f'AO : {total} échantillons')
 
@@ -832,6 +967,8 @@ def preview(views):
     g = bpy.data.objects.new('ground', gm); sc.collection.objects.link(g); gmat = bpy.data.materials.new('g'); gmat.use_nodes = True
     next(n for n in gmat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (0.16, 0.15, 0.13, 1); gm.materials.append(gmat)
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.clip_start = 0.02
+    glow = [next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'] for k, m in MATS.items() if k.startswith('lamp_')]
+    for g_ in glow: g_.default_value = 0.0                              # optiques éteintes : on juge la pièce, pas son halo
     for name, loc, tgt, lens, pose in views:
         if pose == 'open':
             OBJS['door_fl'].rotation_euler.z = math.radians(-62); OBJS['hood'].rotation_euler.x = math.radians(-50); OBJS['tailgate'].rotation_euler.x = math.radians(-88 if S.kind == 'pickup' else 72)
@@ -840,6 +977,7 @@ def preview(views):
         if pose == 'open':
             OBJS['door_fl'].rotation_euler.z = 0; OBJS['hood'].rotation_euler.x = 0; OBJS['tailgate'].rotation_euler.x = 0
     for o in (sun, g, cam): bpy.data.objects.remove(o)
+    for g_ in glow: g_.default_value = 1.0
 
 def gl(v): return [round(v.x, 4), round(v.z, 4), round(-v.y, 4)]
 def export():
@@ -877,10 +1015,10 @@ def export():
 
 def build(name):
     global S
-    S = Spec(name); MATS.clear(); OBJS.clear(); PARTS.clear(); LIGHTS.clear(); CLUSTER.clear(); SHELL.clear()
+    S = Spec(name); MATS.clear(); OBJS.clear(); PARTS.clear(); LIGHTS.clear(); CLUSTER.clear(); SHELL.clear(); GLYPHS.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.unit_settings.system = 'METRIC'
     materials(); build_shell(); arches()
-    zf = bumper(True); zr = bumper(False); front_face(zf); rear_face(zr); extras_body(); seams(); underbody()
+    zf = bumper(True); zr = bumper(False); front_face(zf); rear_face(zr); extras_body(); seams(); trims(); underbody()
     if S.kind == 'pickup': bed()
     doors()
     C, B, D = S.COWL, S.BELT, S.DRV
@@ -901,7 +1039,9 @@ def build(name):
     if '--previews' in sys.argv:
         os.makedirs(os.path.join(WORK, 'previews'), exist_ok=True); L = S.NOSE
         views = [('front34', (3.3, L + 3.0, 1.8), (0, 0.1, 0.85), 50, None), ('rear34', (-3.5, S.TAIL - 3.1, 2.1), (0, -0.2, 0.8), 50, None),
-                 ('side', (7.0, 0.0, 1.1), (0, 0.0, 0.9), 60, None), ('cockpit', (D, C - 1.035, B + 0.33), (0.1, C + 1.2, B), 16, None), ('open', (4.4, 2.4, 2.3), (0.2, 0.2, 0.9), 40, 'open')]
+                 ('side', (7.0, 0.0, 1.1), (0, 0.0, 0.9), 60, None), ('cockpit', (D, C - 1.035, B + 0.33), (0.1, C + 1.2, B), 16, None), ('open', (4.4, 2.4, 2.3), (0.2, 0.2, 0.9), 40, 'open'),
+                 ('detail_f', (1.75, L + 1.25, 1.02), (0.55, L - 0.25, 0.74), 50, None), ('detail_r', (-1.7, S.TAIL - 1.5, 1.05), (-0.35, S.TAIL + 0.3, 0.8), 50, None),
+                 ('wheel', (2.5, S.WB + 0.35, 0.62), (0.85, S.WB, 0.42), 70, None)]
         only = next((a.split('=')[1].split(',') for a in sys.argv if a.startswith('--views=')), None)
         preview([v for v in views if not only or v[0] in only])
     if '--no-export' not in sys.argv: export()

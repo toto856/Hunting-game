@@ -5,8 +5,8 @@
  "generator": "tools/blender/build_vehicle.py",
  "units": "metres",
  "frame": "glTF : +Z vers l'avant, +Y haut, +X = côté gauche du véhicule (conducteur) ; origine au sol entre les essieux",
- "triangles": 52212,
- "file_kb": 557,
+ "triangles": 70690,
+ "file_kb": 772,
  "size_xyz": [
   2.43,
   2.06,
@@ -197,6 +197,7 @@
   "light_brake_r",
   "light_blink_rr",
   "light_reverse_r",
+  "light_brake_c",
   "light_dome"
  ],
  "light_materials": "lamp_head, lamp_tail, lamp_brake, lamp_blink, lamp_reverse, lamp_dome : émissif piloté par le jeu (matériau à cloner par nœud)",
@@ -297,6 +298,7 @@
   "screen_gauges",
   "screen_plate",
   "trim_black",
+  "tyre_text",
   "underbody",
   "vinyl",
   "vinyl_dark"
@@ -325,6 +327,7 @@
   "light_blink_fr",
   "light_blink_rl",
   "light_blink_rr",
+  "light_brake_c",
   "light_brake_l",
   "light_brake_r",
   "light_dome",
