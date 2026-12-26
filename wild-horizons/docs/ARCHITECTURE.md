@@ -193,3 +193,7 @@ simulant les touches (`game.input.keys.add('KeyW')`), avancer de quelques images
 
 Fiches de données : `src/Data/animals.js` (espèces, modes d'apparition), `vehicles.js`, `buildings.js`, `items.js`, `missions.js`.
 Ajouter une espèce : un modèle `assets/models/animals/<nom>.glb` + `.json` (script `tools/blender/build_<nom>.py`) et une entrée dans `SPECIES`.
+Oiseau d'eau : `bird: true` dans la fiche (colvert). L'animal apparaît sur le lac, sa décision passe par `_birdDecide`
+(nage, barbotage, alerte) et son déplacement par `_birdMove` (altitude `a.fly`, envol groupé `_takeOff`, amerrissage).
+Le modèle est posé à la ligne de flottaison (y = 0 = surface de l'eau) ; une variante de plumage se déclare par
+`material: '<suffixe>'` dans la variante et un matériau `<espèce>_<suffixe>` dans le fichier.

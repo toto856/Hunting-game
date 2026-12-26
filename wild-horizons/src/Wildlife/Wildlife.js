@@ -36,7 +36,10 @@ export class Wildlife {
         for (const c of gltf.animations) if (!durations[c.name]) durations[c.name] = c.duration;
         let materials = null;
         if (def.tint) materials = new Map();
-        this.models.set(key, { gltf, clips, speeds, durations, materials });
+        // Variantes de plumage : un matériau « <espèce>_<variante> » porté par le fichier (canne du colvert…).
+        let variantMats = null;
+        for (const v of def.variants) if (v.material) gltf.scene.traverse((o) => { if (o.isMesh && o.material && o.material.name === key + '_' + v.material) (variantMats || (variantMats = new Map())).set(v.material, o.material); });
+        this.models.set(key, { gltf, clips, speeds, durations, materials, variantMats });
       } catch (err) { console.warn('[faune] modèle manquant pour ' + key + ' :', err && err.message ? err.message : err); }
     }));
     game.events.on('game:new', ({ options } = {}) => { if (options && options.spawn) this.configure(options.spawn); });
@@ -84,6 +87,7 @@ export class Wildlife {
 
   _habitable(def, x, z, rng, mode) {
     const w = this.game.world;
+    if (def.bird) return w.inside(x, z) && w.isLake(x, z) && w.lakeDistance(x, z) < -14;      // oiseaux d'eau : au large du lac
     if (!w.inside(x, z) || w.waterDepthAt(x, z) > 0.05 || w.slopeAt(x, z) > 0.55) return false;
     for (const p of w.pads) if (Math.hypot(x - p.x, z - p.z) < 70) return false;
     const road = w.roadAt(x, z); if (road && road.dist < 14) return false;
@@ -101,7 +105,7 @@ export class Wildlife {
     const herd = { id: NEXT_ID++, leader: null, members: [], home: { x, z }, avoid: null, avoidT: 0 };
     for (let i = 0; i < n; i++) {
       let px = x, pz = z;
-      for (let k = 0; k < 8; k++) { const r = 2 + rng() * (4 + n * 1.5), ang = rng() * TAU; px = x + Math.cos(ang) * r; pz = z + Math.sin(ang) * r; if (w.waterDepthAt(px, pz) < 0.05) break; }
+      for (let k = 0; k < 8; k++) { const r = 2 + rng() * (4 + n * 1.5), ang = rng() * TAU; px = x + Math.cos(ang) * r; pz = z + Math.sin(ang) * r; if (def.bird ? w.isLake(px, pz) : w.waterDepthAt(px, pz) < 0.05) break; if (def.bird && k === 7) { px = x; pz = z; } }
       let variant = def.variants.find((v) => v.id === options.variant);
       if (!variant) { let t = rng(); variant = def.variants[def.variants.length - 1]; for (const v of def.variants) { if (t < v.share) { variant = v; break; } t -= v.share; } }
       if (i === 0 && n > 2 && def.variants[0].sex === 'm' && !options.variant && rng() < 0.7) variant = def.variants[0];   // un mâle mène souvent le groupe
@@ -161,8 +165,11 @@ export class Wildlife {
       });
       const mixer = new THREE.AnimationMixer(root), actions = {};
       for (const [name, clip] of model.clips) actions[name] = mixer.clipAction(clip);
-      v = { group, root, mixer, actions, parts, current: null };
+      const skins = [];
+      root.traverse((o) => { if (o.isMesh && o.material && /_body$/.test(o.material.name)) skins.push({ mesh: o, base: o.material }); });
+      v = { group, root, mixer, actions, parts, skins, current: null };
     }
+    if (model.variantMats) for (const s of v.skins) s.mesh.material = (a.variant.material && model.variantMats.get(a.variant.material)) || s.base;
     for (const part of Object.values(v.parts)) if (part.isMesh || part.isSkinnedMesh) part.visible = true;
     for (const h of a.variant.hide || []) { const p = v.parts[h]; if (p) p.traverse((o) => { o.visible = false; }); }
     v.group.scale.setScalar(a.scale); v.group.position.copy(a.pos); v.group.rotation.set(0, a.yaw, 0);
@@ -192,6 +199,7 @@ export class Wildlife {
     const c = a.def.clips, model = this.models.get(a.species);
     const has = (n) => n && model.clips.has(n);
     if (!a.alive) return has(c.death) ? c.death : c.idle;
+    if (a.fly > 0.15 && has(c.run)) return c.run;
     if (a.swim && has(c.swim)) return c.swim;
     switch (a.state) {
       case 'graze': return has(c.eat) ? c.eat : c.idle;
@@ -231,18 +239,30 @@ export class Wildlife {
 
     const threatPos = player.driving && player.driving.pos ? player.driving.pos : player.pos;
     for (const a of this.animals) {
-      if (!a.alive) { if (a.visual && a.deathT < 4) { a.deathT += dt; a.visual.mixer.update(dt); } continue; }
+      if (!a.alive) {
+        if (a.def.bird) {
+          const w = this.game.world;
+          if (a.fly > 0) { a.fly = Math.max(0, a.fly - 16 * dt); a.pos.y = Math.max(w.heightAt(a.pos.x, a.pos.z), w.waterAt(a.pos.x, a.pos.z)) + a.fly; }      // abattu en vol : il tombe
+          else if (w.isLake(a.pos.x, a.pos.z)) {                                                          // sur l'eau : il dérive lentement vers la berge
+            const d0 = w.lakeDistance(a.pos.x, a.pos.z);
+            if (d0 < -1.2) { const gx = w.lakeDistance(a.pos.x + 1, a.pos.z) - d0, gz = w.lakeDistance(a.pos.x, a.pos.z + 1) - d0, gl = Math.hypot(gx, gz) || 1; a.pos.x += gx / gl * 0.45 * dt; a.pos.z += gz / gl * 0.45 * dt; }
+          }
+          if (a.visual) a.visual.group.position.copy(a.pos);
+        }
+        if (a.visual && a.deathT < 4) { a.deathT += dt; a.visual.mixer.update(dt); } continue;
+      }
       // Réflexion : fréquente de près, rare au loin.
       a.acc += dt; a.think -= dt;
       if (a.think <= 0) {
         const step = a.acc; a.acc = 0;
         a.think = a.distance < 160 ? 0.14 + Math.random() * 0.06 : a.distance < 420 ? 0.45 : 1.2;
         this._perceive(a, step, threatPos, player);
-        this._decide(a, step);
-        if (!a.visual) this._move(a, step, false);
+        if (a.def.bird) this._birdDecide(a, step);
+        else { this._decide(a, step); if (!a.visual) this._move(a, step, false); }
       }
+      if (a.def.bird) this._birdMove(a, dt);
       if (a.visual) {
-        this._move(a, dt, true);
+        if (!a.def.bird) this._move(a, dt, true);
         const v = a.visual;
         v.group.position.copy(a.pos); v.group.rotation.set(a.pitch, a.yaw, 0, 'YXZ');
         _sphere.center.copy(a.pos); _sphere.center.y += a.def.body.back * a.scale * 0.6; _sphere.radius = a.def.body.length * a.scale * 1.4 + 0.4;
@@ -251,7 +271,7 @@ export class Wildlife {
         this._play(a, this._clipFor(a), 0.28, a.state === 'alert' || a.phase === 'down' || a.phase === 'up');
         if (v.group.visible || a.distance < 60) {
           const act = v.current, name = a.anim, sp = this.models.get(a.species).speeds[name];
-          if (act) act.timeScale = sp && a.speed > 0.1 ? clamp(a.speed / (sp * a.scale), 0.5, 2.4) : 1;
+          if (act) act.timeScale = sp && a.speed > 0.1 ? clamp(a.speed / (sp * a.scale), a.fly > 0.15 ? 0.9 : 0.5, 2.4) : 1;
           v.mixer.update(dt);
         }
       }
@@ -367,6 +387,7 @@ export class Wildlife {
   }
 
   _startFlee(a) {
+    if (a.def.bird) { this._takeOff(a); return; }
     const herd = a.herd, game = this.game;
     a.state = 'flee'; a.phase = null; a.fleeT = 0; a.timer = 0; a.face = null; a.goal = null;
     a.fear = Math.min(1, a.fear + 0.35);
@@ -446,6 +467,87 @@ export class Wildlife {
     }
   }
 
+  // ---------------------------------------------------------------- oiseaux d'eau
+  // Point du lac, au large, dans un rayon r autour de (cx, cz).
+  _lakePoint(cx, cz, r) {
+    const w = this.game.world;
+    for (let i = 0; i < 12; i++) {
+      const ang = Math.random() * TAU, d = Math.sqrt(Math.random()) * r, x = cx + Math.sin(ang) * d, z = cz + Math.cos(ang) * d;
+      if (w.inside(x, z) && w.isLake(x, z) && w.lakeDistance(x, z) < -12) return { x, z };
+    }
+    return null;
+  }
+
+  _birdDecide(a, dt) {
+    const game = this.game, def = a.def;
+    a.timer -= dt;
+    if (a.wounded) { a.bleed -= dt; if (a.bleed <= 0 && a.fatal) { this._down(a, a.fatal === 'clean'); return; } }
+    if (a.state === 'flee') return;                                   // en vol : _birdMove mène jusqu'à l'amerrissage
+    if (a.awareness > 0.7 - a.fear * 0.3 || (a.wounded && a.bleed > 0)) { this._takeOff(a); return; }
+    if (a.awareness > 0.3) {
+      if (a.state !== 'alert') { a.state = 'alert'; a.timer = 3 + Math.random() * 3; a.target = null; game.events.emit('animal:alert', { animal: a, cause: a.threat && a.threat.cause }); }
+      return;
+    }
+    if (a.state === 'alert') { a.state = 'idle'; a.timer = 1 + Math.random() * 3; }
+    if (a.timer > 0) return;
+    const r = Math.random(), act = this._activity(a);
+    if (r < 0.25 + 0.35 * act) { a.state = 'graze'; a.timer = 5 + Math.random() * 9; a.target = null; }
+    else if (r < 0.75) {
+      const t = this._lakePoint(a.herd.home.x, a.herd.home.z, def.home);
+      if (t) { a.state = 'walk'; a.target = t; a.timer = 40; } else { a.state = 'idle'; a.timer = 4; }
+    } else {
+      a.state = 'idle'; a.timer = 4 + Math.random() * 8; a.target = null;
+      if (def.call && a.distance < 400 && Math.random() < 0.25) game.events.emit('animal:call', { animal: a, kind: def.call, pos: a.pos });
+    }
+  }
+
+  // Envol : le groupe part ensemble vers un point du lac éloigné de la menace et s'y repose.
+  _takeOff(a) {
+    const game = this.game, herd = a.herd, tx = a.threat ? a.threat.x : a.pos.x, tz = a.threat ? a.threat.z : a.pos.z;
+    if (!herd.flyTo || game.time - herd.flyAt > 6) {
+      let best = null, bd = -1;
+      for (let i = 0; i < 16; i++) { const p = this._lakePoint(a.pos.x, a.pos.z, 460); if (!p) continue; const d = Math.hypot(p.x - tx, p.z - tz); if (d > bd) { bd = d; best = p; } }
+      herd.flyTo = best || { x: a.pos.x, z: a.pos.z }; herd.flyAt = game.time; herd.home = { x: herd.flyTo.x, z: herd.flyTo.z };
+    }
+    a.state = 'flee'; a.target = { x: herd.flyTo.x + a.offset.x * 5, z: herd.flyTo.z + a.offset.z * 5 };
+    a.flyT = 0; a.cruise = 9 + Math.random() * 13; a.fear = Math.min(1, a.fear + 0.3);
+    game.events.emit('animal:flee', { animal: a, cause: a.threat && a.threat.cause });
+    if (a.def.call && a.distance < 500 && Math.random() < 0.4) game.events.emit('animal:call', { animal: a, kind: a.def.call, pos: a.pos });
+    for (const m of herd.members) if (m !== a && m.alive && m.state !== 'flee') { m.awareness = 1; m.threat = a.threat; m.think = Math.min(m.think, 0.1 + Math.random() * 0.6); }
+  }
+
+  _birdMove(a, dt) {
+    const w = this.game.world, s = a.def.speed;
+    let want = 0, heading = a.yaw, alt = a.fly || 0;
+    if (a.state === 'flee') {
+      a.flyT = (a.flyT || 0) + dt;
+      const t = a.target || a.pos, d = Math.hypot(t.x - a.pos.x, t.z - a.pos.z);
+      if (d > 1) heading = Math.atan2(t.x - a.pos.x, t.z - a.pos.z);
+      const landing = d < 60 && a.flyT > 4;
+      want = landing ? Math.max(2.5, s.run * d / 60) : s.run;
+      alt = damp(alt, landing ? Math.max(0, (a.cruise || 12) * (d - 5) / 60) : (a.cruise || 12), landing ? 2.2 : 0.6, dt);
+      if ((landing && d < 6 && alt < 0.5) || a.flyT > 70) {           // amerrissage
+        if (a.flyT > 70) { a.pos.x = t.x; a.pos.z = t.z; }
+        a.state = 'idle'; a.timer = 6 + Math.random() * 8; a.target = null; a.awareness = Math.min(a.awareness, 0.2); want = 0.6;
+      }
+    } else if (alt > 0) { alt = damp(alt, 0, 6, dt); if (alt < 0.02) alt = 0; }
+    if (a.state === 'walk' && a.target) {
+      want = s.walk; heading = Math.atan2(a.target.x - a.pos.x, a.target.z - a.pos.z);
+      if (Math.hypot(a.target.x - a.pos.x, a.target.z - a.pos.z) < 1.5) { a.target = null; a.state = 'idle'; a.timer = 3 + Math.random() * 6; }
+    }
+    a.speed = damp(a.speed, want, a.state === 'flee' ? 1.8 : 3, dt);
+    a.yaw = dampAngle(a.yaw, heading, a.def.turn, dt);
+    if (a.speed > 0.02) {
+      const nx = a.pos.x + Math.sin(a.yaw) * a.speed * dt, nz = a.pos.z + Math.cos(a.yaw) * a.speed * dt;
+      if (alt > 0.3 || w.isLake(nx, nz)) { a.pos.x = nx; a.pos.z = nz; } else { a.target = null; a.timer = 0; a.speed = 0; }
+    }
+    const ground = w.heightAt(a.pos.x, a.pos.z), water = w.waterAt(a.pos.x, a.pos.z), floor = water > ground ? water : ground;
+    const climb = (alt - (a.fly || 0)) / Math.max(dt, 1e-3);
+    a.fly = alt; a.swim = false;
+    a.pos.y = floor + alt + (alt > 0.05 ? 0.05 : Math.sin(this.game.time * 1.3 + a.seed) * 0.012);
+    a.pitch = damp(a.pitch, alt > 0.3 ? clamp(-Math.atan2(climb, Math.max(a.speed, 3)), -0.5, 0.5) : 0, 4, dt);
+  }
+
   // ---------------------------------------------------------------- tir et observation
   // Rayon contre les animaux : zone touchée 'vital' | 'head' | 'body' | 'limb'.
   raycast(origin, dir, max = 600) {
@@ -467,7 +569,7 @@ export class Wildlife {
       if (tn !== null && (t === null || tn < t)) { t = tn; zone = 'body'; }
       if (th !== null && (t === null || th < t + 0.05)) { t = th; zone = 'head'; }
       if (zone === 'body' && t !== null && raySphere(lo, ld, def.vitals[0], def.vitals[1], def.vitals[2], def.vitals[3]) !== null) zone = 'vital';
-      if (t === null) { for (const lz of [half * 0.85, -half * 0.85]) { const tl = rayCapsule(lo, ld, 0, 0.05, lz, 0, y, lz, r * 0.42); if (tl !== null && (t === null || tl < t)) { t = tl; zone = 'limb'; } } }
+      if (t === null && !def.bird) { for (const lz of [half * 0.85, -half * 0.85]) { const tl = rayCapsule(lo, ld, 0, 0.05, lz, 0, y, lz, r * 0.42); if (tl !== null && (t === null || tl < t)) { t = tl; zone = 'limb'; } } }
       if (t === null) continue;
       const dist = t * sc; if (dist > max) continue;
       if (!best || dist < best.distance) best = { animal: a, distance: dist, zone };
@@ -483,7 +585,7 @@ export class Wildlife {
     if (this.mode.protect || this.protect) { this.scare(a.pos, 120, 1, 'shot'); return { protected: true }; }
     a.threat = from ? { x: from.x, z: from.z, cause: 'shot' } : a.threat; a.awareness = 1; a.wounded = 1;
     game.events.emit('animal:hit', { animal: a, zone });
-    if (zone === 'head' || (zone === 'vital' && energy > 1.6)) { this._down(a, true); return { down: true, clean: true }; }
+    if (zone === 'head' || (zone === 'vital' && energy > 1.6) || a.def.bird) { this._down(a, true); return { down: true, clean: true }; }
     if (zone === 'vital') { a.fatal = 'clean'; a.bleed = 2 + Math.random() * 3.5; }
     else if (zone === 'body') { if (energy > 0.55) { a.fatal = 'slow'; a.bleed = 25 + Math.random() * 50; } else a.bleed = 30; }
     else { a.bleed = 20; }

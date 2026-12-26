@@ -109,6 +109,7 @@ export class GameAudio {
     if (kind === 'deer' || kind === 'roar') { this.tone('sawtooth', 130, 82, 1.5, 0.22 * g, pan, 'effects', 0.5); this.noise(420, 2, 1.4, 0.12 * g, pan, 'effects', 0.2, 'bandpass', 0.4); }
     else if (kind === 'roe' || kind === 'bark') { for (let i = 0; i < 3; i++) this.later(i * 0.5, () => { this.tone('sawtooth', 380, 260, 0.2, 0.2 * g, pan, 'effects', 0.4); this.noise(900, 3, 0.18, 0.12 * g, pan); }); }
     else if (kind === 'boar') { for (let i = 0; i < 3; i++) this.later(i * 0.28 + Math.random() * 0.06, () => { this.tone('sawtooth', 95 + Math.random() * 20, 70, 0.16, 0.2 * g, pan); this.noise(300, 2, 0.15, 0.14 * g, pan); }); }
+    else if (kind === 'duck') { const n = 3 + Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) this.later(i * (0.2 + i * 0.012), () => { this.tone('sawtooth', 520 - i * 18, 400 - i * 14, 0.13, 0.16 * g * (1 - i * 0.1), pan, 'effects', 0.35); this.noise(1500, 4, 0.1, 0.07 * g, pan, 'effects', 0.01, 'bandpass', 0.5); }); }
     else if (kind === 'fox') { this.tone('sawtooth', 900, 1500, 0.35, 0.14 * g, pan, 'effects', 0.5); this.later(0.5, () => this.tone('sawtooth', 950, 1400, 0.3, 0.12 * g, pan, 'effects', 0.5)); }
     else this.tone('sine', 2200, 2600, 0.12, 0.08 * g, pan);
   }

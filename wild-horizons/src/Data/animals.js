@@ -54,6 +54,17 @@ export const SPECIES = {
     activity: [0.6, 0.5, 1.0, 0.5, 0.25, 0.4, 1.0, 0.8], swims: false,
     clips: { ...LOCO, walk: 'hop', trot: 'hop', drink: 'eat', lie: 'idle', lieDown: null, getUp: null, swim: 'hop' }, call: null, value: 35, photoScore: 50,
   },
+  // Canard colvert : vit sur le lac, barbote, s'envole quand on l'approche et se repose plus loin sur l'eau.
+  duck: {
+    label: 'Canard colvert', category: 'Gibier d’eau', model: 'models/animals/duck', bird: true,
+    variants: [{ id: 'drake', label: 'Colvert', sex: 'm', share: 0.5, scale: [0.98, 1.06], weight: [1.0, 1.4], hide: [] }, { id: 'hen', label: 'Cane', sex: 'f', share: 0.5, scale: [0.94, 1.02], weight: [0.9, 1.2], hide: [], material: 'hen' }],
+    perKm2: 3.5, herd: [2, 6], home: 60, habitat: { forest: 0, grass: 0, marsh: 1 }, edge: 0,
+    speed: { walk: 0.35, trot: 0.7, run: 15 }, turn: 2.2, senses: { sight: 95, hearing: 110, smell: 0 }, fleeDist: 60,
+    body: { back: 0.10, length: 0.5, radius: 0.085 }, vitals: [0, 0.045, 0.03, 0.06], head: [0, 0.22, 0.22, 0.035],
+    activity: [0.3, 0.3, 1.0, 0.7, 0.5, 0.6, 1.0, 0.5], swims: true,
+    clips: { idle: 'idle', walk: 'swim', trot: 'swim', run: 'fly', eat: 'eat', drink: 'eat', alert: 'alert', lie: 'idle', lieDown: null, getUp: null, death: 'death', swim: 'swim' },
+    call: 'duck', value: 25, photoScore: 80,
+  },
   // Écureuil roux : espèce protégée (aucun prélèvement autorisé), sujet de photographie.
   squirrel: {
     label: 'Écureuil roux', category: 'Espèce protégée', model: 'models/animals/squirrel', protected: true,

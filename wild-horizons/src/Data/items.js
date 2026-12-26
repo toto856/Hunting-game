@@ -11,7 +11,7 @@ export const ITEMS = {
   permit_roe: { label: 'Bracelet chevreuil', cat: 'paper', kg: 0, price: 120, shelf: 'counter', desc: 'Autorise le prélèvement d’un chevreuil. À apposer sur l’animal.' },
   permit_deer: { label: 'Bracelet cerf', cat: 'paper', kg: 0, price: 340, shelf: 'counter', desc: 'Autorise le prélèvement d’un cerf ou d’une biche.' },
   permit_boar: { label: 'Bracelet sanglier', cat: 'paper', kg: 0, price: 90, shelf: 'counter', desc: 'Autorise le prélèvement d’un sanglier (plan de régulation).' },
-  permit_small: { label: 'Carnet petit gibier', cat: 'paper', kg: 0, price: 60, shelf: 'counter', desc: 'Autorise le prélèvement d’un lapin ou d’un renard (régulation).' },
+  permit_small: { label: 'Carnet petit gibier', cat: 'paper', kg: 0, price: 60, shelf: 'counter', desc: 'Autorise le prélèvement d’un lapin, d’un canard ou d’un renard.' },
   map_valley: { label: 'Carte de Black Pine Valley', cat: 'paper', kg: 0.05, price: 12, shelf: 'maps', desc: 'Carte topographique au 1/25 000. Débloque les repères sur la carte.' },
   guide_wildlife: { label: 'Guide de la faune', cat: 'paper', kg: 0.3, price: 24, shelf: 'maps', desc: 'Habitudes, traces et heures d’activité des espèces de la vallée.' },
   sandwich: { label: 'Sandwich', cat: 'food', kg: 0.25, price: 6, shelf: 'food', eat: { hunger: 0.4 }, desc: 'Pain de campagne, jambon, fromage.' },
@@ -29,7 +29,7 @@ export const ITEMS = {
   deer_call: { label: 'Appeau à cervidés', cat: 'tool', kg: 0.05, price: 28, shelf: 'gear', use: 'call', desc: 'Attire parfois un cerf ou un chevreuil curieux à portée de vue.' },
   fuel_can: { label: 'Jerrican (10 L)', cat: 'misc', kg: 8.5, price: 26, shelf: 'counter', use: 'fuel', desc: 'Dix litres d’essence pour finir la route.' },
   firewood: { label: 'Bûches', cat: 'misc', kg: 4, price: 0, desc: 'Pour le poêle du chalet.' },
-  venison: { label: 'Venaison (kg)', cat: 'harvest', kg: 1, price: 0, sell: 11, desc: 'À vendre à la station ou à garder au congélateur.' },
+  venison: { label: 'Venaison et gibier (kg)', cat: 'harvest', kg: 1, price: 0, sell: 11, desc: 'À vendre à la station ou à garder au congélateur.' },
   hide: { label: 'Peau', cat: 'harvest', kg: 2.5, price: 0, sell: 35, desc: 'Tannée par un artisan de la vallée.' },
   antlers: { label: 'Bois (trophée)', cat: 'harvest', kg: 3, price: 0, sell: 160, desc: 'Un beau massacre à accrocher au mur.' },
 };

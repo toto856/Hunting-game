@@ -8,7 +8,7 @@ import { MESSAGES } from '../Data/missions.js';
 const _o = new THREE.Vector3(), _d = new THREE.Vector3(), _d2 = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 const MUZZLE = 820, MAG = 4, ZERO = 100, G = 9.81;
 const drop = (d) => 0.5 * G * (d / MUZZLE) ** 2;
-const PERMITS = { roe_deer: 'permit_roe', deer: 'permit_deer', boar: 'permit_boar', fox: 'permit_small', rabbit: 'permit_small' };
+const PERMITS = { roe_deer: 'permit_roe', deer: 'permit_deer', boar: 'permit_boar', fox: 'permit_small', rabbit: 'permit_small', duck: 'permit_small' };
 
 export class Tools {
   constructor() {
@@ -161,7 +161,7 @@ export class Tools {
   harvestInfo(a) {
     const inv = this.game.inventory, permit = PERMITS[a.species], wt = a.variant && a.variant.weight, kg = Math.max(1, Math.round((Array.isArray(wt) ? (wt[0] + wt[1]) / 2 : wt || 20) * 0.42));
     if (a.def && a.def.protected) return { protected: true, permit: null, hasPermit: false, kg: 0, antlers: false, hide: false };
-    return { permit, hasPermit: !!permit && inv.has(permit), kg, antlers: a.sex === 'm' && (a.species === 'deer' || a.species === 'roe_deer'), hide: a.species !== 'rabbit' };
+    return { permit, hasPermit: !!permit && inv.has(permit), kg, antlers: a.sex === 'm' && (a.species === 'deer' || a.species === 'roe_deer'), hide: a.species !== 'rabbit' && !(a.def && a.def.bird) };
   }
   harvest(a) {
     const game = this.game, inv = game.inventory, eco = game.economy, info = this.harvestInfo(a);

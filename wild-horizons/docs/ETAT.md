@@ -73,7 +73,7 @@ Fenêtres ouvrantes : non vérifié. Cuisine de plats, lessive, décoration : **
 | Lapin de garenne | Fait |
 | Écureuil roux | Fait — modèle animé construit avec Blender ; espèce protégée (photo seulement, amende en cas de tir) ; reste au sol, ne grimpe pas aux arbres |
 | Chevreuil | Partiel — utilise le modèle du cerf réduit et reteinté, pas de modèle propre |
-| Canard | Absent (demande un comportement d'oiseau d'eau : nage, envol) |
+| Canard colvert (mâle, cane) | Fait — modèle animé construit avec Blender ; vit sur le lac en petits groupes, barbote, s'envole quand on l'approche et se repose plus loin sur l'eau ; ne marche pas sur la berge ; un oiseau abattu dérive lentement vers la rive |
 
 IA commune : besoins, activité selon l'heure, hardes, vue / ouïe / odorat avec le vent, alerte, fuite, mémoire de la peur,
 cris, zones vitales, mort et récupération. Dix modes d'apparition et graine de monde : **Fait**.
@@ -118,6 +118,7 @@ Un scénario complet tourne sans erreur dans le navigateur de test (`tools/shot.
 - **Plein** : 15 litres servis à la pompe, 24,30 crédits débités.
 - **Chasse** : carabine chargée, visée à la lunette, tir à 56 m en zone vitale, animal abattu net ; fiche de prélèvement, bracelet consommé, 24 kg de venaison dans le sac (le reste demande le pick-up).
 - **Chienne** : revient au pied depuis 14 m, puis « cherche » : piste un lapin et marque l'arrêt.
+- **Canards** : 15 colverts répartis en 3 groupes sur le lac ; au calme ils nagent et barbotent ; approchés à 22 m, les six du groupe s'envolent ensemble (15 m/s, 9 à 20 m de haut), se reposent 310 m plus loin après 27 s ; tir sur l'eau puis en vol : l'oiseau tombe, flotte, peut être prélevé (bracelet petit gibier).
 - **Photo** : cliché noté et vendu au parc ; première mission validée.
 - **Chalet et station** : chaque interaction ouvre son panneau ou produit son effet (café, douche, lit, réfrigérateur, ordinateur, boutique, atelier…).
 - **Sauvegarde** : écriture puis relecture de l'état complet.
